@@ -338,6 +338,14 @@
     .masthead .press-button:hover { background: var(--guide-color-forest-hover); color: var(--guide-color-brand-tint); box-shadow: 0 2px 0 var(--guide-color-forest-deep) }
     .page-shell { max-width: 1244px; margin: 0 auto; padding: 42px 20px 90px; display: grid; grid-template-columns: 210px minmax(0, 720px); gap: 32px; align-items: start }
     .toc { position: sticky; top: 84px; width: 260px; max-height: calc(100vh - 104px); margin-left: max(-50px, calc((100vw - 1284px) / -2)); overflow-y: auto; padding: 4px 18px 10px 0; border-right: 1px solid var(--line); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif }
+    .toc::-webkit-scrollbar { width: 12px }
+    .toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+    .toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
+    @supports not selector(::-webkit-scrollbar) {
+      .toc { scrollbar-color: var(--muted) var(--line) }
+    }
+    .toc.toc-scrollable { overscroll-behavior-y: contain; overflow-anchor: none }
+    .toc:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
     .toc-label { margin: 0 0 15px; color: var(--muted); font: 700 11px/1.2 ui-monospace, monospace; letter-spacing: .18em; text-transform: uppercase }
     .toc a { position: relative; display: block; padding: 8px 0 8px 12px; color: var(--muted); font-size: 13.5px; line-height: 1.32; text-decoration: none }
     .toc a.active { color: var(--accent-dark); font-weight: 700 }
@@ -1143,6 +1151,78 @@ document.querySelectorAll('[data-copy-target]').forEach(function(b){b.addEventLi
       if (document.activeElement === closeButton) box.focus(); else closeButton.focus();
     }
   });
+})();
+</script>
+<script>
+(function () {
+  const toc = document.querySelector('.toc');
+  const article = document.querySelector('main article');
+  const sections = Array.from(toc.querySelectorAll('a[href^="#"]'), function (link) {
+    return document.getElementById(link.hash.slice(1));
+  }).filter(Boolean);
+  const first = sections[0];
+  const last = sections[sections.length - 1];
+  let expectedToc = null;
+  let expectedPage = null;
+
+  function scrollRange() {
+    return toc.scrollHeight - toc.clientHeight;
+  }
+
+  function sectionTop(section) {
+    const margin = parseFloat(getComputedStyle(section).scrollMarginTop);
+    return window.scrollY + section.getBoundingClientRect().top - margin;
+  }
+
+  function pageRange() {
+    return [
+      Math.max(0, sectionTop(first)),
+      Math.min(sectionTop(last), document.documentElement.scrollHeight - window.innerHeight)
+    ];
+  }
+
+  function followPage() {
+    const range = scrollRange();
+    toc.classList.toggle('toc-scrollable', range > 0);
+    toc.tabIndex = range > 0 ? 0 : -1;
+    if (range <= 0) return;
+    const [start, end] = pageRange();
+    if (end <= start) return;
+    const progress = Math.max(0, Math.min(1, (window.scrollY - start) / (end - start)));
+    const position = Math.round(progress * range);
+    if (Math.abs(toc.scrollTop - position) < 1) return;
+    toc.scrollTop = position;
+    expectedToc = toc.scrollTop;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (window.scrollY === expectedPage) return;
+    expectedPage = null;
+    followPage();
+  }, { passive: true });
+
+  toc.addEventListener('scroll', function () {
+    const range = scrollRange();
+    if (toc.scrollTop === expectedToc || range <= 0) return;
+    expectedToc = null;
+    if (!toc.matches(':hover, :focus-within')) return;
+    const [start, end] = pageRange();
+    if (end <= start) return;
+    window.scrollTo({ top: start + (end - start) * toc.scrollTop / range, behavior: 'instant' });
+    expectedPage = window.scrollY;
+  }, { passive: true });
+
+  toc.addEventListener('click', function (event) {
+    if (event.target.closest('a[href^="#"]')) {
+      toc.scrollTo({ top: toc.scrollTop, behavior: 'instant' });
+    }
+  });
+
+  const resize = new ResizeObserver(followPage);
+  resize.observe(toc);
+  resize.observe(article);
+  window.addEventListener('load', followPage);
+  followPage();
 })();
 </script>
 <!-- pageviews:start -->
