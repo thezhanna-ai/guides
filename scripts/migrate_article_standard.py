@@ -86,6 +86,14 @@ def normalize_h1_class(page):
     return page[: match.start()] + new_h1 + page[match.end() :], True
 
 
+def article_tail(page):
+    for marker in ('<section class="cta"', '</article>', '</main>', '<footer'):
+        position = page.find(marker)
+        if position >= 0:
+            return position
+    raise ValueError("Не найден конец статьи")
+
+
 def add_share_blocks(page, canonical, title):
     blocks = list(SHARE_RE.finditer(page))
     count = len(blocks)
@@ -96,9 +104,7 @@ def add_share_blocks(page, canonical, title):
         existing = blocks[0].group(0)
         has_top = "share-top" in existing.split('class="', 1)[1].split('"', 1)[0].split()
         missing = share_block(canonical, title, top=not has_top)
-        cta = page.find('<section class="cta"')
-        if cta < 0:
-            raise ValueError("нет хвостового cta")
+        cta = article_tail(page)
         page = page[:cta] + "\n" + missing + "\n\n" + page[cta:]
         return normalize_share_positions(page), True
     if count != 0:
@@ -112,9 +118,7 @@ def add_share_blocks(page, canonical, title):
     page = page[:first_section] + top + page[first_section:]
 
     bottom = "\n" + share_block(canonical, title) + "\n\n"
-    cta = page.find('<section class="cta"', first_section + len(top))
-    if cta < 0:
-        raise ValueError("нет хвостового cta")
+    cta = article_tail(page)
     question = list(re.finditer(r'<p\b[^>]*class=["\'][^"\']*\bcta-question\b[^"\']*["\'][^>]*>', page[:cta], re.I))
     help_banner = page.find('<section class="help-banner"', first_section + len(top), cta)
     bottom_anchor = question[-1].start() if question else help_banner if help_banner >= 0 else cta
@@ -168,9 +172,7 @@ def normalize_share_positions(page):
             top_anchor = h1.end() + level_mark.end() if level_mark else h1.end()
     normalized = without[:top_anchor].rstrip() + "\n\n" + top + "\n\n" + without[top_anchor:].lstrip()
 
-    cta = normalized.find('<section class="cta"')
-    if cta < 0:
-        raise ValueError("нет хвостового cta")
+    cta = article_tail(normalized)
     question = list(re.finditer(r'<p\b[^>]*class=["\'][^"\']*\bcta-question\b[^"\']*["\'][^>]*>', normalized[:cta], re.I))
     help_banner = normalized.rfind('<section class="help-banner"', 0, cta)
     question_anchor = question[-1].start() if question else help_banner if help_banner >= 0 else cta
