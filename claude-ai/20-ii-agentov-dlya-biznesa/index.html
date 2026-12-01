@@ -1091,6 +1091,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 
@@ -1453,7 +1467,7 @@ article .night-table .mobile-table-card:nth-child(even) {
 <button class="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
 </div></div></div></header>
 <div class="page-shell">
-<nav class="toc" aria-label="Содержание"><p class="toc-label">В статье</p><a href="#dva-puti">Два пути для каждой роли</a><a href="#podgotovka">Подготовка к работе</a><ol class="toc-group"><li><a href="#proekt-v-brauzere">Создаём проект в Claude</a></li><li><a href="#gotovyy-fayl">Получаем файл для сохранения</a></li><li><a href="#podklyucheniya">Доступ к документу или сервису</a></li><li><a href="#papka-desktop">Рабочая папка в настольном Claude</a></li><li><a href="#papka-claude-code">Создание рабочей папки для Claude Code</a></li><li><a href="#poisk-podgotovka">Поиск по открытым источникам</a></li><li><a href="#raspisanie-podgotovka">Задача по расписанию в Claude</a></li><li><a href="#povtornaya-proverka">Повторный запуск и проверка результата</a></li></ol><a href="#agenty">20 ИИ-помощников для тебя и бизнеса</a><ol class="toc-group"><li><a href="#rol-01">01. Почта</a></li><li><a href="#bez-konnektora">Своя почта без подключения к Claude</a></li><li><a href="#rol-02">02. Личный помощник</a></li><li><a href="#rol-03">03. Календарь</a></li><li><a href="#rol-04">04. Заметки встреч</a></li><li><a href="#rol-05">05. Контент</a></li><li><a href="#rol-06">06. Соцсети</a></li><li><a href="#rol-07">07. Поиск (SEO)</a></li><li><a href="#rol-08">08. Личные сообщения</a></li><li><a href="#rol-09">09. Исследователь</a></li><li><a href="#rol-10">10. Конкуренты</a></li><li><a href="#rol-11">11. Анализ данных</a></li><li><a href="#rol-12">12. Программист</a></li><li><a href="#rol-13">13. Подбор сотрудников</a></li><li><a href="#rol-14">14. Адаптация новичков</a></li><li><a href="#rol-15">15. Счета</a></li><li><a href="#rol-16">16. Расходы</a></li><li><a href="#rol-17">17. Лидогенерация</a></li><li><a href="#rol-18">18. Повторное касание</a></li><li><a href="#rol-19">19. Коммерческие предложения</a></li><li><a href="#rol-20">20. Поддержка</a></li></ol><a href="#ustanovka">Повторяем задачу без нового объяснения</a><a href="#oshibki">Если помощник делает не то</a><a href="#pamyatka">Выбираем первого помощника</a><a href="#voprosy">Частые вопросы</a><a href="#dalshe">Передай задачи из почты в план</a></nav>
+<nav class="toc" aria-label="Содержание" tabindex="0"><p class="toc-label">В статье</p><a href="#dva-puti">Два пути для каждой роли</a><a href="#podgotovka">Подготовка к работе</a><ol class="toc-group"><li><a href="#proekt-v-brauzere">Создаём проект в Claude</a></li><li><a href="#gotovyy-fayl">Получаем файл для сохранения</a></li><li><a href="#podklyucheniya">Доступ к документу или сервису</a></li><li><a href="#papka-desktop">Рабочая папка в настольном Claude</a></li><li><a href="#papka-claude-code">Создание рабочей папки для Claude Code</a></li><li><a href="#poisk-podgotovka">Поиск по открытым источникам</a></li><li><a href="#raspisanie-podgotovka">Задача по расписанию в Claude</a></li><li><a href="#povtornaya-proverka">Повторный запуск и проверка результата</a></li></ol><a href="#agenty">20 ИИ-помощников для тебя и бизнеса</a><ol class="toc-group"><li><a href="#rol-01">01. Почта</a></li><li><a href="#bez-konnektora">Своя почта без подключения к Claude</a></li><li><a href="#rol-02">02. Личный помощник</a></li><li><a href="#rol-03">03. Календарь</a></li><li><a href="#rol-04">04. Заметки встреч</a></li><li><a href="#rol-05">05. Контент</a></li><li><a href="#rol-06">06. Соцсети</a></li><li><a href="#rol-07">07. Поиск (SEO)</a></li><li><a href="#rol-08">08. Личные сообщения</a></li><li><a href="#rol-09">09. Исследователь</a></li><li><a href="#rol-10">10. Конкуренты</a></li><li><a href="#rol-11">11. Анализ данных</a></li><li><a href="#rol-12">12. Программист</a></li><li><a href="#rol-13">13. Подбор сотрудников</a></li><li><a href="#rol-14">14. Адаптация новичков</a></li><li><a href="#rol-15">15. Счета</a></li><li><a href="#rol-16">16. Расходы</a></li><li><a href="#rol-17">17. Лидогенерация</a></li><li><a href="#rol-18">18. Повторное касание</a></li><li><a href="#rol-19">19. Коммерческие предложения</a></li><li><a href="#rol-20">20. Поддержка</a></li></ol><a href="#ustanovka">Повторяем задачу без нового объяснения</a><a href="#oshibki">Если помощник делает не то</a><a href="#pamyatka">Выбираем первого помощника</a><a href="#voprosy">Частые вопросы</a><a href="#dalshe">Передай задачи из почты в план</a></nav>
 <main><article>
 <nav class="breadcrumbs" aria-label="Путь к статье в шапке"><ol><li><a href="/">Главная</a></li><li><span aria-current="page">20 ИИ-агентов для бизнеса</span></li></ol></nav>
 <header id="nachalo">

@@ -1090,6 +1090,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 
@@ -1374,7 +1388,7 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
 <div class="header-actions"><div class="handout-title">Утренняя сводка</div><div class="header-controls">
 <button class="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
 </div></div></div></header>
-<div class="page-shell"><nav class="toc" aria-label="Содержание"><p class="toc-label">В статье</p><a href="#virusnoe-obeshchanie">Что не сходится в вирусном обещании</a><a href="#skhema">Схема из четырёх программ</a><a href="#ustanovka">Как собрать сводку</a><a href="#kod">Код четырёх программ</a><a href="#raspisanie">Расписание на будни</a><a href="#chto-lomaetsya">Что ломается</a><a href="#faq">Частые вопросы</a></nav><main><article>
+<div class="page-shell"><nav class="toc" aria-label="Содержание" tabindex="0"><p class="toc-label">В статье</p><a href="#virusnoe-obeshchanie">Что не сходится в вирусном обещании</a><a href="#skhema">Схема из четырёх программ</a><a href="#ustanovka">Как собрать сводку</a><a href="#kod">Код четырёх программ</a><a href="#raspisanie">Расписание на будни</a><a href="#chto-lomaetsya">Что ломается</a><a href="#faq">Частые вопросы</a></nav><main><article>
 <nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="/">Главная</a></li><li><span aria-current="page">Утренняя сводка по рынку: 4 программы без выдумок</span></li></ol></nav>
 <header id="nachalo"><figure class="cover cover-v2"><img src="assets/oblozhka.webp" width="1600" height="840" alt="Обложка «Сводка по рынку. 4 программы к утру»: распечатанная сводка на тёмном столе утром" loading="eager" decoding="async" fetchpriority="high"><figcaption>Четыре программы собирают подачи, цены, отчётность и честный список пропусков</figcaption></figure>
 <h1 class="article-standard-h1">Утренняя сводка по рынку: 4 программы без выдумок</h1>

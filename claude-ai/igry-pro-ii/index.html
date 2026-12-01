@@ -1084,6 +1084,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 <style id="konspekt-editorial">
@@ -1385,7 +1399,7 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
 <div class="header-actions"><div class="handout-title">7 игр про ИИ</div><div class="header-controls">
 <button aria-label="Переключить тему" class="theme-toggle" title="Переключить тему" type="button">◐</button>
 </div></div></div></header>
-<div class="page-shell"><nav aria-label="Содержание" class="toc"><p class="toc-label">Содержание</p><a href="#razdel-1">Выбери опыт по своему вопросу</a><a href="#razdel-2">Agent Maze: когда цель без ограничения ведёт в бурю</a><a href="#razdel-3">PlayPlain: почему в strawberry ИИ видит две r</a><a href="#razdel-4">Art Palette: как ИИ ищет картины по пяти цветам</a><a href="#razdel-5">AlphaLudo: нейросеть делает ход и показывает свои шансы</a><a href="#razdel-6">Agent Breaker: учебные атаки на ИИ-агентов</a><a href="#razdel-7">Tensor Trust: защита промпта против атаки</a><a href="#razdel-8">Steerscope: посмотреть прогноз по слоям и изменить направление</a><a href="#razdel-9">Как выбрать первую игру</a><a href="#razdel-10">Что ломается и что делать</a><a class="toc-sub" href="#istochniki-h">Источники</a><a href="#razdel-12">Памятка перед первым запуском</a><a href="#razdel-13">Частые вопросы</a><a href="#razdel-14">Ещё по теме</a><a href="#svoi-proekt">Что можно делать с нейросетями, если не знаешь кода?</a></nav><main><article>
+<div class="page-shell"><nav aria-label="Содержание" class="toc" tabindex="0"><p class="toc-label">Содержание</p><a href="#razdel-1">Выбери опыт по своему вопросу</a><a href="#razdel-2">Agent Maze: когда цель без ограничения ведёт в бурю</a><a href="#razdel-3">PlayPlain: почему в strawberry ИИ видит две r</a><a href="#razdel-4">Art Palette: как ИИ ищет картины по пяти цветам</a><a href="#razdel-5">AlphaLudo: нейросеть делает ход и показывает свои шансы</a><a href="#razdel-6">Agent Breaker: учебные атаки на ИИ-агентов</a><a href="#razdel-7">Tensor Trust: защита промпта против атаки</a><a href="#razdel-8">Steerscope: посмотреть прогноз по слоям и изменить направление</a><a href="#razdel-9">Как выбрать первую игру</a><a href="#razdel-10">Что ломается и что делать</a><a class="toc-sub" href="#istochniki-h">Источники</a><a href="#razdel-12">Памятка перед первым запуском</a><a href="#razdel-13">Частые вопросы</a><a href="#razdel-14">Ещё по теме</a><a href="#svoi-proekt">Что можно делать с нейросетями, если не знаешь кода?</a></nav><main><article>
 <nav aria-label="Хлебные крошки" class="breadcrumbs">
 <ol>
 <li><a href="/">Главная</a></li>

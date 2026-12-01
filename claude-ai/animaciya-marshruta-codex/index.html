@@ -608,6 +608,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 <style id="konspekt-editorial">
@@ -926,7 +940,7 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
 <div class="header-actions"><div class="handout-title">Свой маршрут</div><div class="header-controls">
 <button aria-label="Переключить тему" class="theme-toggle" title="Переключить тему" type="button">◐</button>
 </div></div></div></header>
-<div class="page-shell"><nav aria-label="Содержание" class="toc"><ul><li><a href="#plan">1. Подготовь схему</a></li><li><a href="#proekt">2. Открой проект и новый диалог</a></li><li><a href="#zapros">3. Опиши дорогу</a></li><li><a href="#proverka">4. Проверь путь и получи видео</a></li><li><a href="#primer">Ещё один пример: поездка по городу</a></li><li><a href="#trening">Материалы для тренировки</a></li><li><a href="#faq">Вопросы</a></li><li><a href="#istochniki">Источники</a></li></ul></nav><main><article><header id="nachalo"><p class="eyebrow">Инструкция · Анимация кодом · 19 ноября 2026</p><h1 class="article-standard-h1">Как сделать анимацию маршрута в Codex без видеогенерации</h1>
+<div class="page-shell"><nav aria-label="Содержание" class="toc" tabindex="0"><ul><li><a href="#plan">1. Подготовь схему</a></li><li><a href="#proekt">2. Открой проект и новый диалог</a></li><li><a href="#zapros">3. Опиши дорогу</a></li><li><a href="#proverka">4. Проверь путь и получи видео</a></li><li><a href="#primer">Ещё один пример: поездка по городу</a></li><li><a href="#trening">Материалы для тренировки</a></li><li><a href="#faq">Вопросы</a></li><li><a href="#istochniki">Источники</a></li></ul></nav><main><article><header id="nachalo"><p class="eyebrow">Инструкция · Анимация кодом · 19 ноября 2026</p><h1 class="article-standard-h1">Как сделать анимацию маршрута в Codex без видеогенерации</h1>
 <p class="uroven-metka green" style="display:inline-block;margin:16px 0 0;padding:5px 12px;border-radius:999px;background:var(--guide-color-success-paper);color:var(--guide-color-success-ink);font:700 13px/1.3 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Arial,sans-serif">Начальный уровень</p><p class="lead">«Я у вашего дома. В какую арку заходить?» Если у тебя салон или керамическая мастерская во дворе, знакомый адрес ещё не гарантирует, что клиент найдёт дверь. Вместе с подтверждением записи можно отправить короткое видео. На нём видно, из какого выхода метро выйти, где свернуть с улицы и в какую дверь постучать.</p><p>Нарисуй дорогу хоть на бумаге, сфотографируй и укажи ориентиры. Codex напишет код, который проведёт по схеме человечка, и сохранит видео. Клиент сможет открыть его прямо в переписке. Отдельное приложение или маршрут в Яндекс Картах и Google Картах для этого не нужны.</p><p>Попробуем на простой схеме. Гость заходит в здание, обходит стойку регистрации и доходит до лекционного зала. Сначала покажем Кодексу, где можно пройти, затем попросим его оживить маршрут.</p>
 <!-- seo:breadcrumbs:start -->
 <nav aria-label="Хлебные крошки" style="margin:12px 0;font:14px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif"><a href="/">Инструкции по нейросетям</a> <span aria-hidden="true"> / </span><span aria-current="page">Как сделать анимацию маршрута в Codex без видеогенерации</span></nav>

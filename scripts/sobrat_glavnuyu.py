@@ -82,9 +82,18 @@ def dobavit_pageviews(html):
 
 def dobavit_quality(html):
     """Embed the shared accessibility styles at their existing cascade position."""
-    pattern = re.compile(r'<!-- quality:start -->.*?<!-- quality:end -->|<link\b(?=[^>]*\bhref=[\'\"]/assets/quality\.css[\'\"])[^>]*>', re.S)
+    pattern = re.compile(
+        r'<!-- quality:start -->.*?<!-- quality:end -->'
+        r'|<style\b(?=[^>]*\bid=[\'\"]guide-quality[\'\"])[^>]*>.*?</style>'
+        r'|<link\b(?=[^>]*\bhref=[\'\"](?:/|(?:\.\./)*)assets/quality\.css[\'\"])[^>]*>',
+        re.S | re.I)
     if not pattern.search(html):
         return html
+    # Keep the native contents scroller reachable without a mouse as well.
+    html = re.sub(
+        r"<(?P<tag>nav|aside)\b(?P<attrs>[^>]*\bclass=[\'\"]toc(?:\s[^\'\"]*)?[\'\"][^>]*)>",
+        lambda m: m[0] if re.search(r"\btabindex\s*=", m['attrs'], re.I)
+        else '<' + m['tag'] + m['attrs'] + ' tabindex="0">', html, flags=re.I)
     css = (KORNI / "assets" / "quality.css").read_text(encoding="utf-8").strip()
     block = '<!-- quality:start -->\n<style id="guide-quality">\n' + css + '\n</style>\n<!-- quality:end -->'
     return pattern.sub(lambda _: block, html)

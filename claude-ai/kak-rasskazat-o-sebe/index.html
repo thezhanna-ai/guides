@@ -656,6 +656,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 <link rel="stylesheet" href="../../assets/article-sharing.css">
@@ -826,7 +840,7 @@ body { font: 18.4px/1.65 Spectral, Georgia, serif }
 </div>
 </header>
 <div class="page-shell">
-<nav class="toc" aria-label="Содержание"><p class="toc-label">Содержание</p><a href="#podgotovka">Инструкции, память и история чатов</a>
+<nav class="toc" aria-label="Содержание" tabindex="0"><p class="toc-label">Содержание</p><a href="#podgotovka">Инструкции, память и история чатов</a>
 <a href="#general">Личные настройки Claude</a>
 <a class="toc-sub" href="#settings">1. Где открыть настройки</a>
 <a href="#pamyat">Просмотр и правка памяти</a>

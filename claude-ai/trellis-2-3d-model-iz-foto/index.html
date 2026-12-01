@@ -1084,6 +1084,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 <style id="konspekt-editorial">
@@ -1390,7 +1404,7 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
 <div class="header-actions"><div class="handout-title">3D из одного фото</div><div class="header-controls">
 <button aria-label="Переключить тему" class="theme-toggle" title="Переключить тему" type="button">◐</button>
 </div></div></div></header>
-<div class="page-shell"><nav aria-label="Содержание" class="toc"><p class="toc-label">Содержание</p><a href="#razdel-1">Trellis 2: 3D-модель из фото за две кнопки</a><a href="#razdel-2">Что умеет Trellis 2 и где у неё границы</a><a href="#razdel-3">Кому нужна 3D-модель из одного фото</a><a href="#razdel-4">Ещё 6 открытых инструментов от ИИ-гигантов</a><a href="#razdel-5">Как скачать проект с GitHub и прочитать инструкцию</a><a href="#razdel-6">Перед установкой выбери способ запуска</a><a href="#razdel-7">Что нужно, чтобы запустить у себя</a><a class="toc-sub" href="#razdel-8">Можно ли на этом зарабатывать</a><a href="#razdel-9">Доступ и ограничения запуска</a><a href="#razdel-10">Где спотыкаются</a><a href="#razdel-11">Что проверить перед показом модели</a><a class="toc-sub" href="#istochniki-h">Источники</a><a href="#razdel-13">Памятка: 3D из одного фото</a><a href="#razdel-14">Частые вопросы</a><a href="#razdel-15">Ещё по теме</a><a href="#svoi-proekt">Что можно делать с нейросетями, если не знаешь кода?</a></nav><main><article>
+<div class="page-shell"><nav aria-label="Содержание" class="toc" tabindex="0"><p class="toc-label">Содержание</p><a href="#razdel-1">Trellis 2: 3D-модель из фото за две кнопки</a><a href="#razdel-2">Что умеет Trellis 2 и где у неё границы</a><a href="#razdel-3">Кому нужна 3D-модель из одного фото</a><a href="#razdel-4">Ещё 6 открытых инструментов от ИИ-гигантов</a><a href="#razdel-5">Как скачать проект с GitHub и прочитать инструкцию</a><a href="#razdel-6">Перед установкой выбери способ запуска</a><a href="#razdel-7">Что нужно, чтобы запустить у себя</a><a class="toc-sub" href="#razdel-8">Можно ли на этом зарабатывать</a><a href="#razdel-9">Доступ и ограничения запуска</a><a href="#razdel-10">Где спотыкаются</a><a href="#razdel-11">Что проверить перед показом модели</a><a class="toc-sub" href="#istochniki-h">Источники</a><a href="#razdel-13">Памятка: 3D из одного фото</a><a href="#razdel-14">Частые вопросы</a><a href="#razdel-15">Ещё по теме</a><a href="#svoi-proekt">Что можно делать с нейросетями, если не знаешь кода?</a></nav><main><article>
 <nav aria-label="Хлебные крошки" class="breadcrumbs">
 <ol>
 <li><a href="/">Главная</a></li>

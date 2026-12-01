@@ -618,6 +618,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 <style id="konspekt-editorial">
@@ -759,7 +773,7 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
 <div class="header-actions"><div class="handout-title">Разобрать дела: 4 запроса в ChatGPT</div><div class="header-controls">
 <button aria-label="Переключить тему" class="theme-toggle" title="Переключить тему" type="button">◐</button>
 </div></div></div></header>
-<div class="page-shell"><nav aria-label="Содержание" class="toc"><p class="toc-label">Содержание</p><a href="#razdel-1">Почему все вопросы задаём в одном чате</a><a href="#razdel-2">Подготовь факты для разговора</a><a href="#razdel-3">Шаг 1. Включи голосовой режим</a><a href="#razdel-4">Шаг 2. Расскажи о делах и попроси записать их списком</a><a href="#razdel-5">Шаг 3. Попроси составить план на день</a><a href="#razdel-6">Шаг 4. Попроси нейросеть сделать часть дел за тебя</a><a href="#razdel-7">Шаг 5. Спроси, за какое дело взяться первым</a><a href="#razdel-8">Необязательно: найди повторы и убери лишнее</a><a href="#razdel-9">Необязательно: подготовь запрос для передачи дела</a><a href="#razdel-10">Каждому оставшемуся делу дай один ответ</a><a href="#razdel-11">Если список и план не сходятся</a><a href="#razdel-12">Памятка перед следующей неделей</a><a href="#razdel-13">Вопросы о передаче задач</a><a href="#razdel-14">Что написать, если непонятно, как продолжить?</a><a href="#razdel-15">Источники</a><a href="#razdel-16">Ещё по теме</a><a href="#svoi-proekt">Что можно делать с нейросетями, если не знаешь кода?</a></nav><main><article><header id="nachalo"><p class="eyebrow">Инструкция · ChatGPT</p><h1 class="article-standard-h1">Разобрать завал дел в ChatGPT: 4 запроса в одном чате</h1>
+<div class="page-shell"><nav aria-label="Содержание" class="toc" tabindex="0"><p class="toc-label">Содержание</p><a href="#razdel-1">Почему все вопросы задаём в одном чате</a><a href="#razdel-2">Подготовь факты для разговора</a><a href="#razdel-3">Шаг 1. Включи голосовой режим</a><a href="#razdel-4">Шаг 2. Расскажи о делах и попроси записать их списком</a><a href="#razdel-5">Шаг 3. Попроси составить план на день</a><a href="#razdel-6">Шаг 4. Попроси нейросеть сделать часть дел за тебя</a><a href="#razdel-7">Шаг 5. Спроси, за какое дело взяться первым</a><a href="#razdel-8">Необязательно: найди повторы и убери лишнее</a><a href="#razdel-9">Необязательно: подготовь запрос для передачи дела</a><a href="#razdel-10">Каждому оставшемуся делу дай один ответ</a><a href="#razdel-11">Если список и план не сходятся</a><a href="#razdel-12">Памятка перед следующей неделей</a><a href="#razdel-13">Вопросы о передаче задач</a><a href="#razdel-14">Что написать, если непонятно, как продолжить?</a><a href="#razdel-15">Источники</a><a href="#razdel-16">Ещё по теме</a><a href="#svoi-proekt">Что можно делать с нейросетями, если не знаешь кода?</a></nav><main><article><header id="nachalo"><p class="eyebrow">Инструкция · ChatGPT</p><h1 class="article-standard-h1">Разобрать завал дел в ChatGPT: 4 запроса в одном чате</h1>
 <p class="uroven-metka green" style="display:inline-block;margin:16px 0 0;padding:5px 12px;border-radius:999px;background:var(--guide-color-success-paper);color:var(--guide-color-success-ink);font:700 13px/1.3 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Arial,sans-serif">Начальный уровень</p>
 <p class="lead">С ChatGPT можно собрать дела в один список, составить план дня и выбрать, что поручить нейросети, продолжая разговор в одном чате. В статье последовательно соберём дела, составим план и выберем первое действие, а затем разберём два необязательных запроса для поиска повторов и подготовки задания помощнику.</p><figure class="cover cover-v2"><img alt="На современном матовом столе гора разноцветных стикеров и распечаток со списками дел, рядом смартфон и ровная стопка бумаг" data-full-src="assets/oblozhka.webp" decoding="async" fetchpriority="high" height="840" loading="eager" sizes="(max-width: 860px) calc(100vw - 40px), 780px" src="assets/oblozhka.webp" srcset="assets/oblozhka.reading-1600.webp?v=50a6bab33be6 1600w" width="1600"/><figcaption>Расскажем обо всех делах в чате и разберёмся, за что взяться первым</figcaption></figure>
 <p class="meta">Обновлено 1 ноября 2026</p>

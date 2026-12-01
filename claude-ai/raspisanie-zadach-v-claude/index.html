@@ -169,6 +169,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 <!-- privacy:head:start -->
@@ -814,7 +828,7 @@ figure + .result, figure + p, figure + ol { margin-top: 20px }
 <div class="header-actions"><div class="handout-title">Письма и встречи к 7:30. Поставь Клоду задачу по расписанию</div><div class="header-controls">
 <button aria-label="Переключить тему" class="theme-toggle" title="Переключить тему" type="button">◐</button>
 </div></div></div></header>
-<div class="page-shell"><nav aria-label="Содержание" class="toc"><p class="toc-label">В статье</p><a href="#korotkiy-marshrut">Короткий маршрут</a><a href="#podrobnyy-marshrut">Подробный маршрут</a><a class="toc-sub" href="#dostup">Шаг 1. Выбери место запуска и проверь доступ</a><a class="toc-sub toc-sub-deep" href="#vybor-podrazdel-1">Облако или свой компьютер</a><a class="toc-sub" href="#istochniki">Шаг 2. Подключи Gmail и Google Calendar</a><a class="toc-sub" href="#zadacha">Шаг 3. Создай задачу на каждый понедельник</a><a class="toc-sub" href="#proverka">Шаг 4. Открой задачу и первый результат</a><a class="toc-sub" href="#okno-limitov">Пример: сдвиг пятичасового окна</a><a class="toc-sub" href="#primer">Пример с пустой почтой</a><a class="toc-sub" href="#oblako">Необязательно: расписание Claude Code для проекта на GitHub</a><a class="toc-sub" href="#upravlenie">Пауза, изменения и локальный запуск</a><a class="toc-sub" href="#oshibki">Если кнопки или результата нет</a><a class="toc-sub" href="#pamyatka">Памятка перед запуском</a><a class="toc-sub" href="#voprosy">Частые вопросы</a><a class="toc-sub" href="#sources">Источники</a><a href="#eshche-po-teme">Ещё по теме</a></nav><main><article>
+<div class="page-shell"><nav aria-label="Содержание" class="toc" tabindex="0"><p class="toc-label">В статье</p><a href="#korotkiy-marshrut">Короткий маршрут</a><a href="#podrobnyy-marshrut">Подробный маршрут</a><a class="toc-sub" href="#dostup">Шаг 1. Выбери место запуска и проверь доступ</a><a class="toc-sub toc-sub-deep" href="#vybor-podrazdel-1">Облако или свой компьютер</a><a class="toc-sub" href="#istochniki">Шаг 2. Подключи Gmail и Google Calendar</a><a class="toc-sub" href="#zadacha">Шаг 3. Создай задачу на каждый понедельник</a><a class="toc-sub" href="#proverka">Шаг 4. Открой задачу и первый результат</a><a class="toc-sub" href="#okno-limitov">Пример: сдвиг пятичасового окна</a><a class="toc-sub" href="#primer">Пример с пустой почтой</a><a class="toc-sub" href="#oblako">Необязательно: расписание Claude Code для проекта на GitHub</a><a class="toc-sub" href="#upravlenie">Пауза, изменения и локальный запуск</a><a class="toc-sub" href="#oshibki">Если кнопки или результата нет</a><a class="toc-sub" href="#pamyatka">Памятка перед запуском</a><a class="toc-sub" href="#voprosy">Частые вопросы</a><a class="toc-sub" href="#sources">Источники</a><a href="#eshche-po-teme">Ещё по теме</a></nav><main><article>
 <header id="nachalo"><p class="eyebrow">Claude.ai</p>
 <figure class="cover cover-v2"><img alt="Электронный будильник на 7:30 для задачи Claude по расписанию с письмами и встречами" data-full-src="assets/oblozhka.webp" decoding="async" fetchpriority="high" height="840" loading="eager" sizes="(max-width: 860px) calc(100vw - 40px), 780px" src="assets/oblozhka.webp" srcset="assets/oblozhka.reading-1600.webp?v=56a3fb872f46 1600w" width="1600"/><figcaption>Подключение почты и встреч, настройка времени запуска и проверка созданной задачи</figcaption></figure>
 <h1 class="article-standard-h1">Письма и встречи к 7:30. Поставь Клоду задачу по расписанию</h1>

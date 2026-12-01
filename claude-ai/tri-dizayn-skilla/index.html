@@ -1836,6 +1836,7 @@ figure + .result, figure + p, figure + ol { margin-top: 20px }
     .cta .ad-disclosure { overflow-wrap: anywhere }
     @media (prefers-reduced-motion: reduce) { .cta .press-button:hover, .cta .press-button:active { transform: none } }
 </style>
+<!-- quality:start -->
 <style id="guide-quality">
 /* Контраст компонентов и клавиатурный фокус, без изменения бумажной палитры */
 :root { --accent: #FF7A4D; --quality-muted: #596760; --quality-focus: #102F30 }
@@ -1903,7 +1904,22 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
+<!-- quality:end -->
 <style id="konspekt-editorial">
 .konspekt-example { max-width: 700px; margin: 24px auto 38px }
 .konspekt-example .shot img { width: 100%; height: auto; max-height: none; object-fit: contain }
@@ -2140,7 +2156,7 @@ article :is(.info-card,.vizsteps) ol { margin-bottom: 0 }
 <!-- article-ads:style --><link rel="stylesheet" href="../../assets/article-ads.css"></head><body><div class="progress" aria-hidden="true"></div><header class="masthead"><div class="masthead-inner"><a class="brand" href="/">Инструкции по нейросетям</a>
 <div class="header-actions"><div class="handout-title">Пять способов улучшить дизайн сайта</div><div class="header-controls">
 <button class="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
-</div></div></div></header><div class="page-shell"><nav class="toc" aria-label="Содержание"><p class="toc-label">В статье</p><ol class="toc-steps"><li><a href="#step-1">Шаг 1. Сделай копию сайта и открой её папку</a></li><li><a href="#step-2">Шаг 2. Подготовь выбранный инструмент</a><ul class="toc-group"><li><a class="toc-sub" href="#sub-1">01 Taste Skill</a></li><li><a class="toc-sub" href="#sub-2">02 Impeccable</a></li><li><a class="toc-sub" href="#sub-3">03 Установка навыков Эмиля, включая Apple Design</a></li><li><a class="toc-sub" href="#unslop-install">04 Unslop</a></li><li><a class="toc-sub" href="#craft-anything-install">05 Craft Anything. Установка</a></li></ul></li><li><a href="#step-3">Шаг 3. Проверь, что помощник видит навыки</a></li><li><a href="#first-prompts">Шаг 4. Дай первые запросы</a><ul class="toc-group"><li><a class="toc-sub" href="#sub-4">01 Taste Skill. Композиция</a></li><li><a class="toc-sub" href="#sub-5">02 Impeccable. Точные детали</a></li><li><a class="toc-sub" href="#sub-6">03 Анимация и жесты с навыками Эмиля</a></li><li><a class="toc-sub" href="#unslop-first-screen">04 Unslop. Редизайн страницы</a></li><li><a class="toc-sub" href="#craft-anything">05 Craft Anything. Страница по примеру</a></li></ul></li><li><a href="#step-5">Шаг 5. Сравни до и после</a></li><li><a href="#step-8">Выбери команду Impeccable по проблеме</a></li><li><a href="#step-7">Не перепутай навыки Эмиля с Motion</a></li><li><a href="#step-9">Учитывай версию установленного навыка</a></li><li><a href="#step-10">Исправь типовые ошибки</a></li><li><a href="#step-13">Проверь то, что оформление не решает</a></li><li><a href="#step-12">Частые вопросы</a></li><li><a href="#istochniki">Источники</a></li><li><a href="#eshche-po-teme">Ещё по теме</a></li><li><a href="#dalee-po-teme">Дальше по теме</a></li></ol></nav><main><article><header id="nachalo"><p class="eyebrow">CLAUDE CODE · ДИЗАЙН САЙТА</p><h1 class="article-standard-h1">Пять способов улучшить дизайн сайта с ИИ</h1>
+</div></div></div></header><div class="page-shell"><nav class="toc" aria-label="Содержание" tabindex="0"><p class="toc-label">В статье</p><ol class="toc-steps"><li><a href="#step-1">Шаг 1. Сделай копию сайта и открой её папку</a></li><li><a href="#step-2">Шаг 2. Подготовь выбранный инструмент</a><ul class="toc-group"><li><a class="toc-sub" href="#sub-1">01 Taste Skill</a></li><li><a class="toc-sub" href="#sub-2">02 Impeccable</a></li><li><a class="toc-sub" href="#sub-3">03 Установка навыков Эмиля, включая Apple Design</a></li><li><a class="toc-sub" href="#unslop-install">04 Unslop</a></li><li><a class="toc-sub" href="#craft-anything-install">05 Craft Anything. Установка</a></li></ul></li><li><a href="#step-3">Шаг 3. Проверь, что помощник видит навыки</a></li><li><a href="#first-prompts">Шаг 4. Дай первые запросы</a><ul class="toc-group"><li><a class="toc-sub" href="#sub-4">01 Taste Skill. Композиция</a></li><li><a class="toc-sub" href="#sub-5">02 Impeccable. Точные детали</a></li><li><a class="toc-sub" href="#sub-6">03 Анимация и жесты с навыками Эмиля</a></li><li><a class="toc-sub" href="#unslop-first-screen">04 Unslop. Редизайн страницы</a></li><li><a class="toc-sub" href="#craft-anything">05 Craft Anything. Страница по примеру</a></li></ul></li><li><a href="#step-5">Шаг 5. Сравни до и после</a></li><li><a href="#step-8">Выбери команду Impeccable по проблеме</a></li><li><a href="#step-7">Не перепутай навыки Эмиля с Motion</a></li><li><a href="#step-9">Учитывай версию установленного навыка</a></li><li><a href="#step-10">Исправь типовые ошибки</a></li><li><a href="#step-13">Проверь то, что оформление не решает</a></li><li><a href="#step-12">Частые вопросы</a></li><li><a href="#istochniki">Источники</a></li><li><a href="#eshche-po-teme">Ещё по теме</a></li><li><a href="#dalee-po-teme">Дальше по теме</a></li></ol></nav><main><article><header id="nachalo"><p class="eyebrow">CLAUDE CODE · ДИЗАЙН САЙТА</p><h1 class="article-standard-h1">Пять способов улучшить дизайн сайта с ИИ</h1>
 <p class="uroven-metka blue" style="display:inline-block;margin:16px 0 0;padding:5px 12px;border-radius:999px;background:var(--guide-color-info-paper);color:var(--guide-color-info-ink);font:700 13px/1.3 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Arial,sans-serif">Средний уровень</p><p class="lead">На сайте трудно найти нужный раздел или понять, сработала ли кнопка? Здесь есть четыре способа поправить готовый экран и один способ собрать новую страницу по примеру.</p>
 <p>Для правки готового сайта выбери один из первых четырёх способов для Claude Code или Codex. Для новой страницы <a href="#craft-anything">открой инструкцию Craft Anything</a> с установки до первой сборки.</p>
 <div id="design-result" class="editorial-comparison">

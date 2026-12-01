@@ -613,6 +613,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end --><style id="konspekt-editorial">
 .konspekt-example { max-width: 700px; margin: 24px auto 38px }
@@ -969,7 +983,7 @@ h1.article-standard-h1, article h2 { font-family: Unbounded, "Harness Heading Fa
 </head><body><header class="masthead"><div class="masthead-inner"><a class="brand" href="https://pronovoe.com/">Инструкции по нейросетям</a>
 <div class="header-actions"><div class="handout-title">Перенос чатов Claude Code</div><div class="header-controls">
 <button aria-label="Переключить тему" class="theme-toggle" title="Переключить тему" type="button">◐</button>
-</div></div></div></header><div class="page-shell"><nav aria-label="Содержание" class="toc"><p><strong>Содержание</strong></p><ul><li><a href="#start-harness">Как запустить Harness и поставить плагин</a></li><li><a href="#import">Как перенести чаты в Harness</a><ul><li><a href="#one-chat">1. Один чат</a></li><li><a href="#selected-chats">2. Несколько выбранных чатов</a></li><li><a href="#all-chats">3. Все чаты из папки</a></li></ul></li><li><a href="#missing-chats">Если нужного чата нет в списке</a></li><li><a href="#continue-chat">Как продолжить разговор</a></li><li><a href="#text-copy">Как сделать текстовую копию длинного чата</a><ul><li><a href="#prepare-files">1. Подготовь копию исходного файла</a></li><li><a href="#ask-agent">2. Вставь запрос в чат агента</a></li><li><a href="#import-output">3. Импортируй получившийся файл</a></li></ul></li><li><a href="#moroni-result">Что получилось на рабочем чате «Ролик Морони»</a></li><li><a href="#faq">Частые вопросы</a></li><li><a href="#sources">Источники</a></li><li><a href="#concentrate">Что можно делать с нейросетями, если не знаешь кода?</a></li></ul></nav><main class="page-main"><article><h1 class="article-standard-h1">Как перенести чаты Claude Code в DeepSeek Harness</h1>
+</div></div></div></header><div class="page-shell"><nav aria-label="Содержание" class="toc" tabindex="0"><p><strong>Содержание</strong></p><ul><li><a href="#start-harness">Как запустить Harness и поставить плагин</a></li><li><a href="#import">Как перенести чаты в Harness</a><ul><li><a href="#one-chat">1. Один чат</a></li><li><a href="#selected-chats">2. Несколько выбранных чатов</a></li><li><a href="#all-chats">3. Все чаты из папки</a></li></ul></li><li><a href="#missing-chats">Если нужного чата нет в списке</a></li><li><a href="#continue-chat">Как продолжить разговор</a></li><li><a href="#text-copy">Как сделать текстовую копию длинного чата</a><ul><li><a href="#prepare-files">1. Подготовь копию исходного файла</a></li><li><a href="#ask-agent">2. Вставь запрос в чат агента</a></li><li><a href="#import-output">3. Импортируй получившийся файл</a></li></ul></li><li><a href="#moroni-result">Что получилось на рабочем чате «Ролик Морони»</a></li><li><a href="#faq">Частые вопросы</a></li><li><a href="#sources">Источники</a></li><li><a href="#concentrate">Что можно делать с нейросетями, если не знаешь кода?</a></li></ul></nav><main class="page-main"><article><h1 class="article-standard-h1">Как перенести чаты Claude Code в DeepSeek Harness</h1>
 <p class="uroven-metka blue" style="display:inline-block;margin:16px 0 0;padding:5px 12px;border-radius:999px;background:var(--guide-color-info-paper);color:var(--guide-color-info-ink);font:700 13px/1.3 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Arial,sans-serif">Средний уровень</p>
 <p>Claude Code сам записывает переписку на компьютер по ходу работы. Если доступ к Клоду пропал, DeepSeek Harness может открыть историю, которая осталась на диске. После импорта в Harness появится отдельный разговор с прежними сообщениями. Для нового ответа в нём нужно подключить языковую модель. Заранее скачивать чаты или делать экспорт не нужно.</p>
 <p>В Harness установи плагин <code>dsh-chat-import</code> и открой <code>Import Sessions</code>. Плагин сам найдёт локальные чаты. <strong>Можно перенести один разговор, несколько выбранных или все распознанные чаты из папки.</strong> Перенос и новый ответ проверены на рабочем чате «Ролик Морони» на Mac.</p>
@@ -1162,78 +1176,7 @@ document.querySelectorAll('[data-copy-target]').forEach(function(b){b.addEventLi
   });
 })();
 </script>
-<script>
-(function () {
-  const toc = document.querySelector('.toc');
-  const article = document.querySelector('main article');
-  const sections = Array.from(toc.querySelectorAll('a[href^="#"]'), function (link) {
-    return document.getElementById(link.hash.slice(1));
-  }).filter(Boolean);
-  const first = sections[0];
-  const last = sections[sections.length - 1];
-  let expectedToc = null;
-  let expectedPage = null;
 
-  function scrollRange() {
-    return toc.scrollHeight - toc.clientHeight;
-  }
-
-  function sectionTop(section) {
-    const margin = parseFloat(getComputedStyle(section).scrollMarginTop);
-    return window.scrollY + section.getBoundingClientRect().top - margin;
-  }
-
-  function pageRange() {
-    return [
-      Math.max(0, sectionTop(first)),
-      Math.min(sectionTop(last), document.documentElement.scrollHeight - window.innerHeight)
-    ];
-  }
-
-  function followPage() {
-    const range = scrollRange();
-    toc.classList.toggle('toc-scrollable', range > 0);
-    toc.tabIndex = range > 0 ? 0 : -1;
-    if (range <= 0) return;
-    const [start, end] = pageRange();
-    if (end <= start) return;
-    const progress = Math.max(0, Math.min(1, (window.scrollY - start) / (end - start)));
-    const position = Math.round(progress * range);
-    if (Math.abs(toc.scrollTop - position) < 1) return;
-    toc.scrollTop = position;
-    expectedToc = toc.scrollTop;
-  }
-
-  window.addEventListener('scroll', function () {
-    if (window.scrollY === expectedPage) return;
-    expectedPage = null;
-    followPage();
-  }, { passive: true });
-
-  toc.addEventListener('scroll', function () {
-    const range = scrollRange();
-    if (toc.scrollTop === expectedToc || range <= 0) return;
-    expectedToc = null;
-    if (!toc.matches(':hover, :focus-within')) return;
-    const [start, end] = pageRange();
-    if (end <= start) return;
-    window.scrollTo({ top: start + (end - start) * toc.scrollTop / range, behavior: 'instant' });
-    expectedPage = window.scrollY;
-  }, { passive: true });
-
-  toc.addEventListener('click', function (event) {
-    if (event.target.closest('a[href^="#"]')) {
-      toc.scrollTo({ top: toc.scrollTop, behavior: 'instant' });
-    }
-  });
-
-  const resize = new ResizeObserver(followPage);
-  resize.observe(toc);
-  resize.observe(article);
-  window.addEventListener('load', followPage);
-  followPage();
-})();
-</script>
 <!-- pageviews:start -->
 <script>
 (function () {

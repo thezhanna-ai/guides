@@ -587,6 +587,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 <link rel="stylesheet" href="../../assets/article-sharing.css">
@@ -735,7 +749,7 @@ h2 { margin-bottom: 18px; font-size: clamp(23px, 3.3vw, 29px) }
 <button aria-label="Переключить тему" class="theme-toggle" title="Переключить тему" type="button">◐</button>
 </div></div></div></header>
 <div class="page-shell">
-<nav aria-label="Содержание" class="toc"><p class="toc-label">Содержание</p><a href="#kak-polzovatsya">Выбор следующего навыка</a><a href="#uroven-1">1. Работа в папке проекта</a><a href="#uroven-2">2. Правила проекта в файле</a><a href="#uroven-3">3. План, маленькая правка и проверка</a><a href="#uroven-4">4. Сохранённый навык для повторной работы</a><a href="#uroven-5">5. Доступ к внешнему инструменту</a><a href="#uroven-6">6. Проверка по событию</a><a href="#uroven-7">7. Исполнитель, проверяющий и выпуск</a><a href="#esli-neponyatno">Выбор одного следующего действия</a><a href="#oshibki">Что ломается и что делать</a><a href="#pamyatka">Памятка для следующей задачи</a><a href="#voprosy">Частые вопросы</a></nav>
+<nav aria-label="Содержание" class="toc" tabindex="0"><p class="toc-label">Содержание</p><a href="#kak-polzovatsya">Выбор следующего навыка</a><a href="#uroven-1">1. Работа в папке проекта</a><a href="#uroven-2">2. Правила проекта в файле</a><a href="#uroven-3">3. План, маленькая правка и проверка</a><a href="#uroven-4">4. Сохранённый навык для повторной работы</a><a href="#uroven-5">5. Доступ к внешнему инструменту</a><a href="#uroven-6">6. Проверка по событию</a><a href="#uroven-7">7. Исполнитель, проверяющий и выпуск</a><a href="#esli-neponyatno">Выбор одного следующего действия</a><a href="#oshibki">Что ломается и что делать</a><a href="#pamyatka">Памятка для следующей задачи</a><a href="#voprosy">Частые вопросы</a></nav>
 <main>
 <details class="mobile-toc"><summary>Содержание статьи</summary><nav aria-label="Содержание на телефоне"><a href="#kak-polzovatsya">Выбор следующего навыка</a><a href="#uroven-1">1. Работа в папке проекта</a><a href="#uroven-2">2. Правила проекта в файле</a><a href="#uroven-3">3. План, маленькая правка и проверка</a><a href="#uroven-4">4. Сохранённый навык для повторной работы</a><a href="#uroven-5">5. Доступ к внешнему инструменту</a><a href="#uroven-6">6. Проверка по событию</a><a href="#uroven-7">7. Исполнитель, проверяющий и выпуск</a><a href="#esli-neponyatno">Выбор одного следующего действия</a><a href="#oshibki">Что ломается и что делать</a><a href="#pamyatka">Памятка для следующей задачи</a><a href="#voprosy">Частые вопросы</a></nav></details>
 <article>

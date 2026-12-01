@@ -664,6 +664,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 
@@ -809,7 +823,7 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
 <div class="header-actions"><div class="handout-title">15 этапов работы над проектом в Claude Code и Codex</div><div class="header-controls">
 <button class="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
 </div></div></div></header>
-<div class="page-shell"><nav class="toc" aria-label="Содержание">
+<div class="page-shell"><nav class="toc" aria-label="Содержание" tabindex="0">
       <p class="toc-label">15 этапов</p>
       <a href="#zadacha-1">1. Требования</a><a href="#zadacha-2">2. Правила проекта</a><a href="#zadacha-3">3. План до правок</a><a href="#zadacha-4">4. Работа по спецификации</a><a href="#zadacha-5">5. Бриф интерфейса</a><a href="#zadacha-6">6. Шаги реализации</a><a href="#zadacha-7">7. Подходящий MCP</a><a href="#zadacha-8">8. Тестовая база</a><a href="#zadacha-9">9. Проверка безопасности</a><a href="#zadacha-10">10. Причина ошибки</a><a href="#zadacha-11">11. Пользовательские сценарии</a><a href="#zadacha-12">12. Лишний код</a><a href="#zadacha-13">13. История версий</a><a href="#zadacha-14">14. Автопроверки</a><a href="#zadacha-15">15. Повторяемый скилл</a>
     <a href="#faq">Частые вопросы</a></nav><main><article>

@@ -568,6 +568,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 <link rel="stylesheet" href="../../assets/article-sharing.css">
@@ -738,7 +752,7 @@ body { font: 18.4px/1.65 Spectral, Georgia, serif }
 </div>
 </header>
 <div class="page-shell">
-<nav aria-label="Содержание" class="toc"><p class="toc-label">Содержание</p><a href="#zachem">Зачем нужен режим инкогнито</a><a href="#vybor">Выбор между историей и памятью</a><a href="#vklyuchit">Как включить инкогнито</a><a href="#proverka">Как убедиться, что чат не сохранился</a><a href="#granicy">Что инкогнито делает и чего не делает</a><a href="#hranenie">Хранение и рабочий аккаунт</a><a href="#kogda">Когда включать, а когда не стоит</a><a href="#oshibki">Что ломается и что делать</a><a href="#pamyatka">Памятка перед закрытием</a><a href="#voprosy">Частые вопросы</a><a href="#sources">Источники</a></nav>
+<nav aria-label="Содержание" class="toc" tabindex="0"><p class="toc-label">Содержание</p><a href="#zachem">Зачем нужен режим инкогнито</a><a href="#vybor">Выбор между историей и памятью</a><a href="#vklyuchit">Как включить инкогнито</a><a href="#proverka">Как убедиться, что чат не сохранился</a><a href="#granicy">Что инкогнито делает и чего не делает</a><a href="#hranenie">Хранение и рабочий аккаунт</a><a href="#kogda">Когда включать, а когда не стоит</a><a href="#oshibki">Что ломается и что делать</a><a href="#pamyatka">Памятка перед закрытием</a><a href="#voprosy">Частые вопросы</a><a href="#sources">Источники</a></nav>
 <main>
 <article>
 <details class="mobile-toc">

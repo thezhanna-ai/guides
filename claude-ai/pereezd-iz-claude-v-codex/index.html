@@ -608,6 +608,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 <style id="konspekt-editorial">
@@ -933,7 +947,7 @@ article .fig-export .shot { max-width: 390px }
 <div class="header-actions"><div class="handout-title">Как перейти из Claude в Codex, даже если доступ закрыли</div><div class="header-controls">
 <button aria-label="Переключить тему" class="theme-toggle" title="Переключить тему" type="button">◐</button>
 </div></div></div></header>
-<div class="page-shell"><nav aria-label="Содержание" class="toc"><p class="toc-label">Содержание</p><ul class="toc-tree"><li><a class="toc-root" href="#nachalo">Как перейти из Claude в Codex, даже если доступ закрыли</a><ul><li><a class="toc-section" href="#dostup-est">1. Доступ есть и Claude ещё не просил документ</a><ul><li><a class="toc-item" href="#export">Выгрузи переписку из Claude</a></li><li><a class="toc-item" href="#peredacha">Попроси Claude собрать память, правила и первый запрос для Codex</a></li><li><a class="toc-item" href="#backup">Сохрани копию проекта на компьютере и, если есть репозиторий, на GitHub</a></li><li><a class="toc-item" href="#archiv">Достань нужный разговор из архива Claude</a></li><li><a class="toc-item" href="#codex">Открой проект в Codex</a></li></ul></li><li><a class="toc-section" href="#verifikaciya">2. Claude запросил документ, но документ ещё не отправлен</a><ul><li><a class="toc-item" href="#save-accessible">Забери то, что ещё открывается</a></li><li><a class="toc-item" href="#continue-local">Продолжи работу из сохранённой папки</a></li></ul></li><li><a class="toc-section" href="#dostupa-net">3. Аккаунт заблокировали после отправки документа</a><ul><li><a class="toc-item" href="#export-restricted">Поищи экспорт на экране ограничения</a></li><li><a class="toc-item" href="#local">Собери проект из того, что осталось</a></li><li><a class="toc-item" href="#prompts">Дай Codex запрос, если готовой передачи нет</a></li></ul></li></ul></li></ul></nav><main><article><header id="nachalo">
+<div class="page-shell"><nav aria-label="Содержание" class="toc" tabindex="0"><p class="toc-label">Содержание</p><ul class="toc-tree"><li><a class="toc-root" href="#nachalo">Как перейти из Claude в Codex, даже если доступ закрыли</a><ul><li><a class="toc-section" href="#dostup-est">1. Доступ есть и Claude ещё не просил документ</a><ul><li><a class="toc-item" href="#export">Выгрузи переписку из Claude</a></li><li><a class="toc-item" href="#peredacha">Попроси Claude собрать память, правила и первый запрос для Codex</a></li><li><a class="toc-item" href="#backup">Сохрани копию проекта на компьютере и, если есть репозиторий, на GitHub</a></li><li><a class="toc-item" href="#archiv">Достань нужный разговор из архива Claude</a></li><li><a class="toc-item" href="#codex">Открой проект в Codex</a></li></ul></li><li><a class="toc-section" href="#verifikaciya">2. Claude запросил документ, но документ ещё не отправлен</a><ul><li><a class="toc-item" href="#save-accessible">Забери то, что ещё открывается</a></li><li><a class="toc-item" href="#continue-local">Продолжи работу из сохранённой папки</a></li></ul></li><li><a class="toc-section" href="#dostupa-net">3. Аккаунт заблокировали после отправки документа</a><ul><li><a class="toc-item" href="#export-restricted">Поищи экспорт на экране ограничения</a></li><li><a class="toc-item" href="#local">Собери проект из того, что осталось</a></li><li><a class="toc-item" href="#prompts">Дай Codex запрос, если готовой передачи нет</a></li></ul></li></ul></li></ul></nav><main><article><header id="nachalo">
 <div class="eyebrow">Claude и Codex</div>
 <h1 class="article-standard-h1">Как перейти из Claude в Codex, даже если доступ закрыли</h1>
 <p class="uroven-metka green" style="display:inline-block;margin:16px 0 0;padding:5px 12px;border-radius:999px;background:var(--guide-color-success-paper);color:var(--guide-color-success-ink);font:700 13px/1.3 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Arial,sans-serif">Начальный уровень</p>

@@ -68,13 +68,15 @@ class PhotoExpansion(unittest.TestCase):
                          'https://pronovoe.com/claude-ai/promty-pravki-foto-chatgpt/assets/oblozhka-10.webp')
 
     def test_approved_page_is_preserved_byte_for_byte(self):
-        # 01.12: the audited ad-free baseline includes the documented final
+        # 01.12: additionally checked that only shared TOC quality styles and
+        # tabindex changed from d2091c6; every other byte is preserved.
+        # The audited ad-free baseline includes the documented final
         # intro period and removal of two dead TOC links to the retired ad.
         # Main prose, prompts, examples and image bytes were independently
         # compared against published 507aab4 in the December audit evidence.
         import hashlib
         self.assertEqual(hashlib.sha256((ROOT / PAGE).read_bytes()).hexdigest(),
-                         '9eadf88a89b52d72020470149ae29b3ddb2ad0c1e78bf82cdb716d41f93289c0',
+                         'e62e1673e3d0413dd00de336ab2fe1a42b8d980d792d97cb5782f905e481077a',
                          'Text, prompts, markup and examples must remain intact')
 
 if __name__ == '__main__':
