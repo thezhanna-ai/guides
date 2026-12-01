@@ -568,6 +568,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 <link rel="stylesheet" href="../../assets/article-sharing.css">
@@ -738,7 +752,7 @@ body { font: 18.4px/1.65 Spectral, Georgia, serif }
 </div>
 </header>
 <div class="page-shell">
-<nav aria-label="Содержание" class="toc"><p class="toc-label">Содержание</p><a href="#zachem">Зачем нужен режим инкогнито</a><a href="#vybor">Выбор между историей и памятью</a><a href="#vklyuchit">Как включить инкогнито</a><a href="#proverka">Как убедиться, что чат не сохранился</a><a href="#granicy">Что инкогнито делает и чего не делает</a><a href="#hranenie">Хранение и рабочий аккаунт</a><a href="#kogda">Когда включать, а когда не стоит</a><a href="#oshibki">Что ломается и что делать</a><a href="#pamyatka">Памятка перед закрытием</a><a href="#voprosy">Частые вопросы</a><a href="#sources">Источники</a></nav>
+<nav aria-label="Содержание" class="toc" tabindex="0"><p class="toc-label">Содержание</p><a href="#zachem">Зачем нужен режим инкогнито</a><a href="#vybor">Выбор между историей и памятью</a><a href="#vklyuchit">Как включить инкогнито</a><a href="#proverka">Как убедиться, что чат не сохранился</a><a href="#granicy">Что инкогнито делает и чего не делает</a><a href="#hranenie">Хранение и рабочий аккаунт</a><a href="#kogda">Когда включать, а когда не стоит</a><a href="#oshibki">Что ломается и что делать</a><a href="#pamyatka">Памятка перед закрытием</a><a href="#voprosy">Частые вопросы</a><a href="#sources">Источники</a></nav>
 <main>
 <article>
 <details class="mobile-toc">
@@ -906,13 +920,12 @@ body { font: 18.4px/1.65 Spectral, Georgia, serif }
 <a class="share-btn" href="https://wa.me/?text=%D0%98%D0%BD%D0%BA%D0%BE%D0%B3%D0%BD%D0%B8%D1%82%D0%BE%20%D0%B2%20Claude%3A%20%D1%80%D0%B0%D0%B7%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%2C%20%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D1%8B%D0%B9%20%D0%BD%D0%B5%20%D0%BF%D0%BE%D0%BF%D0%B0%D0%B4%D1%91%D1%82%20%D0%B2%20%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C%20https%3A%2F%2Fpronovoe.com%2Fclaude-ai%2Fincognito-chat-v-claude%2F" rel="noopener" target="_blank">WhatsApp</a>
 <a class="share-btn" href="https://vk.com/share.php?url=https%3A%2F%2Fpronovoe.com%2Fclaude-ai%2Fincognito-chat-v-claude%2F&amp;title=%D0%98%D0%BD%D0%BA%D0%BE%D0%B3%D0%BD%D0%B8%D1%82%D0%BE%20%D0%B2%20Claude%3A%20%D1%80%D0%B0%D0%B7%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%2C%20%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D1%8B%D0%B9%20%D0%BD%D0%B5%20%D0%BF%D0%BE%D0%BF%D0%B0%D0%B4%D1%91%D1%82%20%D0%B2%20%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C" rel="noopener" target="_blank">VK</a>
 </div>
+<div class="foot">Интерфейс может меняться. Документ от 18 сентября 2026
+</div>
 
 <!-- seo:related:start -->
 <section class="seo-related" aria-label="Ещё по теме" style="margin:36px 0"><h2>Ещё по теме</h2><ul><li><a href="/claude-ai/dannye-v-claude/">Удаление данных в Claude</a></li></ul></section>
 <!-- seo:related:end -->
-
-<div class="foot">Интерфейс может меняться. Документ от 18 сентября 2026
-</div>
 </article>
 </main>
 <aside aria-label="Соседняя статья" class="related-plaque">

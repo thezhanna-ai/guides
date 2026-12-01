@@ -613,6 +613,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 
@@ -923,12 +937,12 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
 <div class="header-actions"><div class="handout-title">Моды Claude Code</div><div class="header-controls">
 <button aria-label="Переключить тему" class="theme-toggle" title="Переключить тему" type="button">◐</button>
 </div></div></div></header>
-<div class="page-shell"><nav class="toc" aria-label="Содержание"><p class="toc-label">В статье</p><a href="#chto-takoe-mod">Что такое мод Claude Code</a><a href="#podgotovka">Что понадобится</a><details open=""><summary>Часть 1. Попробуй мод на одну сессию</summary><a href="#proba">Часть 1. Попробуй мод на одну сессию</a><a class="toc-sub" href="#skachat">Шаг 1. Скачай пример</a><a class="toc-sub" href="#proverit">Шаг 2. Посмотри, что вызывает мод</a><a class="toc-sub" href="#zapustit">Шаг 3. Запусти Claude Code с модом</a></details><details open=""><summary>Часть 2. Установи мод для следующих запусков</summary><a href="#postoyanno">Часть 2. Установи мод для следующих запусков</a><a class="toc-sub" href="#dobavit">Шаг 1. Подключи каталог</a><a class="toc-sub" href="#ustanovit">Шаг 2. Выбери мод и область установки</a><a class="toc-sub" href="#nabor">Набор модов</a><a class="toc-sub" href="#sub-meter">Лимит подписки: sub-meter</a><a class="toc-sub" href="#narrator">Голос после ответа: narrator</a><a class="toc-sub" href="#use-haiku">Простой запрос на Haiku: use-haiku</a><a class="toc-sub" href="#prismantis">Раскраска ответов: prismantis</a></details><details open=""><summary>Часть 3. Наш мод kontekst: память чата по-русски</summary><a href="#svoy-mod">Часть 3. Наш мод kontekst: память чата по-русски</a><a class="toc-sub" href="#kontekst">Полоса контекста на русском</a><a class="toc-sub" href="#kontekst-setup">Подключи файл kontekst</a></details><a href="#bezopasnost">Какие права получает мод</a><a href="#udalit">Отключить или удалить мод</a><a href="#oshibki">Если мод не появился</a><a href="#voprosy">Частые вопросы</a><a href="#pomoshch">Если что-то непонятно</a><a href="#istochniki">Источники</a></nav><main><article><header id="nachalo">
+<div class="page-shell"><nav class="toc" aria-label="Содержание" tabindex="0"><p class="toc-label">В статье</p><a href="#chto-takoe-mod">Что такое мод Claude Code</a><a href="#podgotovka">Что понадобится</a><details open=""><summary>Часть 1. Попробуй мод на одну сессию</summary><a href="#proba">Часть 1. Попробуй мод на одну сессию</a><a class="toc-sub" href="#skachat">Шаг 1. Скачай пример</a><a class="toc-sub" href="#proverit">Шаг 2. Посмотри, что вызывает мод</a><a class="toc-sub" href="#zapustit">Шаг 3. Запусти Claude Code с модом</a></details><details open=""><summary>Часть 2. Установи мод для следующих запусков</summary><a href="#postoyanno">Часть 2. Установи мод для следующих запусков</a><a class="toc-sub" href="#dobavit">Шаг 1. Подключи каталог</a><a class="toc-sub" href="#ustanovit">Шаг 2. Выбери мод и область установки</a><a class="toc-sub" href="#nabor">Набор модов</a><a class="toc-sub" href="#sub-meter">Лимит подписки: sub-meter</a><a class="toc-sub" href="#narrator">Голос после ответа: narrator</a><a class="toc-sub" href="#use-haiku">Простой запрос на Haiku: use-haiku</a><a class="toc-sub" href="#prismantis">Раскраска ответов: prismantis</a></details><details open=""><summary>Часть 3. Наш мод kontekst: память чата по-русски</summary><a href="#svoy-mod">Часть 3. Наш мод kontekst: память чата по-русски</a><a class="toc-sub" href="#kontekst">Полоса контекста на русском</a><a class="toc-sub" href="#kontekst-setup">Подключи файл kontekst</a></details><a href="#bezopasnost">Какие права получает мод</a><a href="#udalit">Отключить или удалить мод</a><a href="#oshibki">Если мод не появился</a><a href="#voprosy">Частые вопросы</a><a href="#pomoshch">Если что-то непонятно</a><a href="#istochniki">Источники</a></nav><main><article><header id="nachalo">
 <figure class="cover cover-v2"><img alt="Ноутбук с полосой заполнения памяти и колонка со звуковой волной. Моды для Claude: счётчики и голос" fetchpriority="high" height="840" loading="eager" sizes="(max-width: 860px) calc(100vw - 40px), 780px" src="assets/oblozhka.webp" srcset="assets/oblozhka-480.webp 480w, assets/oblozhka-960.webp 960w, assets/oblozhka-1600.webp 1600w" width="1600"/><figcaption>Семь модов: установка, расход лимита и отключение</figcaption></figure>
 <p class="eyebrow">Claude Code</p>
 <h1 class="article-standard-h1">Моды Claude Code: счётчики, голос и Haiku по знаку _</h1>
 <p class="uroven-metka green" style="display:inline-block;margin:16px 0 0;padding:5px 12px;border-radius:999px;background:var(--guide-color-success-paper);color:var(--guide-color-success-ink);font:700 13px/1.3 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Arial,sans-serif">Начальный уровень</p>
-<p class="lead">Моды делают работу с Claude Code удобнее: в окне видно, сколько памяти чата занято и сколько осталось лимита, Клод вслух пересказывает, что сделал, а простой запрос уходит на младшую Haiku и тратит меньше лимита. Особенно это выручает в VS Code с его техничным интерфейсом (на claude.ai моды не работают), а ниже семь модов: как поставить, сколько тратят, как отключить</p>
+<p class="lead">Моды делают работу с Claude Code удобнее: в окне видно, сколько памяти чата занято и сколько осталось лимита, Клод вслух пересказывает, что сделал, а простой запрос уходит на младшую Haiku и тратит меньше лимита. Особенно это выручает в VS Code с его техничным интерфейсом (на claude.ai моды не работают), а ниже семь модов: как поставить, сколько тратят, как отключить.</p>
 <p class="meta">ОБНОВЛЕНО 7 НОЯБРЯ 2026</p>
 
 <!-- seo:breadcrumbs:start -->

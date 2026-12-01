@@ -641,6 +641,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 <link rel="stylesheet" href="../../assets/article-sharing.css">
@@ -785,7 +799,7 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
 <div class="header-actions"><div class="handout-title">Как работает команда ИИ-агентов: разбор на примере блога</div><div class="header-controls">
 <button aria-label="Переключить тему" class="theme-toggle" title="Переключить тему" type="button">◐</button>
 </div></div></div></header>
-<div class="page-shell"><nav aria-label="Содержание" class="toc"><p class="toc-label">Содержание</p><a href="#pervyy-sotrudnik">Первый сотрудник в Claude Code</a><a href="#vybor-sotrudnika">Семь задач и нужные материалы</a><a href="#sotrudnik-avtor">1. Автор</a><a href="#sotrudnik-slushatel">2. Слушатель</a><a href="#sotrudnik-strateg">3. Стратег</a><a href="#sotrudnik-razdatchik">4. Автор версий для разных площадок</a><a href="#sotrudnik-razvedchik">5. Разведчик</a><a href="#sotrudnik-sborshchik">6. Сборщик кейсов</a><a href="#sotrudnik-redaktor">7. Редактор</a><a href="#peredacha-materialov">Передача между сотрудниками</a><a href="#leader">Руководитель второго пути: Hermes</a><a href="#task">Задание Hermes</a><a href="#roles">Распределение работы</a><a href="#materials">Материалы для исполнителей</a><a href="#review">Проверка и исправления</a><a href="#seo">Страница сайта и SEO</a><a href="#acceptance">Приёмка общего результата</a><a href="#sources">Документация программ</a><a href="#memo">Памятка для своей команды</a><a href="#ne-rabotaet">Что ломается и что делать</a><a href="#voprosy">Частые вопросы</a></nav><main>
+<div class="page-shell"><nav aria-label="Содержание" class="toc" tabindex="0"><p class="toc-label">Содержание</p><a href="#pervyy-sotrudnik">Первый сотрудник в Claude Code</a><a href="#vybor-sotrudnika">Семь задач и нужные материалы</a><a href="#sotrudnik-avtor">1. Автор</a><a href="#sotrudnik-slushatel">2. Слушатель</a><a href="#sotrudnik-strateg">3. Стратег</a><a href="#sotrudnik-razdatchik">4. Автор версий для разных площадок</a><a href="#sotrudnik-razvedchik">5. Разведчик</a><a href="#sotrudnik-sborshchik">6. Сборщик кейсов</a><a href="#sotrudnik-redaktor">7. Редактор</a><a href="#peredacha-materialov">Передача между сотрудниками</a><a href="#leader">Руководитель второго пути: Hermes</a><a href="#task">Задание Hermes</a><a href="#roles">Распределение работы</a><a href="#materials">Материалы для исполнителей</a><a href="#review">Проверка и исправления</a><a href="#seo">Страница сайта и SEO</a><a href="#acceptance">Приёмка общего результата</a><a href="#sources">Документация программ</a><a href="#memo">Памятка для своей команды</a><a href="#ne-rabotaet">Что ломается и что делать</a><a href="#voprosy">Частые вопросы</a></nav><main>
 <!-- komanda:source:start -->
 
 

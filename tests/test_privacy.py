@@ -7,6 +7,22 @@ from test_site import ImageDocument, ROOT
 from test_indexing import generator, locations, BASE
 
 
+def assert_local_embeds(case, doc):
+    # Textual labels cannot load a URL. Other attributes, including iframe
+    # srcdoc and inline handlers/styles, can contain a nested resource request.
+    for tag in ('script', 'img', 'iframe'):
+        for node in doc.root.all(tag=tag):
+            for name, value in node.attrs.items():
+                if name in {'alt', 'title', 'aria-label'}:
+                    continue
+                value = value or ''
+                case.assertNotRegex(value, r'https?://')
+                # A base64 image may contain // bytes without any URL. Strip
+                # only that encoded payload, never other srcset candidates.
+                decoded_attribute = re.sub(r'data:[^,\s]+;base64,[A-Za-z0-9+/=]+', '', value)
+                case.assertNotRegex(decoded_attribute, r"(?:^|[\s=\"'(,])//")
+
+
 class PrivacyTest(unittest.TestCase):
     def test_cookie_choices_are_visible_equal_buttons_using_site_tokens(self):
         for page in self.pages():
@@ -42,6 +58,17 @@ class PrivacyTest(unittest.TestCase):
         self.assertEqual(fonts, [])
         self.assertEqual(html.count('<style id="guide-fonts">'), 1)
 
+    def test_embed_guard_rejects_external_srcdoc_but_allows_url_in_alt(self):
+        for source in ['<img src="https://example.org/pixel.png">',
+                       """<iframe srcdoc="&lt;img src='https://example.org/pixel.png'&gt;"></iframe>""",
+                       '<img srcset="/local.png 1x, //example.org/pixel.png 2x">',
+                       '<img srcset="/local.png 1x,//example.org/pixel.png 2x">',
+                       '<img srcset="data:image/png;base64,//// 1x,//example.org/pixel.png 2x">']:
+            with self.subTest(source=source), self.assertRaises(AssertionError):
+                assert_local_embeds(self, ImageDocument(source))
+        assert_local_embeds(self, ImageDocument('<img src="/local.png" alt="Local: http://localhost:3000">'))
+        assert_local_embeds(self, ImageDocument('<img src="data:image/png;base64,////">'))
+
     def test_all_content_pages_have_footer_controls_banner_and_local_assets(self):
         registry = json.loads((ROOT / 'data/statyi.json').read_text())['statyi']
         self.assertEqual(len(self.pages()), len(registry) + 2)
@@ -62,7 +89,7 @@ class PrivacyTest(unittest.TestCase):
                 self.assertNotIn('href="/assets/privacy.css"', html)
                 self.assertEqual(html.count('<style id="guide-privacy-style">'), 1)
                 self.assertNotRegex(html, r'mc\.yandex\.|metrika/tag|\bym\s*\(')
-                self.assertNotRegex(html, r'<(?:script|img|iframe)[^>]+https?://')
+                assert_local_embeds(self, doc)
                 self.assertNotIn('METRIKA_ID', html)
 
     def test_single_empty_counter_id_and_no_pixel_or_preconnect(self):

@@ -171,6 +171,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 <!-- privacy:head:start -->
@@ -782,7 +796,7 @@ figure + .result, figure + p, figure + ol { margin-top: 20px }
 <div class="header-actions"><div class="handout-title">Как закрыть секретные файлы от Claude Code</div><div class="header-controls">
 <button aria-label="Переключить тему" class="theme-toggle" title="Переключить тему" type="button">◐</button>
 </div></div></div></header>
-<div class="page-shell"><nav aria-label="Содержание" class="toc"><p class="toc-label">В статье</p><a href="#podgotovka">Закрыть секретные файлы от Claude Code: что нужно до начала</a><a href="#shag-1">Шаг 1. Открой действующие разрешения</a><a href="#shag-2">Шаг 2. Закрой пути к секретным файлам</a><a href="#shag-3">Шаг 3. Получи отказ на пробном файле</a><a href="#shag-4">Шаг 4. Проверь команды в песочнице</a><a href="#oshibki">Что ломается и что делать</a><a href="#dannye">Передача данных и доступ к файлу</a><a href="#granica">Что запрет не отменяет</a><a href="#faq">Частые вопросы</a><a href="#pamyatka">Памятка для новой папки</a><a href="#istochniki">Источники</a><a href="#eshche-po-teme">Ещё по теме</a></nav><main><article><header id="nachalo">
+<div class="page-shell"><nav aria-label="Содержание" class="toc" tabindex="0"><p class="toc-label">В статье</p><a href="#podgotovka">Закрыть секретные файлы от Claude Code: что нужно до начала</a><a href="#shag-1">Шаг 1. Открой действующие разрешения</a><a href="#shag-2">Шаг 2. Закрой пути к секретным файлам</a><a href="#shag-3">Шаг 3. Получи отказ на пробном файле</a><a href="#shag-4">Шаг 4. Проверь команды в песочнице</a><a href="#oshibki">Что ломается и что делать</a><a href="#dannye">Передача данных и доступ к файлу</a><a href="#granica">Что запрет не отменяет</a><a href="#faq">Частые вопросы</a><a href="#pamyatka">Памятка для новой папки</a><a href="#istochniki">Источники</a><a href="#eshche-po-teme">Ещё по теме</a></nav><main><article><header id="nachalo">
 <p class="eyebrow">Инструкция · Claude Code и секретные файлы</p>
 
 <figure class="cover cover-v2"><img alt="Приоткрытый стальной сейф с папками внутри и ключ на столе" data-full-src="assets/oblozhka.webp" decoding="async" fetchpriority="high" height="840" loading="eager" sizes="(max-width: 860px) calc(100vw - 40px), 780px" src="assets/oblozhka.webp" srcset="assets/oblozhka.reading-1600.webp?v=b72b9a6e5212 1600w" width="1600"/><figcaption>Сейф с ключом: файлы с паролями закрыты от чтения</figcaption></figure>

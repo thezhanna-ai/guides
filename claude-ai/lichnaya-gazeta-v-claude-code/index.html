@@ -664,6 +664,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 
@@ -801,11 +815,11 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
 <div class="header-actions"><div class="handout-title">Личная газета из своих источников</div><div class="header-controls">
 <button class="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
 </div></div></div></header>
-<div class="page-shell"><nav class="toc" aria-label="Содержание"><p class="toc-label">В статье</p><a href="#podgotovka">Перед началом</a><a href="#nachat">Открываем папку для газеты</a><a href="#promt">Подставляем свои данные и собираем выпуск</a><a href="#primer">Смотрим нашу получившуюся газету</a><a href="#pdf">Сохраняем выпуск в PDF</a><a href="#pamyatka">Сохраняем правила для следующих выпусков</a><a href="#povtor">Меняем темы и выпускаем следующий номер</a><a href="#oshibki">Исправляем то, что мешает выпуску</a><a href="#faq">Частые вопросы</a></nav><main><article><header id="nachalo">
+<div class="page-shell"><nav class="toc" aria-label="Содержание" tabindex="0"><p class="toc-label">В статье</p><a href="#podgotovka">Перед началом</a><a href="#nachat">Открываем папку для газеты</a><a href="#promt">Подставляем свои данные и собираем выпуск</a><a href="#primer">Смотрим нашу получившуюся газету</a><a href="#pdf">Сохраняем выпуск в PDF</a><a href="#pamyatka">Сохраняем правила для следующих выпусков</a><a href="#povtor">Меняем темы и выпускаем следующий номер</a><a href="#oshibki">Исправляем то, что мешает выпуску</a><a href="#faq">Частые вопросы</a></nav><main><article><header id="nachalo">
 <figure class="cover cover-v2"><img src="assets/oblozhka.png" width="1600" height="840" alt="Личная газета в Claude Code: наш выпуск из трёх открытых источников" loading="eager" decoding="async" fetchpriority="high"><figcaption>Промпт, реальные шаги и наш выпуск на одну страницу</figcaption></figure>
 <h1 class="article-standard-h1">Личная газета в Claude Code: промпт и наш пример</h1>
 <p class="uroven-metka blue" style="display:inline-block;margin:16px 0 0;padding:5px 12px;border-radius:999px;background:var(--guide-color-info-paper);color:var(--guide-color-info-ink);font:700 13px/1.3 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Arial,sans-serif">Средний уровень</p>
-<p class="lead">Я больше не начинаю утро с плохих новостей. Клод собирает мне газету из того, что меня радует. Для выпуска я выбрала рассылку, YouTube и релизы Claude Code. Получилась газетная страница со ссылками на источники. Ниже можно рассмотреть результат и повторить его по полному промпту. Самое полезное условие в нём оказалось связано не с оформлением</p>
+<p class="lead">Я больше не начинаю утро с плохих новостей. Клод собирает мне газету из того, что меня радует. Для выпуска я выбрала рассылку, YouTube и релизы Claude Code. Получилась газетная страница со ссылками на источники. Ниже можно рассмотреть результат и повторить его по полному промпту. Самое полезное условие в нём оказалось связано не с оформлением.</p>
 <details class="mobile-toc"><summary>Открыть содержание</summary><nav aria-label="Содержание на телефоне"><a href="#podgotovka">Перед началом</a><a href="#nachat">Открываем папку для газеты</a><a href="#promt">Подставляем свои данные и собираем выпуск</a><a href="#primer">Смотрим нашу получившуюся газету</a><a href="#pdf">Сохраняем выпуск в PDF</a><a href="#pamyatka">Сохраняем правила для следующих выпусков</a><a href="#povtor">Меняем темы и выпускаем следующий номер</a><a href="#oshibki">Исправляем то, что мешает выпуску</a><a href="#faq">Частые вопросы</a></nav></details>
 
 <!-- seo:breadcrumbs:start -->

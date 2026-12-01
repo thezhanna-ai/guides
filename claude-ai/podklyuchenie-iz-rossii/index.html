@@ -720,6 +720,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 <link rel="stylesheet" href="../../assets/article-sharing.css">
@@ -894,7 +908,7 @@ body { font: 18.4px/1.65 Spectral, Georgia, serif }
 </div>
 </header>
 <div class="page-shell">
-<nav class="toc" aria-label="Содержание"><p class="toc-label">Содержание</p><a href="#podgotovit">Подготовка перед входом</a>
+<nav class="toc" aria-label="Содержание" tabindex="0"><p class="toc-label">Содержание</p><a href="#podgotovit">Подготовка перед входом</a>
 <a href="#vpn">Доступность и ошибка сети</a>
 <a href="#google-account">Выбор почты с долгим доступом</a>
 <a href="#claude-login">Открыть Claude и войти через Google</a>
@@ -1062,13 +1076,12 @@ body { font: 18.4px/1.65 Spectral, Georgia, serif }
 <a class="share-btn" href="https://wa.me/?text=Claude%20%D0%B8%D0%B7%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8%3A%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B1%D0%B5%D0%B7%20%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D0%BE%D0%BA%20https%3A%2F%2Fpronovoe.com%2Fclaude-ai%2Fpodklyuchenie-iz-rossii%2F" rel="noopener" target="_blank">WhatsApp</a>
 <a class="share-btn" href="https://vk.com/share.php?url=https%3A%2F%2Fpronovoe.com%2Fclaude-ai%2Fpodklyuchenie-iz-rossii%2F&amp;title=Claude%20%D0%B8%D0%B7%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8%3A%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B1%D0%B5%D0%B7%20%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D0%BE%D0%BA" rel="noopener" target="_blank">VK</a>
 </div>
+<div class="foot">Независимый русскоязычный гид. Claude и Anthropic являются товарными знаками их владельцев
+</div>
 
 <!-- seo:related:start -->
 <section class="seo-related" aria-label="Ещё по теме" style="margin:36px 0"><h2>Ещё по теме</h2><ul><li><a href="/claude-ai/claude-iz-rossii-bez-banov/">Claude из России не пускает: ошибка 403, отказ оплаты, блокировка и апелляция</a></li></ul></section>
 <!-- seo:related:end -->
-
-<div class="foot">Независимый русскоязычный гид. Claude и Anthropic являются товарными знаками их владельцев
-</div>
 </article>
 </main>
 <aside aria-label="Следующая статья" class="related-plaque">

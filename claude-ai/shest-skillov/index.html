@@ -1385,6 +1385,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 <link rel="stylesheet" href="../../assets/article-sharing.css">
@@ -1627,7 +1641,7 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
   <div class="header-actions"><div class="handout-title">6 задач для скиллов Claude</div><div class="header-controls"><button class="theme-toggle" type="button" aria-label="Переключить тему">◐</button></div></div>
 </div></header>
 <div class="page-shell">
-<nav class="toc" aria-label="Содержание"><p class="toc-label">Содержание</p>
+<nav class="toc" aria-label="Содержание" tabindex="0"><p class="toc-label">Содержание</p>
   <a href="#nachalo">Что такое скилл</a><a href="#kak-vybrat">Как выбрать</a><a href="#official-or-third-party">Где брать</a><a href="#ustanovka">Установка</a><a href="#proverka">Проверка</a><a href="#chto-lomaetsya">Если не работает</a><a href="#skill-plugin-mcp">Скилл, плагин, MCP</a><a href="#pamyatka">Памятка</a><a href="#faq">Вопросы</a>
 </nav>
 <main>
@@ -1671,7 +1685,7 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
       <p class="sun-caption">Claude остаётся тем же. Скилл даёт ему правила для конкретной работы</p>
     </div>
 
-    <p class="intro-lede lead">Открываешь каталог скиллов, а названия ничего не говорят о твоей задаче. Берёшь первый похожий, просишь Клода помочь и получаешь тот же обычный ответ. Один признак отсечёт лишнее, но проверить его получится только после установки и короткого задания с наблюдаемым результатом</p>
+    <p class="intro-lede lead">Открываешь каталог скиллов, а названия ничего не говорят о твоей задаче. Берёшь первый похожий, просишь Клода помочь и получаешь тот же обычный ответ. Один признак отсечёт лишнее, но проверить его получится только после установки и короткого задания с наблюдаемым результатом.</p>
 
 <div class="share-row share-top">
         <span class="eyebrow">Поделиться</span>

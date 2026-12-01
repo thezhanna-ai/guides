@@ -24,10 +24,7 @@ VOICE = ROOT / "claude-ai" / "golosovoy-vvod-v-claude" / "index.html"
 
 PAGES = (HOME, ACCESS, PROFILE, MODEL, PROJECT, SERVER, SEARCH, SERVICES, VOICE)
 GUIDE_PAGES = (ACCESS, PROFILE, MODEL, PROJECT, SERVER, SEARCH, SERVICES, VOICE)
-PARTNER_LINKS = {
-    "koncentrat": "https://theivansergeev.com/koncentrat/?gcpc=16fff",
-    "zapis": "https://theivansergeev.com/zapis/?gcpc=16fff",
-}
+
 # Верхняя ссылка оглавления ведёт на <header>, а не на раздел, и из-под
 # критерия дословного совпадения toc-заголовок выведена явно
 HEADER_ANCHORS = {"vybor-modeli", "pervyy-proekt", "web-search", "connectors", "o-sebe", "podklyuchenie", "guides", "golos"}
@@ -686,9 +683,9 @@ class GuidesSiteTest(unittest.TestCase):
             if not all(part in html for part in (
                 'class="viewer"', 'className = "zoom"',
                 '.viewer[open]', '.shot .zoom',
-                'document.querySelectorAll(".shot img")',
             )):
                 missing.append(article["slug"])
+            self.assertRegex(html, r'document\.querySelectorAll\(["\']\.shot img(?::not\(\[data-no-zoom\]\))?["\']\)', article["slug"])
         self.assertEqual(missing, [], "Опубликованные страницы без увеличения: " + ", ".join(missing))
 
     def test_public_pages_exist_and_have_one_main_heading(self):
@@ -725,13 +722,6 @@ class GuidesSiteTest(unittest.TestCase):
             "Если это рабочий Google-аккаунт:",
             "Как проверить доступ самому:",
             "myaccount.google.com/connections",
-            "Почта и календарь подключены. Кто разберёт их за тебя?",
-            "Что можно делать с нейросетями, если не знаешь кода?",
-            "Чтобы почувствовать размах, посмотри Концентрат Ивана Сергеева",
-            "Уже знаешь, чего хочешь? Тогда в мастер-группу Ивана",
-            "Забрать Концентрат",
-            "Заполнить анкету предзаписи",
-            "Реклама. ИП Сергеев И. С., ИНН 352511695540. erid:",
         ):
             self.assertIn(phrase, html)
         self.assertEqual(
@@ -872,20 +862,9 @@ class GuidesSiteTest(unittest.TestCase):
         ):
             self.assertIn(phrase, section)
 
-    def test_web_search_cta_uses_the_single_registered_creative(self):
-        html = SEARCH.read_text(encoding="utf-8")
-        cta = html.split('<section class="cta"', 1)[1].split("</section>", 1)[0]
-        for phrase in (
-            "Что можно делать с нейросетями, если не знаешь кода?",
-            "Чтобы почувствовать размах, посмотри Концентрат Ивана Сергеева",
-            "Уже знаешь, чего хочешь? Тогда в мастер-группу Ивана",
-            "Забрать Концентрат",
-            "Заполнить анкету предзаписи",
-            "Реклама. ИП Сергеев И. С., ИНН 352511695540. erid:",
-        ):
-            self.assertIn(phrase, cta)
-        self.assertIn('<p class="cta-question">Свежие ссылки найдены. Кто превратит их в пост?</p>', html)
-        self.assertNotIn("Свежие ссылки найдены", cta)
+    def test_web_search_cta_has_no_retired_creative(self):
+        from no_ads import assert_no_ads
+        assert_no_ads(self, SEARCH.read_text())
 
     def test_profile_guide_links_to_access_guide(self):
         self.assertIn("../podklyuchenie-iz-rossii/", self.parse(PROFILE).links)
@@ -999,15 +978,11 @@ class GuidesSiteTest(unittest.TestCase):
         self.assertIn(".press-button, .press-button:hover, .press-button:active", reduced_motion)
         self.assertIn("transition: none; transform: none", reduced_motion)
 
-    def test_server_and_access_partner_ctas_follow_series_layout(self):
-        server = SERVER.read_text(encoding="utf-8")
-        access = ACCESS.read_text(encoding="utf-8")
-        self.assertNotIn('<p class="partner-line">', server)
-        self.assertNotIn("mid-cta", server)
-        for html in (server, access):
-            with self.subTest(page="server" if html is server else "access"):
-                self.assertRegex(html, r'<p class="cta-question"(?: id="svoi-proekt")?>[^<]+</p>\s*<section class="cta" aria-label="Концентрат и мастер-группа Ивана Сергеева"><h2>[^<]+</h2><p>[^<]+<strong>990 ₽ один раз\. Доступ на 14 дней после оплаты\.</strong></p><a class="press-button" data-partner="koncentrat" href="https://theivansergeev\.com/koncentrat/\?gcpc=16fff">Забрать Концентрат</a><p>[^<]+</p><a class="press-button" data-partner="zapis" href="https://theivansergeev\.com/zapis/\?gcpc=16fff">Заполнить анкету предзаписи</a><p>[^<]+</p><p class="ad-disclosure">Реклама\.[^<]+2Vtzqwfc8iA</p></section>\s*<(?:footer|div) class="foot">')
-                self.assertIn(".cta .press-button:active", html)
+    def test_server_and_access_ads_are_absent(self):
+        from no_ads import assert_no_ads
+        for page in ROOT.glob('claude-ai/*/index.html'):
+            with self.subTest(page=page.parent.name):
+                assert_no_ads(self, page.read_text())
 
     def test_server_guide_keeps_both_routes_mobile_layout_and_manual_theme(self):
         html = SERVER.read_text(encoding="utf-8")
@@ -1151,33 +1126,18 @@ class GuidesSiteTest(unittest.TestCase):
             with self.subTest(page=page.parent.name):
                 self.assertEqual(re.findall(r"[\u2014\u2013]", html), [], page)
 
-    def test_partner_link_is_canonical_on_every_guide_page(self):
+    def test_retired_ad_links_are_absent_on_every_guide_page(self):
+        from no_ads import assert_no_ads
         for page in GUIDE_PAGES:
-            html = page.read_text(encoding="utf-8")
             with self.subTest(page=page.parent.name):
-                for expected in PARTNER_LINKS.values():
-                    self.assertIn(expected.replace("&", "&amp;"), html)
-                for link in self.parse(page).links:
-                    if "theivansergeev.com" in link:
-                        self.assertIn(link, PARTNER_LINKS.values(), page)
+                assert_no_ads(self, page.read_text())
 
 
-    def test_partner_link_is_defined_in_one_place_per_page(self):
-        """Ссылка задаётся ОДНОЙ константой, а не переписывается в разметке.
-
-        Правило автора: адрес партнёрской ссылки живёт в одном месте страницы,
-        остальные кнопки берут его оттуда. Поэтому на странице обязана быть
-        карта PARTNER_LINKS, каждая партнёрская кнопка обязана нести именованный
-        data-partner, а оба адреса обязаны совпадать с зарегистрированными целями
-        """
-        for page in GUIDE_PAGES:
-            html = page.read_text(encoding="utf-8")
+    def test_retired_partner_buttons_are_absent(self):
+        from no_ads import assert_no_ads
+        for page in ROOT.glob('claude-ai/*/index.html'):
             with self.subTest(page=page.parent.name):
-                normalized = html.replace("{{", "{").replace("}}", "}")
-                declaration = 'var PARTNER_LINKS = {"koncentrat": "https://theivansergeev.com/koncentrat/?gcpc=16fff", "zapis": "https://theivansergeev.com/zapis/?gcpc=16fff"};'
-                self.assertIn(declaration, normalized, f"{page}: нет единой карты")
-                buttons = re.findall(r'<a\b[^>]*\bdata-partner="([^"]+)"[^>]*>', html)
-                self.assertEqual(buttons, ["koncentrat", "zapis"])
+                assert_no_ads(self, page.read_text())
 
     def test_no_foreign_specifics_leak_into_public_pages(self):
         for page in PAGES:
@@ -1347,7 +1307,7 @@ class GuidesSiteTest(unittest.TestCase):
         fixture = json.loads((Path(__file__).parent / "fixtures/volna2-approved-prose.json").read_text())
         expected = fixture[page.parent.name]
         article = BeautifulSoup(page.read_text(), "html.parser").select_one("article")
-        for node in article.select(".mobile-toc,.privacy-footer,[data-night-ad-top]"):
+        for node in article.select(".mobile-toc,.privacy-footer,[data-night-ad-top],.cta,.cta-question,.seo-related"):
             node.decompose()
         text = " ".join(article.get_text(" ", strip=True).split())
         self.assertEqual(text, expected["text"], "Текст принятой волны 2 изменился")
@@ -1544,7 +1504,7 @@ class GuidesSiteTest(unittest.TestCase):
                     self.assertIn('class="why"', plashka)
                 else:
                     self.assertEqual(
-                        plashka.count("\n      <p"), 2,
+                        len(ImageDocument(html).root.all(klass="related-plaque")[-1].all(tag="p")), 2,
                         "в плашке должно быть ровно два <p>: надзаголовок и строка-ссылка",
                     )
                 # партнёрская ссылка в шапке не пустая
@@ -1750,8 +1710,7 @@ class SvodkaDraftTest(unittest.TestCase):
         ]
         self.assertEqual(visible, schema)
 
-    def test_svodka_ad_renders_exactly(self):
+    def test_svodka_renders_without_ads(self):
+        from no_ads import assert_no_ads
         rendered = html.unescape(self.source)
-        self.assertIn("Концентрат Ивана Сергеева", rendered)
-        self.assertIn("Реклама. ИП Сергеев И. С., ИНН 352511695540. erid: 2Vtzqwfc8iA", rendered)
-        self.assertIn("https://theivansergeev.com/koncentrat/?gcpc=16fff", rendered)
+        assert_no_ads(self, rendered)

@@ -612,6 +612,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 
@@ -756,9 +770,9 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
 <div class="header-actions"><div class="handout-title">Темы для контента</div><div class="header-controls">
 <button class="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
 </div></div></div></header>
-<div class="page-shell"><nav class="toc" aria-label="Содержание"><p class="toc-label">В инструкции</p><ul class="toc-tree"><li><a href="#bystry-start">Два способа собрать темы для блога</a></li><li><a href="#vruchnuyu">Способ 1. Ручной подбор тем с помощью ИИ</a></li><li><a href="#podklyuchenie">Способ 2. Автоматический сбор и анализ публикаций</a><ul><li><a href="#nastroika">Подключи инструменты для автоматического сбора</a></li><li><a href="#zachem">Что именно искать в чужой ленте</a></li><li><a href="#podgotovka">Подготовь проект к первому сбору</a></li><li><a href="#prompt-1-section">Промпт 1. Собери архив за 90 дней</a></li><li><a href="#prompt-2-section">Промпт 2. Отдели обычный отклик от необычного</a></li><li><a href="#prompt-3-section">Промпт 3. Получи текст роликов и слайдов</a></li><li><a href="#prompt-4-section">Промпт 4. Преврати находки в темы на месяц</a></li><li><a href="#bez-konnektora">Если агент не подключается к Apify</a></li><li><a href="#skill">Скилл для повторного автоматического сбора</a></li><li><a href="#oshibki">Ошибки при сборе через Apify</a></li></ul></li><li><a href="#instrumenty">Инструменты и оплата</a></li><li><a href="#dalshe">Подготовь одну тему к публикации</a></li></ul><a href="#faq">Частые вопросы</a></nav><main><article><header id="nachalo"><p class="eyebrow">Обновлено 23 октября 2026</p><h1 class="article-standard-h1">Как собрать темы для контента: Claude, ChatGPT и Apify</h1>
+<div class="page-shell"><nav class="toc" aria-label="Содержание" tabindex="0"><p class="toc-label">В инструкции</p><ul class="toc-tree"><li><a href="#bystry-start">Два способа собрать темы для блога</a></li><li><a href="#vruchnuyu">Способ 1. Ручной подбор тем с помощью ИИ</a></li><li><a href="#podklyuchenie">Способ 2. Автоматический сбор и анализ публикаций</a><ul><li><a href="#nastroika">Подключи инструменты для автоматического сбора</a></li><li><a href="#zachem">Что именно искать в чужой ленте</a></li><li><a href="#podgotovka">Подготовь проект к первому сбору</a></li><li><a href="#prompt-1-section">Промпт 1. Собери архив за 90 дней</a></li><li><a href="#prompt-2-section">Промпт 2. Отдели обычный отклик от необычного</a></li><li><a href="#prompt-3-section">Промпт 3. Получи текст роликов и слайдов</a></li><li><a href="#prompt-4-section">Промпт 4. Преврати находки в темы на месяц</a></li><li><a href="#bez-konnektora">Если агент не подключается к Apify</a></li><li><a href="#skill">Скилл для повторного автоматического сбора</a></li><li><a href="#oshibki">Ошибки при сборе через Apify</a></li></ul></li><li><a href="#instrumenty">Инструменты и оплата</a></li><li><a href="#dalshe">Подготовь одну тему к публикации</a></li></ul><a href="#faq">Частые вопросы</a></nav><main><article><header id="nachalo"><p class="eyebrow">Обновлено 23 октября 2026</p><h1 class="article-standard-h1">Как собрать темы для контента: Claude, ChatGPT и Apify</h1>
 <p class="uroven-metka green" style="display:inline-block;margin:16px 0 0;padding:5px 12px;border-radius:999px;background:var(--guide-color-success-paper);color:var(--guide-color-success-ink);font:700 13px/1.3 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Arial,sans-serif">Начальный уровень</p>
-<p>Писать в блог надо, а список тем опять пустой. Можно ещё час смотреть в заметки. Можно открыть чужую ленту, найти популярный пост и всё равно не понять, что именно из него брать для себя. Здесь пройдём путь от публикаций в твоей нише до собственного списка тем, у каждой из которых есть понятный источник</p>
+<p>Писать в блог надо, а список тем опять пустой. Можно ещё час смотреть в заметки. Можно открыть чужую ленту, найти популярный пост и всё равно не понять, что именно из него брать для себя. Здесь пройдём путь от публикаций в твоей нише до собственного списка тем, у каждой из которых есть понятный источник.</p>
 <!-- seo:breadcrumbs:start -->
 <nav aria-label="Хлебные крошки" style="margin:12px 0;font:14px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif"><a href="/">Инструкции по нейросетям</a> <span aria-hidden="true"> / </span><span aria-current="page">Как собрать темы для контента: Claude, ChatGPT и Apify</span></nav>
 <!-- seo:breadcrumbs:end -->
@@ -1109,11 +1123,12 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
 <details class="faq-item"><summary>Как не принять платное продвижение за удачную тему?</summary><p>Сравни публикацию с соседними и проверь, нет ли признаков рекламы или совместного размещения. Если источник трафика неизвестен, так и запиши. Высокое число просмотров само по себе не объясняет, что именно сработало</p></details>
 <details class="faq-item"><summary>Как передать найденную тему автору?</summary><p>Дай ссылку на источник, наблюдение о реакции и свой вопрос к аудитории. Чужие примеры и цифры подпиши как чужие. До текста добавь собственный материал: опыт, проверку или объяснение, которого нет в исходной публикации</p></details>
 </section>
+<p class="source-note">*Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой в РФ</p>
 
 <!-- seo:related:start -->
 <section class="seo-related" aria-label="Ещё по теме" style="margin:36px 0"><h2>Ещё по теме</h2><ul><li><a href="/claude-ai/agent-reach-materialy-dlya-posta/">Сбор материалов по ссылкам через Agent Reach</a></li></ul></section>
 <!-- seo:related:end -->
-<p class="source-note">*Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой в РФ</p></article></main>
+</article></main>
 <aside class="related-plaque" aria-label="Соседняя статья">
       <p class="plaque-label">Если работаешь через файлы</p><h2>Как передать Claude выгрузку</h2>
       <p><a href="/claude-ai/zagruzka-faylov-v-claude/">Прикрепить JSON, таблицу или изображения</a></p></aside></div>

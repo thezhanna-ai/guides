@@ -615,6 +615,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 <link rel="stylesheet" href="../../assets/article-sharing.css">
@@ -791,7 +805,7 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
   </header>
 
   <div class="page-shell">
-    <nav class="toc" aria-label="Содержание">
+    <nav class="toc" aria-label="Содержание" tabindex="0">
       <p class="toc-label">Содержание</p>
       <a class="active" href="#artefakt">Ответ в отдельном окне</a>
       <a href="#pochemu">Ответ в чате и рабочий документ</a>
@@ -1129,7 +1143,6 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
 <!-- seo:related:start -->
 <section class="seo-related" aria-label="Ещё по теме" style="margin:36px 0"><h2>Ещё по теме</h2><ul><li><a href="/claude-ai/golosovoy-vvod-v-claude/">Голосовой ввод в Claude: Dictate, Voice mode и выбор микрофона</a></li></ul></section>
 <!-- seo:related:end -->
-
 <footer class="foot">Интерфейс Клода со временем меняется: кнопки могут переехать, а названия поменяться. Эта статья подготовлена по состоянию на 18 сентября 2026<!-- privacy:footer:start -->
 <div class="privacy-footer"><a href="/politika/">Политика данных</a><button type="button" data-cookie-settings>Настройки аналитики</button></div>
 <!-- privacy:footer:end -->

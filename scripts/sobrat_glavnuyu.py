@@ -18,6 +18,7 @@ sitemap.xml и robots.txt. Индексация: status=live без noindex_reas
 Возвращает код 1, если любой результат сборки расходится с реестром
 """
 
+import base64
 import json
 import re
 import sys
@@ -81,9 +82,18 @@ def dobavit_pageviews(html):
 
 def dobavit_quality(html):
     """Embed the shared accessibility styles at their existing cascade position."""
-    pattern = re.compile(r'<!-- quality:start -->.*?<!-- quality:end -->|<link\b(?=[^>]*\bhref=[\'\"]/assets/quality\.css[\'\"])[^>]*>', re.S)
+    pattern = re.compile(
+        r'<!-- quality:start -->.*?<!-- quality:end -->'
+        r'|<style\b(?=[^>]*\bid=[\'\"]guide-quality[\'\"])[^>]*>.*?</style>'
+        r'|<link\b(?=[^>]*\bhref=[\'\"](?:/|(?:\.\./)*)assets/quality\.css[\'\"])[^>]*>',
+        re.S | re.I)
     if not pattern.search(html):
         return html
+    # Keep the native contents scroller reachable without a mouse as well.
+    html = re.sub(
+        r"<(?P<tag>nav|aside)\b(?P<attrs>[^>]*\bclass=[\'\"]toc(?:\s[^\'\"]*)?[\'\"][^>]*)>",
+        lambda m: m[0] if re.search(r"\btabindex\s*=", m['attrs'], re.I)
+        else '<' + m['tag'] + m['attrs'] + ' tabindex="0">', html, flags=re.I)
     css = (KORNI / "assets" / "quality.css").read_text(encoding="utf-8").strip()
     block = '<!-- quality:start -->\n<style id="guide-quality">\n' + css + '\n</style>\n<!-- quality:end -->'
     return pattern.sub(lambda _: block, html)
@@ -485,6 +495,7 @@ def sobrat_stranicu():
     oblozhki = zagruzit_oblozhki()
     shablon = (KORNI / "scripts" / "shablon_glavnoy.html").read_text(encoding="utf-8")
     return optimize_html(seo_for_page(dobavit_privacy(shablon.format(
+        hero_background="data:image/webp;base64," + base64.b64encode((KORNI / "assets/glavnaya/hero-fon.webp").read_bytes()).decode("ascii"),
         title=ekranirovat(SHAPKA["title"]),
         description=ekranirovat(SHAPKA["description"]),
         nadzagolovok=ekranirovat(SHAPKA["nadzagolovok"]),

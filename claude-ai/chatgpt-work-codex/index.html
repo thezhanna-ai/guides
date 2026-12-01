@@ -528,6 +528,7 @@ figure + .result, figure + p, figure + ol { margin-top: 20px }
     .cta .ad-disclosure { overflow-wrap: anywhere }
     @media (prefers-reduced-motion: reduce) { .cta .press-button:hover, .cta .press-button:active { transform: none } }
 </style>
+<!-- quality:start -->
 <style id="guide-quality">
 /* Контраст компонентов и клавиатурный фокус, без изменения бумажной палитры */
 :root { --accent: #FF7A4D; --quality-muted: #596760; --quality-focus: #102F30 }
@@ -595,7 +596,22 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
+<!-- quality:end -->
 <style id="konspekt-editorial">
 .konspekt-example { max-width: 700px; margin: 24px auto 38px }
 .konspekt-example .shot img { width: 100%; height: auto; max-height: none; object-fit: contain }
@@ -955,7 +971,7 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
 <div class="header-actions"><div class="handout-title">ChatGPT и Codex</div><div class="header-controls">
 <button aria-label="Переключить тему" class="theme-toggle" title="Переключить тему" type="button">◐</button>
 </div></div></div></header>
-<div class="page-shell"><nav aria-label="Содержание" class="toc"><p><strong>Содержание</strong></p><ul><li><a href="#rezhimy">ChatGPT</a><ul><li><a href="#chat">Чат</a></li><li><a href="#chat-limits">Файлы на компьютере, видео и лимиты</a></li><li><a href="#chat-plugins">Что добавляют подключения</a></li></ul></li><li><a href="#work">Work («Работа»)</a></li><li><a href="#codex">Codex</a></li><li><a href="#ustanovka">Как установить ChatGPT на компьютер</a><ul><li><a href="#download">1. Скачай приложение и войди</a></li><li><a href="#open">2. Найди переключатель режимов</a></li></ul></li><li><a href="#ekran">Что находится в окне Codex</a></li><li><a href="#modeli">Как выбрать модель и уровень рассуждения</a><ul><li><a href="#model-table">Модели Codex и примеры задач</a></li><li><a href="#reasoning">Когда дать модели больше времени подумать</a></li></ul></li><li><a href="#tarify">Сколько стоят ChatGPT и Codex</a><ul><li><a href="#billing">Доступ к аккаунту и оплата подписки</a></li><li><a href="#limit">Как проверить общий лимит ChatGPT и Codex</a></li></ul></li><li><a href="#dalshe">Скиллы и подключения</a></li><li><a href="#faq">Частые вопросы</a></li><li><a href="#related">Дальше по теме</a></li></ul></nav><main class="page-main"><article><h1 class="article-standard-h1">Как установить ChatGPT и начать работать в Codex</h1>
+<div class="page-shell"><nav aria-label="Содержание" class="toc" tabindex="0"><p><strong>Содержание</strong></p><ul><li><a href="#rezhimy">ChatGPT</a><ul><li><a href="#chat">Чат</a></li><li><a href="#chat-limits">Файлы на компьютере, видео и лимиты</a></li><li><a href="#chat-plugins">Что добавляют подключения</a></li></ul></li><li><a href="#work">Work («Работа»)</a></li><li><a href="#codex">Codex</a></li><li><a href="#ustanovka">Как установить ChatGPT на компьютер</a><ul><li><a href="#download">1. Скачай приложение и войди</a></li><li><a href="#open">2. Найди переключатель режимов</a></li></ul></li><li><a href="#ekran">Что находится в окне Codex</a></li><li><a href="#modeli">Как выбрать модель и уровень рассуждения</a><ul><li><a href="#model-table">Модели Codex и примеры задач</a></li><li><a href="#reasoning">Когда дать модели больше времени подумать</a></li></ul></li><li><a href="#tarify">Сколько стоят ChatGPT и Codex</a><ul><li><a href="#billing">Доступ к аккаунту и оплата подписки</a></li><li><a href="#limit">Как проверить общий лимит ChatGPT и Codex</a></li></ul></li><li><a href="#dalshe">Скиллы и подключения</a></li><li><a href="#faq">Частые вопросы</a></li><li><a href="#related">Дальше по теме</a></li></ul></nav><main class="page-main"><article><h1 class="article-standard-h1">Как установить ChatGPT и начать работать в Codex</h1>
 <p class="uroven-metka blue" style="display:inline-block;margin:16px 0 0;padding:5px 12px;border-radius:999px;background:var(--guide-color-info-paper);color:var(--guide-color-info-ink);font:700 13px/1.3 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Arial,sans-serif">Средний уровень</p>
 <p>Для разбора PDF хватит чата в браузере, для презентации из нескольких материалов подойдёт «Работа», а если нужно изменить сайт и проверить, как он выглядит с телефона, подойдёт Codex. По этой инструкции можно установить ChatGPT, выбрать подходящий режим и модель, а по таблице тарифов понять, когда есть смысл платить за подписку.</p>
 <p class="result-line"><a href="#download">Установка ChatGPT на Mac или Windows</a> · <a href="#model-table">Выбор модели</a> · <a href="#tarify">Сравнение тарифов</a> · <a href="#result-table">Пример правки сайта в Codex</a></p>
@@ -1014,13 +1030,13 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
 <p>Если на компьютере есть два приложения, открой <b>ChatGPT</b>. На Mac старая версия называется <b>ChatGPT Classic</b>. По сообщению 9to5Mac, в приложении появилось уведомление о закрытии 30 января 2027 года. <a href="https://9to5mac.com/2026/11/02/openai-is-retiring-chatgpt-classic-app-will-soon-combine-chat-and-work-tabs-in-new-app/#h-chatgpt-classic-is-going-away">Уведомление в публикации 9to5Mac</a>.</p>
 <h3 id="open">2. Найди переключатель режимов</h3>
 <p>В верхней части боковой панели нажми стрелку рядом с названием текущего режима. Чтобы открыть Codex, выбери пункт <b>Codex</b> в этом меню. Пункты <b>Chat</b> и <b>Work</b> находятся внутри <b>ChatGPT</b>. Если видишь только обычный чат, проверь название приложения и наличие обновлений через <b>Menu → Check for Updates</b> («Меню → Проверить обновления»).</p>
-<figure class="fig"><div class="shot" style="max-width:295px"><img width="295" src="assets/vybor-codex.webp" alt="В меню два пункта: ChatGPT и Codex. Рядом с Codex стоит галочка." decoding="async" loading="lazy"></div><figcaption>Галочка рядом с Codex показывает, какой раздел открыт. <a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex">Справка OpenAI</a>.</figcaption></figure><p>Если выберешь <b>ChatGPT</b>, появится второй переключатель. Нажми <b>Chat</b>, чтобы задать вопрос, или <b>Work</b>, чтобы поручить работу над документом.</p><figure class="fig"><div class="shot" style="max-width:240px"><img width="240" src="assets/chat-work.webp" alt="Переключатель Chat и Work. Выбран Work." decoding="async" loading="lazy"></div><figcaption>Переключатель внутри раздела ChatGPT. <a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex">Справка OpenAI</a>.</figcaption></figure>
+<figure class="fig"><div class="shot" style="max-width:295px"><img width="295" src="assets/vybor-codex.webp" alt="В меню два пункта: ChatGPT и Codex. Рядом с Codex стоит галочка." decoding="async" loading="lazy" height="170"></div><figcaption>Галочка рядом с Codex показывает, какой раздел открыт. <a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex">Справка OpenAI</a>.</figcaption></figure><p>Если выберешь <b>ChatGPT</b>, появится второй переключатель. Нажми <b>Chat</b>, чтобы задать вопрос, или <b>Work</b>, чтобы поручить работу над документом.</p><figure class="fig"><div class="shot" style="max-width:240px"><img width="240" src="assets/chat-work.webp" alt="Переключатель Chat и Work. Выбран Work." decoding="async" loading="lazy" height="60"></div><figcaption>Переключатель внутри раздела ChatGPT. <a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex">Справка OpenAI</a>.</figcaption></figure>
 </section>
 
 <section class="content-section" id="ekran"><h2>Что находится в окне Codex</h2>
 <p><b>Слева</b> находятся проекты и чаты. <b>В центре</b> видна переписка, а <b>внизу</b> - поле сообщения, кнопка отправки и выбор модели.</p>
 <p>Чтобы открыть папку сайта, в боковой панели рядом с <b>Projects</b> («Проекты») нажми плюс. В окне <b>«Создать проект»</b> укажи название. В разделе <b>«Исходные папки»</b> выбери добавление папки на этом компьютере, нажми <b>«Добавить»</b> и укажи нужную папку. Затем нажми <b>«Создать проект»</b>. <a href="https://learn.chatgpt.com/training/codex-lab/index.html?step=project">Создание проекта в тренажёре OpenAI</a>.</p>
-<figure class="fig"><div class="shot" style="max-width:320px"><img width="320" src="assets/codex-project-focus.jpg" alt="Плюс справа от надписи Projects в боковой панели Codex." decoding="async" loading="lazy"></div><figcaption>Плюс справа от Projects открывает создание проекта. <a href="https://theivansergeev.com/guide-verifikaciya-claude/#kak-perenesti-rabotu-iz-claude-v">Источник снимка</a>.</figcaption></figure>
+<figure class="fig"><div class="shot" style="max-width:320px"><img width="320" src="assets/codex-project-focus.jpg" alt="Плюс справа от надписи Projects в боковой панели Codex." decoding="async" loading="lazy" height="89"></div><figcaption>Плюс справа от Projects открывает создание проекта. <a href="https://theivansergeev.com/guide-verifikaciya-claude/#kak-perenesti-rabotu-iz-claude-v">Источник снимка</a>.</figcaption></figure>
 <figure class="fig" id="create-project-screen"><div class="shot" style="width:min(100%, 560px)"><img src="assets/codex-create-project.webp" width="1232" height="742" alt="Окно «Создать проект» в Codex. Введено название «Пример для статьи». В разделе «Исходные папки» есть кнопка «Добавить», а внизу окна находится кнопка «Создать проект»." loading="lazy" decoding="async"></div><figcaption>Через «Добавить» выбирают папку на этом компьютере, с которой будет работать Codex.</figcaption></figure>
 <p>Нажми на имя проекта в боковой панели и создай в нём новый чат. Над полем «Поручите что угодно» видны «Этот компьютер» и имя выбранного проекта. Введи поручение в это поле и отправь его стрелкой, которая появляется после ввода текста.</p>
 <figure class="fig" id="project-chat"><div class="shot" style="width:min(100%, 650px)"><img src="assets/codex-project-chat.webp" width="1600" height="912" alt="Пустой чат Codex в проекте «Пример для статьи». Над полем «Поручите что угодно» указаны «Этот компьютер» и имя проекта." loading="lazy" decoding="async"></div><figcaption>Локальный проект «Пример для статьи» открыт. Поручение вводится в поле под названием проекта.</figcaption></figure>

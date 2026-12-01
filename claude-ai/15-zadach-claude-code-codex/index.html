@@ -664,6 +664,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 
@@ -809,7 +823,7 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
 <div class="header-actions"><div class="handout-title">15 этапов работы над проектом в Claude Code и Codex</div><div class="header-controls">
 <button class="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
 </div></div></div></header>
-<div class="page-shell"><nav class="toc" aria-label="Содержание">
+<div class="page-shell"><nav class="toc" aria-label="Содержание" tabindex="0">
       <p class="toc-label">15 этапов</p>
       <a href="#zadacha-1">1. Требования</a><a href="#zadacha-2">2. Правила проекта</a><a href="#zadacha-3">3. План до правок</a><a href="#zadacha-4">4. Работа по спецификации</a><a href="#zadacha-5">5. Бриф интерфейса</a><a href="#zadacha-6">6. Шаги реализации</a><a href="#zadacha-7">7. Подходящий MCP</a><a href="#zadacha-8">8. Тестовая база</a><a href="#zadacha-9">9. Проверка безопасности</a><a href="#zadacha-10">10. Причина ошибки</a><a href="#zadacha-11">11. Пользовательские сценарии</a><a href="#zadacha-12">12. Лишний код</a><a href="#zadacha-13">13. История версий</a><a href="#zadacha-14">14. Автопроверки</a><a href="#zadacha-15">15. Повторяемый скилл</a>
     <a href="#faq">Частые вопросы</a></nav><main><article>
@@ -818,7 +832,7 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
           <figure class="cover cover-v2"><img src="assets/oblozhka.webp" width="1600" height="840" alt="15 этапов работы над проектом в Claude Code и Codex: ноутбук и модули этапов на столе" loading="eager" decoding="async" fetchpriority="high" srcset="assets/oblozhka.reading-480.webp 480w, assets/oblozhka.reading-960.webp 960w, assets/oblozhka.webp 1600w" sizes="(max-width: 900px) calc(100vw - 32px), 760px"><figcaption>15 этапов: от требований и плана до тестов, истории версий и скилла</figcaption></figure>
           <h1 class="article-standard-h1">15 этапов работы над проектом в Claude Code и Codex</h1>
 <p class="uroven-metka blue" style="display:inline-block;margin:16px 0 0;padding:5px 12px;border-radius:999px;background:var(--guide-color-info-paper);color:var(--guide-color-info-ink);font:700 13px/1.3 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Arial,sans-serif">Пошаговая инструкция</p>
-          <p class="lead">Если начать с команды «сделай приложение», агент быстро напишет код, но тебе придётся угадывать, что он решил за тебя. Здесь работа устроена наоборот: сначала записываем результат, затем шаг за шагом уменьшаем число догадок. Так легче остановить ошибку до того, как она разойдётся по проекту</p>
+          <p class="lead">Если начать с команды «сделай приложение», агент быстро напишет код, но тебе придётся угадывать, что он решил за тебя. Здесь работа устроена наоборот: сначала записываем результат, затем шаг за шагом уменьшаем число догадок. Так легче остановить ошибку до того, как она разойдётся по проекту.</p>
           <p>Это 15 этапов работы над проектом в Claude Code и Codex с примерами запросов для каждого этапа. Во всех уже указан один пример: локальное веб-приложение «Список дел» с тестовой базой SQLite, то есть отдельным файлом с учебными задачами. Эти промпты проводят учебный проект от требований до сквозной проверки и помогают сохранить инструкцию для повторной приёмки</p>
           <p class="meta">ПОДГОТОВЛЕНО 16 ОКТЯБРЯ 2026</p>
 

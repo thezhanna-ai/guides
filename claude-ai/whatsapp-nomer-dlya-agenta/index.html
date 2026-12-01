@@ -602,6 +602,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 <link rel="stylesheet" href="../../assets/article-sharing.css">
@@ -739,7 +753,7 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
 
 </div></div></div></header>
 <div class="page-shell">
-<nav class="toc" aria-label="Содержание"><p class="toc-label">Содержание</p><a href="#nachalo">Свой номер WhatsApp для ИИ-агента: пошагово</a>
+<nav class="toc" aria-label="Содержание" tabindex="0"><p class="toc-label">Содержание</p><a href="#nachalo">Свой номер WhatsApp для ИИ-агента: пошагово</a>
 <a href="#granicy">Номер WhatsApp для ИИ-агента: сначала о границах</a>
 <a href="#shag-1">Шаг 1. Проверить в песочнице, без карты и без Meta*</a>
 <a href="#shag-2">Шаг 2. Рабочий номер</a>
@@ -864,12 +878,11 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
 <details class="faq-item"><summary>Что агенту отвечать на вопрос, которого нет в инструкции?</summary><p>Заранее задай ответ без догадки: уточнить вопрос или передать его человеку. Протестируй это на несуществующем тарифе и просьбе о скидке. Агент не должен придумывать цену, обещать срок или подтверждать оплату без данных</p></details>
 <details class="faq-item"><summary>Как передавать разговор человеку?</summary><p>Опиши условие передачи и проверь его в тестовом чате. После подключения человека автоматический ответ на этот разговор должен останавливаться. Если выбранный сценарий этого не делает, сначала настрой остановку, а затем возвращай номер в работу</p></details>
 </section>
+<p class="source-note">*Meta признана экстремистской организацией и запрещена в РФ</p>
 
 <!-- seo:related:start -->
 <section class="seo-related" aria-label="Ещё по теме" style="margin:36px 0"><h2>Ещё по теме</h2><ul><li><a href="/claude-ai/podklyuchit-gmail-drive-calendar/">Gmail, Google Drive и Calendar внутри Claude</a></li></ul></section>
 <!-- seo:related:end -->
-
-<p class="source-note">*Meta признана экстремистской организацией и запрещена в РФ</p>
 </article></main>
 <aside class="related-plaque" aria-label="Соседняя статья">
       <p class="plaque-label">Дальше по теме</p><h2>Свой сервер для Claude</h2>

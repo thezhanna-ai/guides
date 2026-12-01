@@ -723,6 +723,20 @@ html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:fo
 h1.intro-title .accent { color: var(--guide-color-forest) }
 /* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
 .sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
 <!-- quality:end -->
 <link rel="stylesheet" href="../../assets/article-sharing.css">
@@ -872,7 +886,7 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
   </header>
 
   <div class="page-shell">
-    <nav class="toc" aria-label="Содержание">
+    <nav class="toc" aria-label="Содержание" tabindex="0">
       <p class="toc-label">Содержание</p>
       <a class="active" href="#zachem-server"><span>Зачем свой сервер, если есть VPN</span></a>
       <a href="#marshruty"><span>Три способа работы: где лежат файлы и где запущен Claude Code</span></a>
@@ -910,7 +924,7 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
           <h1 class="article-standard-h1">Свой сервер для Claude: личный VPN, облако Anthropic и работа с телефона</h1>
 <p class="uroven-metka blue" style="display:inline-block;margin:16px 0 0;padding:5px 12px;border-radius:999px;background:var(--guide-color-info-paper);color:var(--guide-color-info-ink);font:700 13px/1.3 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Arial,sans-serif">Средний уровень</p>
 <p class="meta">ПОШАГОВАЯ ИНСТРУКЦИЯ · 29 СЕНТЯБРЯ 2026</p>
-          <p class="lead">Вчера Claude открывался, сегодня показывает ошибку региона, а после смены VPN снова работает. Часто дело не в аккаунте, а в адресе: общий VPN меняет его без спроса, и одним адресом пользуются тысячи людей. Эту случайность можно убрать, а заодно получить Claude Code, который работает, пока ноутбук закрыт</p>
+          <p class="lead">Вчера Claude открывался, сегодня показывает ошибку региона, а после смены VPN снова работает. Часто дело не в аккаунте, а в адресе: общий VPN меняет его без спроса, и одним адресом пользуются тысячи людей. Эту случайность можно убрать, а заодно получить Claude Code, который работает, пока ноутбук закрыт.</p>
           <p>Свой сервер не делает Claude умнее и не отменяет правил Anthropic. Он даёт другое: один постоянный адрес, который меняется только по твоему решению, и рабочее место, которое не зависит от крышки ноутбука. Ниже три способа это собрать, от самого простого до самого самостоятельного</p>
           <aside class="setup-note">
             <p><b>Если на экране уже ошибка 403, отказ оплаты или форма апелляции,</b> сначала пройди <a href="../claude-iz-rossii-bez-banov/">разбор ограничений доступа</a>. Эта инструкция снижает риски на будущее, но не возвращает отключённый аккаунт</p>

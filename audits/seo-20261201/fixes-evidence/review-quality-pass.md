@@ -1,0 +1,1 @@
+**PASS**. Единственное замечание закрыто. В `tests/erid.test.cjs` обе регрессионные проверки требуют отклонить `section.cta` без ERID, включая `<section class=cta>` и `<section title=">" class="c&#116;a">`. `HTMLParser` получает HTML через stdin, `execFileSync` запускает Python без shell. Существенных дефектов в итоговой правке не выявлено

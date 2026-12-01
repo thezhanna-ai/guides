@@ -16,21 +16,14 @@ FOOTNOTE = "*Meta признана экстремистской организа
 
 
 class LegalCorrectionsTest(unittest.TestCase):
-    def test_master_group_uses_requested_copy_and_no_old_promises_remain(self):
-        for slug in ("shest-skillov", "svoy-sayt-ne-bliznec"):
-            html = (ROOT / "claude-ai" / slug / "index.html").read_text()
-            with self.subTest(slug=slug):
-                self.assertIn("Что можно делать с нейросетями, если не знаешь кода?", html)
-                self.assertIn("Уже знаешь, чего хочешь? Тогда в мастер-группу Ивана", html)
-                self.assertNotIn("За 3-4 дня в лагере", html)
-                self.assertIn("Забрать Концентрат", html)
-                self.assertIn("Заполнить анкету предзаписи", html)
-                self.assertIn("Реклама. ИП Сергеев И. С., ИНН 352511695540. erid: 2Vtzqwfc8iA", html)
-        for path in [ROOT / "index.html", *ROOT.glob("claude-ai/*/index.html"), *ROOT.glob("scripts/shablon_*.html")]:
+    def test_retired_promotion_and_old_promises_remain_absent(self):
+        from no_ads import assert_no_ads
+        for path in [ROOT/'index.html', *ROOT.glob('claude-ai/*/index.html'), *ROOT.glob('scripts/shablon_*.html')]:
             with self.subTest(path=path.relative_to(ROOT)):
-                html = path.read_text()
-                self.assertNotRegex(html, r"За 3-4 дня(?: в лагере)? ты пройдёшь путь[^<]*до готового продукта")
-                self.assertNotIn("Научишься делать контент, который сам приводит людей на сайт", html)
+                source = path.read_text()
+                assert_no_ads(self,source)
+                self.assertNotRegex(source, r'За 3-4 дня(?: в лагере)? ты пройдёшь путь[^<]*до готового продукта')
+                self.assertNotIn('Научишься делать контент, который сам приводит людей на сайт', source)
 
     def test_first_social_reference_is_marked_and_footnote_is_at_article_end(self):
         for slug, name in (("10-saytov-starogo-interneta", "Facebook"), ("postery-iz-odnogo-foto", "Instagram")):
