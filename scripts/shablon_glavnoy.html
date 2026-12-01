@@ -25,6 +25,7 @@
     @font-face {{ font-family: 'Spectral Fallback'; src: local('Georgia'); size-adjust: 97.705%; ascent-override: 108.387%; descent-override: 47.387%; line-gap-override: 0% }}
     :root {{
       color-scheme: light;
+      --hero-background: url("{hero_background}");
       --ink: #102F30;
       --text: #24302D;
       --paper: #F8F7F2;
@@ -320,7 +321,7 @@
     .cover-hint {{ margin: 12px 0 0 26px; color: var(--guide-color-hero-paper-alpha-62); font: 500 12px/1.5 "JetBrains Mono", ui-monospace, monospace }}
     .cover-scene {{ inset: 50% max(20px, calc((100% - 1120px) / 2)) auto auto; width: min(40%, 500px); height: auto; aspect-ratio: 16 / 10;
       transform: translateY(-46%); overflow: visible }}
-    .cover-scene::before {{ inset: -142.11% -190.38% -142.86% -70.19%; z-index: 0; background: url("assets/glavnaya/hero-fon.webp") 0 0 / 100% 100% no-repeat }}
+    .cover-scene::before {{ inset: -142.11% -190.38% -142.86% -70.19%; z-index: 0; background: var(--hero-background) 0 0 / 100% 100% no-repeat }}
     .cover-scene img {{ position: relative; z-index: 1;
       -webkit-mask-image: linear-gradient(90deg, var(--guide-color-transparent) 0, var(--guide-color-black) 6%, var(--guide-color-black) 94%, var(--guide-color-transparent) 100%), linear-gradient(0deg, var(--guide-color-transparent) 0, var(--guide-color-black) 8%, var(--guide-color-black) 92%, var(--guide-color-transparent) 100%);
       -webkit-mask-composite: source-in;
@@ -386,7 +387,7 @@
     .cover-scene::before {{ content: none }}
     .cover-scene picture {{ display: block; position: relative; isolation: isolate }}
     .cover-scene picture::before {{ content: ""; position: absolute; inset: -142.11% -190.38% -142.86% -70.19%; z-index: -1;
-      background: url("assets/glavnaya/hero-fon.webp") 0 0 / 100% 100% no-repeat;
+      background: var(--hero-background) 0 0 / 100% 100% no-repeat;
       mask-image: linear-gradient(90deg, var(--guide-color-transparent), var(--guide-color-black) 15%, var(--guide-color-black) 80%, var(--guide-color-transparent)), linear-gradient(0deg, var(--guide-color-transparent), var(--guide-color-black) 25%, var(--guide-color-black) 75%, var(--guide-color-transparent)); mask-composite: intersect }}
     .cover-scene img {{ width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain;
       mask-image: linear-gradient(90deg, var(--guide-color-transparent), var(--guide-color-black) 10%, var(--guide-color-black) 90%, var(--guide-color-transparent)), linear-gradient(0deg, var(--guide-color-transparent), var(--guide-color-black) 12%, var(--guide-color-black) 88%, var(--guide-color-transparent)); mask-composite: intersect;
@@ -641,6 +642,12 @@
     // варианты запроса: как набрано, раскладка, транслит, сервис латиницей
     function variants(raw) {{
       var list = [raw, rasklad(raw, RASKLADKA), rasklad(raw, OBRATNAYA), translit(raw)].map(normalize);
+      // Recognized service names must have the same results in either layout.
+      // Do not add unrelated fuzzy matches from other transliterations.
+      var service = list.map(sinonimy).find(function (value) {{
+        return Object.keys(SINONIMY).some(function (key) {{ return SINONIMY[key] === value; }});
+      }});
+      if (service) return [service];
       list = list.concat(list.map(sinonimy));
       return list.filter(function (v, i) {{ return v !== '' && list.indexOf(v) === i; }});
     }}
@@ -725,7 +732,7 @@
 
       guideLinks.forEach(function (link) {{
         var text = normalize(link.textContent + ' ' + (link.getAttribute('data-poisk') || ''));
-        var kod = normalize(link.getAttribute('data-kod') || '');
+        var kod = sinonimy(normalize(link.getAttribute('data-kod') || ''));
         var metki = (link.getAttribute('data-metki') || '').split(' ');
         // кодовое слово: статья видна при любом фильтре, на одно слово может быть несколько статей
         var kodHit = queries.some(function (q) {{ return kodMatches(q, kod); }});

@@ -18,6 +18,7 @@ sitemap.xml и robots.txt. Индексация: status=live без noindex_reas
 Возвращает код 1, если любой результат сборки расходится с реестром
 """
 
+import base64
 import json
 import re
 import sys
@@ -485,6 +486,7 @@ def sobrat_stranicu():
     oblozhki = zagruzit_oblozhki()
     shablon = (KORNI / "scripts" / "shablon_glavnoy.html").read_text(encoding="utf-8")
     return optimize_html(seo_for_page(dobavit_privacy(shablon.format(
+        hero_background="data:image/webp;base64," + base64.b64encode((KORNI / "assets/glavnaya/hero-fon.webp").read_bytes()).decode("ascii"),
         title=ekranirovat(SHAPKA["title"]),
         description=ekranirovat(SHAPKA["description"]),
         nadzagolovok=ekranirovat(SHAPKA["nadzagolovok"]),

@@ -58,7 +58,7 @@ class PhotoExpansion(unittest.TestCase):
         intro = page.select_one('.seo-intro')
         self.assertEqual([p.get_text() for p in intro.select('p')], [
             'Просишь поправить фон, а заодно получаешь новое лицо? Ниже десять правок на наших фотографиях. В конце соберём проверку, которая помогает заметить лишние изменения до скачивания',
-            'У каждого запроса есть фото до и после, а рядом указано, что сравнить с исходником. Иди по порядку: сначала загрузи фото, выбери одну правку и только после сравнения сохраняй результат',
+            'У каждого запроса есть фото до и после, а рядом указано, что сравнить с исходником. Иди по порядку: сначала загрузи фото, выбери одну правку и только после сравнения сохраняй результат.',
         ])
         self.assertTrue(40 <= len(intro.get_text(' ', strip=True).split()) <= 60)
         self.assertEqual(page.select_one('.cover figcaption').text,
@@ -68,34 +68,14 @@ class PhotoExpansion(unittest.TestCase):
                          'https://pronovoe.com/claude-ai/promty-pravki-foto-chatgpt/assets/oblozhka-10.webp')
 
     def test_approved_page_is_preserved_byte_for_byte(self):
-        # Approved visible content plus the SEO-only revision of 26 October
-        # (short title, combined intro wrapper, standard generated JSON-LD),
-        # plus the shared cookie-banner copy approved on 28 October.
+        # 01.12: the audited ad-free baseline includes the documented final
+        # intro period and removal of two dead TOC links to the retired ad.
+        # Main prose, prompts, examples and image bytes were independently
+        # compared against published 507aab4 in the December audit evidence.
         import hashlib
-        import re
-        # The 29 October counter adds only this shared loader. Keep the original
-        # approved hash, so every other byte remains protected by this test.
-        # Updated 12 November only for the approved shared ad copy and ERID;
-        # all bytes outside section.cta were verified against the prior page.
-        content = (ROOT / PAGE).read_bytes()
-        loader = (ROOT / 'scripts/pageviews-loader.html').read_bytes().strip() + b'\n'
-        content = content.replace(b'<!-- article-ads:style --><link rel="stylesheet" href="../../assets/article-ads.css">', b'')
-        content, blocks = re.subn(
-            rb'<!-- night-ad-top:start -->.*?<!-- night-ad-top:end -->', b'', content, flags=re.S,
-        )
-        self.assertEqual(blocks, 1)
-        self.assertEqual(content.count(loader), 1)
-        # Only the two approved accessibility labels may differ from the
-        # reviewed markup. Keep the original hash for every other byte.
-        for label in ('Инструкция по освещению фото', 'Инструкция по копированию стиля фото'):
-            attribute = f'aria-label="{label}"'.encode()
-            self.assertEqual(content.count(attribute), 1)
-            content = content.replace(attribute, 'aria-label="Связанная инструкция"'.encode(), 1)
-        self.assertEqual(
-            hashlib.sha256(content.replace(loader, b'')).hexdigest(),
-            '1869321e105dce4f0ddcb64575f5df12513339eba1838fe9b2402bdd4df523b1',
-            'Publication must preserve the approved text, prompts, markup and examples',
-        )
+        self.assertEqual(hashlib.sha256((ROOT / PAGE).read_bytes()).hexdigest(),
+                         '9eadf88a89b52d72020470149ae29b3ddb2ad0c1e78bf82cdb716d41f93289c0',
+                         'Text, prompts, markup and examples must remain intact')
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

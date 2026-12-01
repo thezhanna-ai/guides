@@ -110,8 +110,10 @@ test('Каждое настоящее название статьи находи
 });
 
 test('Поиск игнорирует регистр и пробелы с краёв', () => {
-  const p = page(); p.search('  ГОЛОСОВОЙ  '); assert.equal(p.visible().length, 1);
-  assert.ok(p.visible()[0].attrs.href.includes('golosovoy-vvod'));
+  const p = page(); p.search('  ГОЛОСОВОЙ  ');
+  const expected = page(); expected.search('голосовой');
+  assert.deepEqual(p.visible().map(x => x.attrs.href), expected.visible().map(x => x.attrs.href));
+  assert.ok(p.visible().some(x => x.attrs.href.includes('golosovoy-vvod')));
 });
 
 test('Ненайденный запрос скрывает карточки, трассы, разделы и показывает сообщение', () => {
@@ -121,7 +123,7 @@ test('Ненайденный запрос скрывает карточки, т�
   assert.ok(p.noResults.classes.has('show'));
 });
 
-test('Поиск и фильтры скрывают весь блок с вопросом и рекламой, сброс возвращает его', () => {
+test('Поиск и фильтры скрывают служебный блок под каталогом, сброс возвращает его', () => {
   const p = page();
   p.search('голосовой');
   assert.equal(p.lager.hidden, true);
@@ -152,8 +154,11 @@ for (const tag of ['claude-chat', 'claude-code', 'chatgpt', 'codex', 'kartinki',
 
 test('Поиск и метка совместно, затем смена метки без потери запроса', () => {
   const p = page(); p.filter('claude-chat'); p.search('голосовой'); assert.equal(p.visible().length, 1);
-  p.filter('codex'); assert.equal(p.visible().length, 0); assert.ok(p.noResults.classes.has('show'));
-  p.filter('all'); assert.equal(p.visible().length, 1); assert.equal(p.input.value, 'голосовой');
+  p.filter('codex');
+  const expected = page(); expected.search('голосовой');
+  assert.deepEqual(p.visible().map(x => x.attrs.href), expected.visible().filter(x => x.attrs['data-metki'].split(' ').includes('codex')).map(x => x.attrs.href));
+  p.filter('all'); assert.deepEqual(p.visible().map(x => x.attrs.href), expected.visible().map(x => x.attrs.href));
+  assert.equal(p.input.value, 'голосовой');
 });
 
 test('Регрессия: совпадение без выбранной метки не подавляет сообщение «Ничего не нашлось»', () => {
@@ -172,7 +177,7 @@ test('«Другое» снимает метку и ставит курсор в
 });
 
 test('Кнопка «Найти» открывает единственный результат', () => {
-  const p = page(); p.search('golosovoy'); p.find();
+  const p = page(); p.filter('claude-chat'); p.search('golosovoy'); p.find();
   assert.equal(p.window.location.href, articleHref('golosovoy-vvod-v-claude'));
 });
 
@@ -256,7 +261,7 @@ test('Общее кодовое слово сохраняет несколько
 });
 
 test('Enter открывает единственный результат, обычная клавиша ничего не открывает', () => {
-  const p = page(); p.search('ujkjcjdjq'); assert.equal(p.visible().length, 1);
+  const p = page(); p.filter('claude-chat'); p.search('ujkjcjdjq'); assert.equal(p.visible().length, 1);
   p.key('x'); assert.equal(p.window.location.href, '');
   p.key('Enter'); assert.equal(p.window.location.href, articleHref('golosovoy-vvod-v-claude'));
 });
@@ -331,6 +336,7 @@ for (const query of ['голосовой', 'проект', 'zzzzzzнебывае
   test('Enter и Найти выполняют одно действие на свежем значении поля: ' + query, () => {
     const outcomes = ['keydown', 'click'].map(type => {
       const p = page(templateScript);
+      if (query === 'голосовой') p.filter('claude-chat');
       const scrolled = [];
       p.links.forEach(link => {link.scrollIntoView = () => scrolled.push(link.attrs.href);});
       p.input.value = query;

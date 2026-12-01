@@ -75,14 +75,9 @@ class TriSaytaPravka8Test(unittest.TestCase):
             with self.subTest(label=label):
                 self.assertNotIn("удалить", text.lower())
 
-    def test_registered_ad_block_is_byte_identical(self):
-        block = re.search(
-            r'(<section class="cta" aria-label="Концентрат и мастер-группа Ивана Сергеева">.*?</section>)',
-            self.html,
-            re.S,
-        )
-        self.assertIsNotNone(block)
-        self.assertEqual(sha256(block.group(1).encode()).hexdigest(), CTA_SHA256)
+    def test_retired_ad_block_is_absent(self):
+        from no_ads import assert_no_ads
+        assert_no_ads(self, PAGE.read_text() if hasattr(PAGE, 'read_text') else (ROOT / PAGE).read_text())
 
 
 if __name__ == "__main__":

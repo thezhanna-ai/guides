@@ -1,0 +1,998 @@
+======================================================================
+FAIL: test_all_article_authors_agree (test_seo_monthly_20261201.MonthlySeoAudit.test_all_article_authors_agree) (page='runway-iz-claude')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 23, in test_all_article_authors_agree
+    with self.subTest(page=p.parent.name):self.assertEqual(item['author'],primary['author'])
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'@ty[14 chars] 'name': 'Жанна Слепова'} != {'@ty[14 chars] 'name': 'Жанна Слепова', 'url': 'https://pronovoe.com/#about'}
+- {'@type': 'Person', 'name': 'Жанна Слепова'}
++ {'@type': 'Person',
++  'name': 'Жанна Слепова',
++  'url': 'https://pronovoe.com/#about'}
+
+======================================================================
+FAIL: test_background_lcp_preload_does_not_restore_ads (test_seo_monthly_20261201.MonthlySeoAudit.test_background_lcp_preload_does_not_restore_ads) (page='index.html')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 36, in test_background_lcp_preload_does_not_restore_ads
+    self.assertIsNotNone(n);self.assertEqual(n.get('fetchpriority'),'high');self.assertFalse(s.select('.night-ad-top,.ad-disclosure'))
+    ~~~~~~~~~~~~~~~~~~~~^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_background_lcp_preload_does_not_restore_ads (test_seo_monthly_20261201.MonthlySeoAudit.test_background_lcp_preload_does_not_restore_ads) (page='shablon_glavnoy.html')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 36, in test_background_lcp_preload_does_not_restore_ads
+    self.assertIsNotNone(n);self.assertEqual(n.get('fetchpriority'),'high');self.assertFalse(s.select('.night-ad-top,.ad-disclosure'))
+    ~~~~~~~~~~~~~~~~~~~~^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='svoy-server-dlya-claude')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Вчера Claude открывался, сегодня показывает ошибку региона, а после смены VPN снова работает. Часто дело не в аккаунте, а в адресе: общий VPN меняет его без спроса, и одним адресом пользуются тысячи людей. Эту случайность можно убрать, а заодно получить Claude Code, который работает, пока ноутбук закрыт'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='web-search-v-claude')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Ты спрашиваешь у Claude, сколько сейчас стоит подписка, или какие правила действуют на площадке. Он называет старую цену или отменённое правило так уверенно, что тебе и в голову не приходит это проверять, и ты принимаешь решение по информации, которая уже устарела. Но это лечится одним действием'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='golosovoy-vvod-v-claude')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Мысль в голове уже сформировалась целиком. Открываешь чат, ставишь руки на клавиатуру, и к третьему предложению уже лень набирать, поэтому вместо задуманного получается короче и суше. А под строкой чата всё это время ждут два значка, про которые никто не рассказывал: микрофон и волна'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='gotovye-fayly-excel-word-pdf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Ты просишь посчитать - и получаешь красивую таблицу прямо в чате. А дальше начинается ручная работа: выделить, скопировать, вставить в Excel, поправить развалившиеся столбцы, вписать формулы заново. Клод умеет отдавать сразу файл: таблицу с работающими формулами, документ, презентацию. Скачиваешь и открываешь у себя'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='shest-skillov')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Открываешь каталог скиллов, а названия ничего не говорят о твоей задаче. Берёшь первый похожий, просишь Клода помочь и получаешь тот же обычный ответ. Один признак отсечёт лишнее, но проверить его получится только после установки и короткого задания с наблюдаемым результатом'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='10-besplatnyh-zamen')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Каждая пара проверена по официальным сайтам 24.09.2026, HeyGen, ZSKY AI и MiniMax перепроверены 30.09.2026, вход из России без VPN проверен 01.10.2026. Сервисы меняют цены и лимиты часто, через месяц цифры могут быть другими. У бесплатного всегда есть ограничение, и здесь оно написано прямо'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='besplatnye-video-iz-teksta')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Красивый предпросмотр ещё ничего не доказывает. Ограничение может появиться только после экспорта: знак поверх кадра, запрет коммерческого использования или отсутствие самой кнопки MP4. Сначала проверим файл на коротком фрагменте, затем сравним девять вариантов по тому, что они действительно отдают читателю'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='15-zadach-claude-code-codex')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Если начать с команды «сделай приложение», агент быстро напишет код, но тебе придётся угадывать, что он решил за тебя. Здесь работа устроена наоборот: сначала записываем результат, затем шаг за шагом уменьшаем число догадок. Так легче остановить ошибку до того, как она разойдётся по проекту'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='kopirovat-stil-foto-v-chatgpt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Есть обычное фото: ты у окна, с друзьями, на прогулке. А хочется чего-то творческого: кадр как из журнала, из кино или из студии со светом. Раньше за этим шли к фотографу и дизайнеру. Сейчас нейросети исполняют такие желания как золотая рыбка, за пару минут'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='pyat-instrumentov-claude-code')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'После каждой правки ты снова открываешь сайт руками, ищешь свежую команду в документации и боишься пропустить дыру перед запуском. Пять дополнений забирают по одной такой ручной работе. Но название в списке ещё не доказывает установку: для каждого дополнения ниже есть первый результат и отдельная команда проверки'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='ozhivit-maket-bez-keyframe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Карточка в Figma готова, а для сайта или поста нужна анимация. Обычно это After Effects, ключевые кадры и вечер возни или заказ у моушн-дизайнера. Плагин Magic Animator от Lottielab делает это за одно нажатие: сам разбирает макет и показывает четыре варианта движения, промпт писать не нужно. Готовое забираешь видео, GIF или Lottie-файлом для сайта'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='promty-eda-dom-chatgpt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Что изменится на твоём фото после одного промпта: только тарелка или вся кухня? Прикрепи свой снимок к сообщению в ChatGPT и вставь выбранный промпт целиком. Здесь 48 промптов с переводами и мои пробы было/стало: глазунья в ресторанной подаче, тянущийся сыр на пицце и кухня после ремонта. В конце посмотрим, какие добавленные детали стоит проверить на своём фото'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='promty-retro-ustroystvo-chatgpt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Как далеко можно изменить вид одной вещи, если дать ChatGPT её фото? Прикрепи снимок своей вещи и вставь выбранный промпт целиком. Здесь 48 промптов с переводами и мои пробы было/стало на одном фотоаппарате: страница патента, прозрачный корпус и раздвинутые детали. В конце вернёмся к тому, что по таким картинкам можно узнать о настоящем устройстве'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='otsenka-vneshnosti-po-foto-v-chatgpt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Фото для резюме или страницы проекта вроде нормальное, но что-то в нём не так, а что именно, непонятно. ChatGPT разберёт портрет по 15 критериям, поставит балл из 10 и подскажет, что поправить в кадре. Покажу, как получить такой отчёт и как потом заточить его под твою задачу'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='konspekt-rechi-v-chatgpt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Запись лежит в закладках, а нужную мысль опять приходится искать на слух. Сначала получим текст, по которому можно вернуться к месту в записи. Потом выберем, как его сохранить: тезисами, карточками или картинкой с главными связями. Специальные запросы задают форму конспекта: комикс для детей и молодёжи, схему для презентации, карточки для повторения. Можно выбрать, как разложить мысли и какие связи показать'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='stanford-2026-kak-uchitsya-ii')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Конспект вводной лекции Стэнфорда поможет разобраться, как нейросеть учится на примерах, текстах и собственных попытках и что происходит, когда она «думает». В статье выберем фрагменты записи по таймкодам, разберём восемь мыслей без формул и проверим три приёма на своём вопросе, сравнив ответы до и после'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='razobrat-zaval-del-v-chatgpt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'С ChatGPT можно собрать дела в один список, составить план дня и выбрать, что поручить нейросети, продолжая разговор в одном чате. В статье последовательно соберём дела, составим план и выберем первое действие, а затем разберём два необязательных запроса для поиска повторов и подготовки задания помощнику'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='mimika-personazha-chatgpt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'С ChatGPT можно подготовить разные выражения лица одного персонажа для иллюстраций и сцен, используя исходный портрет как эталон лица, одежды и света. В статье создадим и сохраним этот портрет, соберём лист 3x3 или выберем отдельные запросы для мимики, а затем проверим узнаваемость героя'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='igry-pro-ii')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Можно прочитать объяснение про ИИ-агента и всё равно не заметить ошибку в его задании. В браузерной игре эта ошибка становится видна по ходу робота. Начни с одного вопроса из таблицы ниже, а затем сравни поведение до и после изменения правила'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='trellis-2-3d-model-iz-foto')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'С Trellis 2 можно получить объёмную модель предмета из одной фотографии и скачать файл для 3D-программы, чтобы рассмотреть результат со всех сторон. В статье загрузим фото в демо, проверим полученную модель, разберём варианты её применения и познакомимся ещё с шестью открытыми инструментами'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='utrennyaya-svodka-po-rynku')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Статья разработчика Roan в X набрала больше 2 млн просмотров: он собрал на ботах замену терминалу Bloomberg, которым пользуются трейдеры, и пишет, что вышло в 9 раз дешевле. У вирусного «Bloomberg на роботах» есть одна деталь, после которой обещанная экономия перестаёт быть готовым рецептом'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='22-ustanovki-claude-code')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Дополнений к Claude Code столько, что их можно ставить неделю. А потом всё стоит, и непонятно, что из этого запускать под свою задачу. Поэтому здесь они разложены не по популярности и не по звёздам на GitHub, а по работе: код, контент, документы и память проекта'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='pomoshchnik-haiku-claude-code')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Лимит Claude заканчивается, хотя ты просишь всего лишь найти файл или прочитать лог. Как понять, какая модель выполняет эту работу? Здесь есть одна ловушка: запись Haiku в настройках ещё не доказывает, что задача ушла ей. Настроим помощника и проверим именно вызов, чтобы сложные задачи по-прежнему оставались Opus'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='lichnaya-gazeta-v-claude-code')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Я больше не начинаю утро с плохих новостей. Клод собирает мне газету из того, что меня радует. Для выпуска я выбрала рассылку, YouTube и релизы Claude Code. Получилась газетная страница со ссылками на источники. Ниже можно рассмотреть результат и повторить его по полному промпту. Самое полезное условие в нём оказалось связано не с оформлением'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='sbor-tem-s-rynka')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Писать в блог надо, а список тем опять пустой. Можно ещё час смотреть в заметки. Можно открыть чужую ленту, найти популярный пост и всё равно не понять, что именно из него брать для себя. Здесь пройдём путь от публикаций в твоей нише до собственного списка тем, у каждой из которых есть понятный источник'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='20-ii-agentov-dlya-biznesa', image='assets/roles-02-site.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='20-ii-agentov-dlya-biznesa', image='assets/roles-03-site.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='20-ii-agentov-dlya-biznesa', image='assets/roles-04-site.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='20-ii-agentov-dlya-biznesa', image='assets/roles-05-site.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='20-ii-agentov-dlya-biznesa', image='assets/roles-06-site.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='promty-pravki-foto-chatgpt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Просишь поправить фон, а заодно получаешь новое лицо? Ниже десять правок на наших фотографиях. В конце соберём проверку, которая помогает заметить лишние изменения до скачивания У каждого запроса есть фото до и после, а рядом указано, что сравнить с исходником. Иди по порядку: сначала загрузи фото, выбери одну правку и только после сравнения сохраняй результат'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='runway-iz-claude')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Как делать картинки и видео нейросетями и не ходить по десятку сайтов? Runway - сервис, где в одном месте собраны нейросети для видео и картинок: собственные модели Runway, Kling, Veo, Seedance, GPT Image, Nano Banana и другие. Обычно с ними работают на сайте: выбираешь модель, загружаешь файл, ждёшь, скачиваешь результат и несёшь его в следующий сервис'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='klod-ne-poddakivaet')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Приносишь сырую идею, а Клод отвечает: «Отличная мысль». Приятно, пока не начнёшь тратить время на слабый план В разговоре с ИИ легко принять поддержку за проверку идеи. Без конкретных возражений слабые места плана остаются незаметными. Ниже включим скилл Frank в Claude Code, сравним три степени прямоты и покажем вариант для обычных чатов Claude и ChatGPT'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='stanford-cs230-karera-v-ii')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'ИИ пишет программы всё быстрее, но выбрать, чему учиться и за что браться, легче не становится. На лекции Стэнфорда CS230 Эндрю Ын и Лоренс Морони разбирают карьеру в ИИ на рабочих примерах: собеседование, чужой код, подготовку к встрече и квартальный отчёт'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='kanareyka-v-claude-code')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Когда Claude Code пропускает твои указания, это не всегда сразу заметно. Добавь в файл правил просьбу начинать ответы с твоего имени. Если обращение исчезло, это повод проверить ответ и сделанную работу. Такой заметный сигнал называют «канарейкой». Ниже настроим его и сохраним работу перед новой сессией'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='youtube-7-zaprosov-claude')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'С Claude ты соберёшь всё для YouTube-канала: тему, образ, план на 90 дней, готовый сценарий, заголовок, идею обложки и способы заработка помимо рекламы. Первая часть работает в обычном чате Claude без установки, а вторая поможет подключить бесплатный набор из 11 навыков для задач, которые повторяются каждую неделю'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='proverka-rezyume-claude-code')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Отправляешь резюме на десятки вакансий, а в ответ отказ или тишина, и никто не объясняет почему. Перед следующим откликом проверь резюме навыком /hiring-panel для Claude Code: семь проверяющих скажут, за что отклонили бы тебя, а потом ты получишь исправленное резюме и вопросы о цифрах, которых в нём не хватает'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='skazka-na-noch-v-claude')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Claude рисует кодом мультфильм-перекладку из бумажных фигурок прямо в чате: ты описываешь сцену обычными словами, а он её оживляет, без видеоредактора и программ для кода. Кадр можно сделать вертикальным для соцсетей или горизонтальным для компьютера и телевизора, Claude нарисует любой'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='chto-takoe-api-multfilm')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'С помощью мультфильма можно легко и доступно объяснить, что такое API: подписи в мультфильме объясняют каждый шаг. Такой мультфильм-перекладку из бумажных фигурок Claude рисует прямо в обычном чате по одному сообщению-заданию (промпту), без агентов и программ для кодинга, а дальше в статье ты найдёшь этот промпт'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='github-vmesto-podpisok-multfilm')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'С помощью мультфильма можно наглядно показать, чем заменить платные подписки: карточки улетают, на их месте появляются бесплатные программы, а счётчик расходов уменьшается. Такой мультфильм-перекладку из бумажных фигурок Claude рисует прямо в обычном чате по одному сообщению-заданию (промпту), а в статье есть полный запрос, цены и ссылки на программы'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='mody-claude-code')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Моды делают работу с Claude Code удобнее: в окне видно, сколько памяти чата занято и сколько осталось лимита, Клод вслух пересказывает, что сделал, а простой запрос уходит на младшую Haiku и тратит меньше лимита. Особенно это выручает в VS Code с его техничным интерфейсом (на claude.ai моды не работают), а ниже семь модов: как поставить, сколько тратят, как отключить'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='sud-nad-ideey-v-claude')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'У тебя есть идея своего дела: канал, курс, гайд, приложение или услуга, и хочется понять, что в ней стоит исправить до того, как тратить месяцы и деньги. Устрой ей суд в Claude: несколько копий Claude сыграют обвинителя, защитника и присяжных, поспорят и проголосуют, а судья скажет, что исправить до запуска'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='album-viralspin-sortirovka-foto')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 28, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name):self.assertRegex(g.seo_plain(g.seo_intro(raw)[2]),r'[.!?…][»”"\']?$')
+                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '[.!?…][»”"\\\']?$' not found in 'Фото на компьютере сотни, и чтобы найти нужное, приходится листать их все подряд. ALBUM от ViralSpin настраивается один раз за несколько минут и раскладывает снимки по темам, датам или другим признакам, которые выбираешь ты. Сами фотографии он не трогает, пока ты не нажмёшь Move (переместить): они остаются на своих местах в прежнем виде'
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='pereezd-iz-claude-v-codex', image='assets/codex-thread-project.jpg')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='pereezd-iz-claude-v-codex', image='assets/claude-export-focus.jpg')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='pereezd-iz-claude-v-codex', image='assets/claude-reader-file.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='pereezd-iz-claude-v-codex', image='assets/claude-reader-focus.jpg')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='pereezd-iz-claude-v-codex', image='assets/codex-mode.jpg')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='pereezd-iz-claude-v-codex', image='assets/codex-project-focus.jpg')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='gitdiagram-gitingest-do-skachivaniya', image='assets/oblozhka.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='gitdiagram-gitingest-do-skachivaniya', image='assets/diagram-detail.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='gitdiagram-gitingest-do-skachivaniya', image='assets/github-address.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='gitdiagram-gitingest-do-skachivaniya', image='assets/diagram-start.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='gitdiagram-gitingest-do-skachivaniya', image='assets/gitingest-form.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='gitdiagram-gitingest-do-skachivaniya', image='assets/gitingest-copy.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='gitdiagram-gitingest-do-skachivaniya', image='assets/codex-prompt.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='poryadok-na-google-drive-s-codex', image='/claude-ai/poryadok-na-google-drive-s-codex/assets/oblozhka.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='poryadok-na-google-drive-s-codex', image='/claude-ai/poryadok-na-google-drive-s-codex/assets/hotel.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='poryadok-na-google-drive-s-codex', image='/claude-ai/poryadok-na-google-drive-s-codex/assets/computer-use-settings.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='poryadok-na-google-drive-s-codex', image='/claude-ai/poryadok-na-google-drive-s-codex/assets/drive-create-menu.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='poryadok-na-google-drive-s-codex', image='/claude-ai/poryadok-na-google-drive-s-codex/assets/before.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='poryadok-na-google-drive-s-codex', image='/claude-ai/poryadok-na-google-drive-s-codex/assets/moved.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='poryadok-na-google-drive-s-codex', image='/claude-ai/poryadok-na-google-drive-s-codex/assets/root-three-folders.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='poryadok-na-google-drive-s-codex', image='/claude-ai/poryadok-na-google-drive-s-codex/assets/hotel-content.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='poryadok-na-google-drive-s-codex', image='/claude-ai/poryadok-na-google-drive-s-codex/assets/review-note.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='poryadok-na-google-drive-s-codex', image='/claude-ai/poryadok-na-google-drive-s-codex/assets/drive-rename-menu.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='poryadok-na-google-drive-s-codex', image='/claude-ai/poryadok-na-google-drive-s-codex/assets/drive-rename-dialog.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='animaciya-marshruta-codex', image='assets/own-plan.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='animaciya-marshruta-codex', image='assets/project-two-steps.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='animaciya-marshruta-codex', image='assets/own-preview.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='deepseek-harness-perenos-chatov', image='%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0/%D0%BE%D1%82%D0%B2%D0%B5%D1%82-%D0%B2-harness.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='deepseek-harness-perenos-chatov', image='%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0/plugin.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='deepseek-harness-perenos-chatov', image='%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0/harness-claude-import.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='deepseek-harness-perenos-chatov', image='%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0/%D0%BF%D1%80%D0%B5%D0%B4%D0%BF%D1%80%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80-%D0%B8%D0%BC%D0%BF%D0%BE%D1%80%D1%82%D0%B0.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='deepseek-harness-perenos-chatov', image='%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0/multi.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='deepseek-harness-perenos-chatov', image='%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0/subfolders.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='deepseek-harness-perenos-chatov', image='%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0/provider.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='deepseek-harness-perenos-chatov', image='%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0/text-file.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='jarvis-golosovoy-pomoshchnik', image='assets/jarvis-standby-word.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='jarvis-golosovoy-pomoshchnik', image='assets/openjarvis-official-chat.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='jarvis-golosovoy-pomoshchnik', image='assets/botfather-profile.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='jarvis-golosovoy-pomoshchnik', image='assets/openjarvis-release.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='jarvis-golosovoy-pomoshchnik', image='assets/mac-unzip-result.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='jarvis-golosovoy-pomoshchnik', image='assets/win-extract-all.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='jarvis-golosovoy-pomoshchnik', image='assets/vscode-open-folder.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='jarvis-golosovoy-pomoshchnik', image='assets/open-terminal.jpg')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='jarvis-golosovoy-pomoshchnik', image='assets/integrated-terminal-input.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='jarvis-golosovoy-pomoshchnik', image='assets/terminal-anthropic.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='jarvis-golosovoy-pomoshchnik', image='assets/vscode-icons-crop.jpg')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='jarvis-golosovoy-pomoshchnik', image='assets/claude-message-crop.jpg')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='jarvis-golosovoy-pomoshchnik', image='assets/codex-message-crop.jpg')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='jarvis-golosovoy-pomoshchnik', image='assets/jarvis-initialise.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='jarvis-golosovoy-pomoshchnik', image='assets/chrome-permission.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='jarvis-golosovoy-pomoshchnik', image='assets/jarvis-diagnostics.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='chatgpt-work-codex', image='assets/vybor-codex.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='chatgpt-work-codex', image='assets/chat-work.webp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_intro_punctuation_and_static_image_dimensions (test_seo_monthly_20261201.MonthlySeoAudit.test_intro_punctuation_and_static_image_dimensions) (page='chatgpt-work-codex', image='assets/codex-project-focus.jpg')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 31, in test_intro_punctuation_and_static_image_dimensions
+    with self.subTest(page=p.parent.name,image=im['src']):self.assertTrue(im.get('width') and im.get('height'))
+                                                          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+======================================================================
+FAIL: test_no_toc_targets_removed_advertising_sections (test_seo_monthly_20261201.MonthlySeoAudit.test_no_toc_targets_removed_advertising_sections) (page='tri-dizayn-skilla', href='#neyroseti-bez-koda')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 15, in test_no_toc_targets_removed_advertising_sections
+    with self.subTest(page=p.parent.name,href=a['href']):self.assertIn(a['href'][1:],ids)
+                                                         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'neyroseti-bez-koda' not found in {'design-chat-fields', 'chrome-device-step', 'unslop-first-screen-prompt', 'article-v3-compat', 'first-prompts', 'design-guide-code-14', 'design-guide-code-13', 'istochniki', 'step-9', 'cookie-description', 'design-guide-code-12', 'dalee-po-teme', 'design-guide-code-7', 'guide-fonts', 'step-1', 'craft-anything-codex', 'konspekt-editorial', 'step-5', 'step-8', 'article-v3', 'unslop-install', 'design-guide-code-3', 'craft-anything-install', 'step-12', 'craft-anything-check', 'eshche-po-teme', 'article-v4-compat', 'sub-1', 'unslop-first-screen', 'viewer', 'sub-5', 'cookie-banner', 'unslop-install-claude', 'craft-anything-first-prompt', 'seo-schema', 'cookie-accept', 'design-guide-code-6', 'design-guide-code-8', 'craft-anything', 'apple-design-gestures', 'design-guide-code-5', 'sub-2', 'guide-palette', 'unslop-install-codex', 'sub-4', 'apple-design-check-prompt', 'step-10', 'step-3', 'step-2', 'apple-design-check', 'chrome-inspect-step', 'cookie-decline', 'new-chat', 'apple-design-claude-command', 'design-guide-code-4', 'design-result', 'phone-preview-local', 'guide-privacy-style', 'article-v4', 'apple-design-install', 'sub-6', 'article-v5', 'guide-quality', 'apple-design-codex-command', 'design-guide-code-2', 'article-colors', 'step-13', 'sub-3', 'design-guide-code-1', 'design-guide-code-11', 'step-7', 'nachalo'}
+
+======================================================================
+FAIL: test_no_toc_targets_removed_advertising_sections (test_seo_monthly_20261201.MonthlySeoAudit.test_no_toc_targets_removed_advertising_sections) (page='tri-dizayn-skilla', href='#neyroseti-bez-koda')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 15, in test_no_toc_targets_removed_advertising_sections
+    with self.subTest(page=p.parent.name,href=a['href']):self.assertIn(a['href'][1:],ids)
+                                                         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'neyroseti-bez-koda' not found in {'design-chat-fields', 'chrome-device-step', 'unslop-first-screen-prompt', 'article-v3-compat', 'first-prompts', 'design-guide-code-14', 'design-guide-code-13', 'istochniki', 'step-9', 'cookie-description', 'design-guide-code-12', 'dalee-po-teme', 'design-guide-code-7', 'guide-fonts', 'step-1', 'craft-anything-codex', 'konspekt-editorial', 'step-5', 'step-8', 'article-v3', 'unslop-install', 'design-guide-code-3', 'craft-anything-install', 'step-12', 'craft-anything-check', 'eshche-po-teme', 'article-v4-compat', 'sub-1', 'unslop-first-screen', 'viewer', 'sub-5', 'cookie-banner', 'unslop-install-claude', 'craft-anything-first-prompt', 'seo-schema', 'cookie-accept', 'design-guide-code-6', 'design-guide-code-8', 'craft-anything', 'apple-design-gestures', 'design-guide-code-5', 'sub-2', 'guide-palette', 'unslop-install-codex', 'sub-4', 'apple-design-check-prompt', 'step-10', 'step-3', 'step-2', 'apple-design-check', 'chrome-inspect-step', 'cookie-decline', 'new-chat', 'apple-design-claude-command', 'design-guide-code-4', 'design-result', 'phone-preview-local', 'guide-privacy-style', 'article-v4', 'apple-design-install', 'sub-6', 'article-v5', 'guide-quality', 'apple-design-codex-command', 'design-guide-code-2', 'article-colors', 'step-13', 'sub-3', 'design-guide-code-1', 'design-guide-code-11', 'step-7', 'nachalo'}
+
+======================================================================
+FAIL: test_no_toc_targets_removed_advertising_sections (test_seo_monthly_20261201.MonthlySeoAudit.test_no_toc_targets_removed_advertising_sections) (page='prompt-master-uluchshitel-promptov', href='#neyroseti-bez-koda')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 15, in test_no_toc_targets_removed_advertising_sections
+    with self.subTest(page=p.parent.name,href=a['href']):self.assertIn(a['href'][1:],ids)
+                                                         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'neyroseti-bez-koda' not found in {'result', 'article-v3-compat', 'faq', 'memo', 'part-2', 'cookie-description', 'russia', 'guide-fonts', 'konspekt-editorial', 'three', 'article-v3', 'execute', 'brackets', 'eshche-po-teme', 'article-v4-compat', 'upload', 'errors', 'viewer', 'cookie-banner', 'seo-schema', 'enable', 'cookie-accept', 'next', 'before-after', 'price', 'guide-palette', 'customize', 'cookie-decline', 'article-11-pravok', 'universal', 'guide-privacy-style', 'add', 'article-v4', 'detailed', 'article-v5', 'guide-quality', 'part-1', 'article-colors', 'download', 'nachalo', 'first', 'limits', 'two-questions'}
+
+======================================================================
+FAIL: test_no_toc_targets_removed_advertising_sections (test_seo_monthly_20261201.MonthlySeoAudit.test_no_toc_targets_removed_advertising_sections) (page='prompt-master-uluchshitel-promptov', href='#neyroseti-bez-koda')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 15, in test_no_toc_targets_removed_advertising_sections
+    with self.subTest(page=p.parent.name,href=a['href']):self.assertIn(a['href'][1:],ids)
+                                                         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'neyroseti-bez-koda' not found in {'result', 'article-v3-compat', 'faq', 'memo', 'part-2', 'cookie-description', 'russia', 'guide-fonts', 'konspekt-editorial', 'three', 'article-v3', 'execute', 'brackets', 'eshche-po-teme', 'article-v4-compat', 'upload', 'errors', 'viewer', 'cookie-banner', 'seo-schema', 'enable', 'cookie-accept', 'next', 'before-after', 'price', 'guide-palette', 'customize', 'cookie-decline', 'article-11-pravok', 'universal', 'guide-privacy-style', 'add', 'article-v4', 'detailed', 'article-v5', 'guide-quality', 'part-1', 'article-colors', 'download', 'nachalo', 'first', 'limits', 'two-questions'}
+
+======================================================================
+FAIL: test_no_toc_targets_removed_advertising_sections (test_seo_monthly_20261201.MonthlySeoAudit.test_no_toc_targets_removed_advertising_sections) (page='promty-pravki-foto-chatgpt', href='#section-26')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 15, in test_no_toc_targets_removed_advertising_sections
+    with self.subTest(page=p.parent.name,href=a['href']):self.assertIn(a['href'][1:],ids)
+                                                         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'section-26' not found in {'section-20', 'prompt-10', 'p8', 'article-v3-compat', 'p6', 'faq', 'prompt-09', 'compare-1', 'memo', 'cookie-description', 'prompt-03', 'p2', 'guide-fonts', 'copy-prompt-9', 'photo-pairs-v3', 'konspekt-editorial', 'copy-prompt-8', 'article-v3', 'prompt-01', 'prompt-07', 'eshche-po-teme', 'section-22', 'article-v4-compat', 'section-27', 'viewer', 'cookie-banner', 'p4', 'seo-schema', 'copy-prompt-3', 'compare-8', 'section-24', 'prompt-05', 'cookie-accept', 'copy-prompt-2', 'next', 'prompt-04', 'copy-prompt-1', 'guide-palette', 'p7', 'prompt-02', 'p3', 'cookie-decline', 'copy-prompt-6', 'copy-prompt-5', 'start', 'compare-6', 'guide-privacy-style', 'article-v4', 'prompt-08', 'p10', 'section-21', 'check', 'article-v5', 'guide-quality', 'compare-2', 'compare-5', 'section-23', 'article-colors', 'p1', 'compare-3', 'prompt-06', 'p9', 'copy-prompt-4', 'copy-prompt-7', 'compare-4', 'copy-prompt-10', 'fix', 'compare-10', 'nachalo', 'compare-9', 'p5', 'limits', 'start-title'}
+
+======================================================================
+FAIL: test_no_toc_targets_removed_advertising_sections (test_seo_monthly_20261201.MonthlySeoAudit.test_no_toc_targets_removed_advertising_sections) (page='promty-pravki-foto-chatgpt', href='#section-26')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 15, in test_no_toc_targets_removed_advertising_sections
+    with self.subTest(page=p.parent.name,href=a['href']):self.assertIn(a['href'][1:],ids)
+                                                         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'section-26' not found in {'section-20', 'prompt-10', 'p8', 'article-v3-compat', 'p6', 'faq', 'prompt-09', 'compare-1', 'memo', 'cookie-description', 'prompt-03', 'p2', 'guide-fonts', 'copy-prompt-9', 'photo-pairs-v3', 'konspekt-editorial', 'copy-prompt-8', 'article-v3', 'prompt-01', 'prompt-07', 'eshche-po-teme', 'section-22', 'article-v4-compat', 'section-27', 'viewer', 'cookie-banner', 'p4', 'seo-schema', 'copy-prompt-3', 'compare-8', 'section-24', 'prompt-05', 'cookie-accept', 'copy-prompt-2', 'next', 'prompt-04', 'copy-prompt-1', 'guide-palette', 'p7', 'prompt-02', 'p3', 'cookie-decline', 'copy-prompt-6', 'copy-prompt-5', 'start', 'compare-6', 'guide-privacy-style', 'article-v4', 'prompt-08', 'p10', 'section-21', 'check', 'article-v5', 'guide-quality', 'compare-2', 'compare-5', 'section-23', 'article-colors', 'p1', 'compare-3', 'prompt-06', 'p9', 'copy-prompt-4', 'copy-prompt-7', 'compare-4', 'copy-prompt-10', 'fix', 'compare-10', 'nachalo', 'compare-9', 'p5', 'limits', 'start-title'}
+
+======================================================================
+FAIL: test_no_toc_targets_removed_advertising_sections (test_seo_monthly_20261201.MonthlySeoAudit.test_no_toc_targets_removed_advertising_sections) (page='klod-ne-poddakivaet', href='#next')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 15, in test_no_toc_targets_removed_advertising_sections
+    with self.subTest(page=p.parent.name,href=a['href']):self.assertIn(a['href'][1:],ids)
+                                                         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'next' not found in {'faq', 'counter-prompt', 'memo', 'install-command', 'cookie-description', 'trouble', 'guide-fonts', 'frank-article-style', 'install', 'full', 'more', 'cookie-banner', 'seo-schema', 'risk-prompt', 'without-code', 'cookie-accept', 'ultra', 'disable', 'advisor-prompt', 'guide-palette', 'lite', 'cookie-decline', 'activate', 'help-prompt', 'article-top', 'flattery-prompt', 'start', 'guide-privacy-style', 'check', 'guide-quality', 'help', 'modes'}
+
+======================================================================
+FAIL: test_no_toc_targets_removed_advertising_sections (test_seo_monthly_20261201.MonthlySeoAudit.test_no_toc_targets_removed_advertising_sections) (page='klod-ne-poddakivaet', href='#next')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 15, in test_no_toc_targets_removed_advertising_sections
+    with self.subTest(page=p.parent.name,href=a['href']):self.assertIn(a['href'][1:],ids)
+                                                         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'next' not found in {'faq', 'counter-prompt', 'memo', 'install-command', 'cookie-description', 'trouble', 'guide-fonts', 'frank-article-style', 'install', 'full', 'more', 'cookie-banner', 'seo-schema', 'risk-prompt', 'without-code', 'cookie-accept', 'ultra', 'disable', 'advisor-prompt', 'guide-palette', 'lite', 'cookie-decline', 'activate', 'help-prompt', 'article-top', 'flattery-prompt', 'start', 'guide-privacy-style', 'check', 'guide-quality', 'help', 'modes'}
+
+======================================================================
+FAIL: test_no_toc_targets_removed_advertising_sections (test_seo_monthly_20261201.MonthlySeoAudit.test_no_toc_targets_removed_advertising_sections) (page='album-viralspin-sortirovka-foto', href='#svoi-proekt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 15, in test_no_toc_targets_removed_advertising_sections
+    with self.subTest(page=p.parent.name,href=a['href']):self.assertIn(a['href'][1:],ids)
+                                                         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'svoi-proekt' not found in {'faq', 'google-photos', 'vybrat-papku', 'faily-i-dostup', 'cookie-description', 'istochniki-foto', 'iphone', 'guide-fonts', 'proba', 'konspekt-editorial', 'spravka', 'podklyuchit-mac', 's-kompyutera', 'viewer', 'publication-date', 'cookie-banner', 'seo-schema', 'cookie-accept', 'android', 'ogranicheniya', 'guide-palette', 'sobrat-papku', 'cookie-decline', 'mac', 'nuzhno', 'guide-privacy-style', 'guide-quality', 'tema-i-format', 'nachalo'}
+
+======================================================================
+FAIL: test_no_toc_targets_removed_advertising_sections (test_seo_monthly_20261201.MonthlySeoAudit.test_no_toc_targets_removed_advertising_sections) (page='album-viralspin-sortirovka-foto', href='#svoi-proekt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/seo-monthly-20261201/repo/tests/test_seo_monthly_20261201.py", line 15, in test_no_toc_targets_removed_advertising_sections
+    with self.subTest(page=p.parent.name,href=a['href']):self.assertIn(a['href'][1:],ids)
+                                                         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'svoi-proekt' not found in {'faq', 'google-photos', 'vybrat-papku', 'faily-i-dostup', 'cookie-description', 'istochniki-foto', 'iphone', 'guide-fonts', 'proba', 'konspekt-editorial', 'spravka', 'podklyuchit-mac', 's-kompyutera', 'viewer', 'publication-date', 'cookie-banner', 'seo-schema', 'cookie-accept', 'android', 'ogranicheniya', 'guide-palette', 'sobrat-papku', 'cookie-decline', 'mac', 'nuzhno', 'guide-privacy-style', 'guide-quality', 'tema-i-format', 'nachalo'}
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.508s
+
+FAILED (failures=110)
