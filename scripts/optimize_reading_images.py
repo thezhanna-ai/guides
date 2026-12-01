@@ -20,6 +20,8 @@ IMG = re.compile(r'<img\b[^>]*>', re.I)
 ATTR = re.compile(r'\b([\w:-]+)\s*=\s*(["\'])(.*?)\2', re.S)
 # Text posters identified by visual inspection; other proba-1-posle are photographs.
 TEXT_PATHS = {
+ 'claude-ai/sbor-tem-s-rynka/assets/oblozhka.webp',
+ 'claude-ai/chatgpt-work-codex/assets/oblozhka.webp',
  'claude-ai/opus-55-protiv-gpt-6-astra/assets/oblozhka.webp',
  'claude-ai/opus-55-protiv-gpt-6-astra/assets/sravnenie-programmist.webp',
  'claude-ai/postery-iz-odnogo-foto/assets/her/primer-golden-hour.webp',

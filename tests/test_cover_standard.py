@@ -17,7 +17,8 @@ SERIES = ['promty-sveta-dlya-foto-chatgpt', 'promty-tovar-reklama-chatgpt',
           'promty-igrushki-personazhi-chatgpt', 'promty-eda-dom-chatgpt',
           'promty-retro-ustroystvo-chatgpt']
 OTHER = ['raspisanie-zadach-v-claude', 'zagruzka-faylov-v-claude',
-         'opus-55-protiv-gpt-6-astra', 'agent-reach-materialy-dlya-posta']
+         'opus-55-protiv-gpt-6-astra', 'agent-reach-materialy-dlya-posta',
+         'sbor-tem-s-rynka', 'chatgpt-work-codex']
 
 
 class CoverStandardTest(unittest.TestCase):
@@ -49,6 +50,27 @@ class CoverStandardTest(unittest.TestCase):
             self.assertEqual(meta['title_origins'], [[128, 270], [128, 388]], f'{slug}: заголовок сдвинут')
             self.assertEqual(meta['subtitle_origin'], [128, 563], f'{slug}: подзаголовок сдвинут')
             self.assertEqual(meta['image_sha256'], hashlib.sha256((ROOT / reg[slug]['image']).read_bytes()).hexdigest(), f'{slug}: layout относится к другой картинке')
+
+    def test_new_laptop_corners_keep_source_pixels_without_green_overlay(self):
+        reg, _ = self.layouts()
+        for slug, points in {
+            'sbor-tem-s-rynka': [(750, 550), (780, 560), (820, 570)],
+            'chatgpt-work-codex': [(760, 650), (800, 655), (840, 665)],
+        }.items():
+            item = reg[slug]
+            meta = json.loads((ROOT / item['layout']).read_text())
+            offset = meta.get('scene_offset_x', 0)
+            with Image.open(ROOT / item['image']) as cover, Image.open(ROOT / f'claude-ai/{slug}/assets/oblozhka-scena.webp') as source:
+                for x, y in points:
+                    with self.subTest(slug=slug, point=(x, y)):
+                        self.assertEqual(cover.getpixel((x, y)), source.getpixel((x-offset, y)))
+
+    def test_new_covers_keep_text_policy_on_normal_regeneration(self):
+        import sys
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        import optimize_reading_images as optimizer
+        for slug in ['sbor-tem-s-rynka', 'chatgpt-work-codex']:
+            self.assertIn(f'claude-ai/{slug}/assets/oblozhka.webp', optimizer.TEXT_PATHS)
 
     def test_responsive_images_og_and_homepage(self):
         reg, _ = self.layouts()

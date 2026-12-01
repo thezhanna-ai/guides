@@ -43,6 +43,27 @@ class PublicationTest(unittest.TestCase):
         self.assertEqual(len(self.pages), 2 + len(self.registry))
         self.assertEqual(len(set(self.pages)), len(self.pages))
 
+    def test_every_live_article_has_an_image_cover_in_catalog_and_article(self):
+        from bs4 import BeautifulSoup
+        home = BeautifulSoup((ROOT / 'index.html').read_text(), 'html.parser')
+        for article in self.registry:
+            if article['status'] != 'live':
+                continue
+            slug = article['slug']
+            with self.subTest(slug=slug):
+                self.assertTrue(slug in self.covers, 'Живая статья без обложки: ' + slug)
+                cover = self.covers[slug]
+                self.assertTrue((ROOT / cover['image']).is_file())
+                card = home.select_one(f'.guide-link[href="claude-ai/{slug}/"]')
+                self.assertIsNotNone(card.select_one('img.guide-cover'))
+                self.assertIsNone(card.select_one('.guide-placeholder'))
+                page = BeautifulSoup((ROOT / f'claude-ai/{slug}/index.html').read_text(), 'html.parser')
+                reading = json.loads((ROOT / 'data/reading-images.json').read_text())['images'].get(cover['image'], {})
+                paths = {ROOT / cover['image'], ROOT / reading.get('native_reading_path', cover['image'])}
+                actual = [self.local_target(ROOT / f'claude-ai/{slug}/index.html', n.get('src', '')) for n in page.select('img[src]')]
+                if slug in {'sbor-tem-s-rynka', 'chatgpt-work-codex'}:
+                    self.assertEqual(sum(target in paths for target in actual), 1, 'Нужна одна обложка в статье')
+
     def test_all_internal_links_and_cross_page_fragments_exist(self):
         for page, doc in self.docs.items():
             for link in doc.root.all(tag="a"):

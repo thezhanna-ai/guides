@@ -87,7 +87,7 @@ def source(meta, path, crop=None):
     return im
 
 
-def render(slug, section, title, subtitle):
+def render(slug, section, title, subtitle, *, protected_scene=None, scene_offset_x=0):
     if slug in STICKER_SLUGS:
         raise ValueError(f'{slug}: готовый стикер нельзя пересобирать стандартным layout')
     from PIL import Image, ImageDraw
@@ -99,14 +99,21 @@ def render(slug, section, title, subtitle):
             'subtitle_origin': [128, 563], 'sources': [], 'pair': None}
     assets = f'claude-ai/{slug}/assets/'
     # Сцена без заголовков. Плавное соединение иллюстрации и однотонного полотна.
-    im = source(meta, assets+'oblozhka-scena.webp', [700, 0, 1600, 840])
+    left = min(700, min(x for x, _ in protected_scene) - 2) if protected_scene else 700
+    feather = 880 - left
+    im = source(meta, assets+'oblozhka-scena.webp',
+                [left - scene_offset_x, 0, 1600 - scene_offset_x, 840])
     mask = Image.new('L', im.size, 255)
     md = ImageDraw.Draw(mask)
-    for x in range(180):
-        md.line((x, 0, x, 839), fill=round(255*x/179))
-    canvas.paste(im, (700, 0), mask)
-    meta['scene_box'] = [700, 0, 1600, 840]
-    meta['scene_feather_px'] = 180
+    for x in range(feather):
+        md.line((x, 0, x, 839), fill=round(255*x/(feather-1)))
+    if protected_scene:
+        md.polygon([(x-left, y) for x, y in protected_scene], fill=255)
+        meta['protected_scene'] = protected_scene
+    canvas.paste(im, (left, 0), mask)
+    meta['scene_box'] = [left, 0, 1600, 840]
+    meta['scene_feather_px'] = feather
+    meta['scene_offset_x'] = scene_offset_x
     # Общая левая вёрстка поверх одиночной сцены
     furniture = Image.new('RGBA', canvas.size)
     d = ImageDraw.Draw(furniture)

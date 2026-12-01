@@ -9,7 +9,7 @@
 Сборка также обновляет figcaption обложки cover-v2 и robots-метатеги статей,
 sitemap.xml и robots.txt. Индексация: status=live без noindex_reason.
 Обложки статей = data/OBLOZHKI.json (slug, путь, alt и размер).
-Нет соответствия или файла картинки = тёмная заглушка с названием статьи.
+У живой статьи обязательна локальная обложка, иначе сборка останавливается.
 
 Текст шапки, названия разделов и описания трасс лежат ниже в РАЗДЕЛЫ -
 это содержание, которого нет в реестре, оно правится здесь.
@@ -292,6 +292,23 @@ def zagruzit_statyi():
 
 def zagruzit_oblozhki():
     return json.loads(OBLOZHKI.read_text(encoding="utf-8")) if OBLOZHKI.exists() else {}
+
+
+def proverit_oblozhki():
+    covers = zagruzit_oblozhki()
+    for article in json.loads(REESTR.read_text(encoding="utf-8"))["statyi"]:
+        if article.get("status") != "live":
+            continue
+        cover = covers.get(article["slug"])
+        path = (KORNI / cover["image"]).resolve() if cover else None
+        if (path is None or Path(cover["image"]).is_absolute()
+                or not path.is_relative_to(KORNI) or not path.is_file()):
+            raise ValueError("%s: нужна обложка с существующим файлом внутри сайта" % article["slug"])
+        with path.open('rb') as image:
+            header = image.read(12)
+        if not (header.startswith(b'\x89PNG\r\n\x1a\n') or header.startswith(b'\xff\xd8\xff')
+                or (header[:4] == b'RIFF' and header[8:12] == b'WEBP')):
+            raise ValueError("%s: обложка должна быть изображением PNG, JPEG или WebP" % article["slug"])
 
 
 def tekst_iz_reestra(statya, pole, limit):
@@ -877,6 +894,7 @@ def main():
     podpisi = sobrat_metki_urovnya(sobrat_podpisi())
     rezultaty = sobrat_seo(sobrat_serii({GLAVNAYA: stranica, **sobrat_indeksaciyu(podpisi),
                              KORNI / "politika" / "index.html": sobrat_politiku()}))
+    proverit_oblozhki()
     # Страница подключения имеет собственный canonical и ссылку из Runway,
     # но не является отдельной карточкой в реестре главной.
     runway_setup = KORNI / 'claude-ai/runway-iz-claude/podklyuchenie.html'
