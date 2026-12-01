@@ -88,6 +88,10 @@ class IndexingTest(unittest.TestCase):
             target = root / "claude-ai" / a["slug"] / "index.html"
             target.parent.mkdir(parents=True)
             shutil.copyfile(ROOT / "claude-ai" / a["slug"] / "index.html", target)
+        for cover in json.loads((root / 'data/OBLOZHKI.json').read_text()).values():
+            target = root / cover['image']
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / cover['image'], target)
         return root
 
     def run_generator(self, root, check=False):
@@ -109,6 +113,10 @@ class IndexingTest(unittest.TestCase):
             source = data["statyi"][0]
             article = dict(source, slug="novaya-statya", status="live")
             data["statyi"].append(article)
+            cover_path = root / "data/OBLOZHKI.json"
+            covers = json.loads(cover_path.read_text())
+            covers[article['slug']] = dict(covers[source['slug']])
+            cover_path.write_text(json.dumps(covers, ensure_ascii=False))
             page = root / "claude-ai/novaya-statya/index.html"
             page.parent.mkdir()
             shutil.copyfile(root / "claude-ai" / source["slug"] / "index.html", page)
