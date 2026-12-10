@@ -681,6 +681,19 @@ class GuidesSiteTest(unittest.TestCase):
                 self.assertIn('GuideImageViewer.mount(viewer, close)', html)
                 self.assertIn('className = "zoom"', html)
                 continue  # Comparison photos use the separate expansion controller.
+            document = ImageDocument(html)
+            scripts = {node.attrs.get("src") for node in document.root.all(tag="script")}
+            if "article.js" in scripts and 'class="image-dialog viewer"' in html:
+                viewer = document.root.all(tag="dialog", klass="viewer")
+                self.assertEqual(len(viewer), 1, article["slug"])
+                screenshots = document.root.all(tag="a", klass="shot-frame")
+                self.assertTrue(screenshots, article["slug"])
+                for link in screenshots:
+                    self.assertIn("data-zoom", link.attrs)
+                    self.assertEqual(link.attrs["href"], link.all(tag="img")[0].attrs["src"])
+                controller = page.with_name("article.js").read_text(encoding="utf-8")
+                self.assertIn("gallery.showModal()", controller)
+                continue
             if not all(part in html for part in (
                 'class="viewer"', 'className = "zoom"',
                 '.viewer[open]', '.shot .zoom',
@@ -1482,9 +1495,14 @@ class GuidesSiteTest(unittest.TestCase):
             with self.subTest(statya=papka.name):
                 # переключатель темы и кнопка Лагеря - в общей обёртке
                 self.assertIn('class="header-controls"', html)
-                self.assertIn(".header-controls { width: 180px }", html)
-                # кнопка растягивается на всю колонку
-                self.assertRegex(html, r"\.masthead \.(press-button|camp-link) \{ flex: 1")
+                if '<link rel="stylesheet" href="article.css">' in html:
+                    stylesheet = stranica.with_name("article.css").read_text(encoding="utf-8")
+                    self.assertRegex(stylesheet, r"\.header-controls \{[^}]*width: min\(180px, 30vw\)")
+                    self.assertRegex(stylesheet, r"\.related-plaque \{[^}]*grid-column: 3")
+                else:
+                    self.assertIn(".header-controls { width: 180px }", html)
+                    # кнопка растягивается на всю колонку
+                    self.assertRegex(html, r"\.masthead \.(press-button|camp-link) \{ flex: 1")
                 # плашка соседней статьи: надзаголовок, название и ОДНА строка-ссылка
                 plashka = html.split('class="related-plaque"', 1)[1].split("</aside>", 1)[0]
                 if papka.name in {"promty-pravki-foto-chatgpt", "album-viralspin-sortirovka-foto"}:

@@ -283,6 +283,91 @@
 </style>
 <!-- critical:fonts:end -->
   <link rel="stylesheet" href="article.css">
+  <link rel="stylesheet" href="../../assets/article-sharing.css">
+  <!-- quality:start -->
+<style id="guide-quality">
+/* Контраст компонентов и клавиатурный фокус, без изменения бумажной палитры */
+:root { --accent: #FF7A4D; --quality-muted: #596760; --quality-focus: #102F30 }
+html[data-theme="dark"] { --quality-muted: #B8C3BE; --quality-focus: #F8F7F2 }
+.kind-instr, .soon { color: var(--guide-color-muted-strong) }
+.howto-num { color: var(--guide-color-forest) }
+.cta-button, .cta-button:hover, .cta-button:active { color: var(--guide-color-black) }
+.search-go { color: var(--guide-color-forest) }
+.search-go:hover { color: var(--guide-color-forest) }
+.guide-link.kod-hit::after { color: var(--guide-color-brand-ink) }
+.next-read p.next-sub, .next-read .why, .related-plaque .why, .cost-table-total td span { color: var(--quality-muted) }
+.check li.ok { color: var(--quality-muted) }
+html .privacy-footer a, html .privacy-footer button { color: var(--quality-muted) }
+.shot .zoom:hover, .shot .zoom:active { color: var(--guide-color-forest) }
+html[data-theme="dark"] .masthead { background: var(--paper) }
+html[data-theme="dark"] .shot .zoom { background: var(--guide-color-forest); color: var(--guide-color-paper) }
+html[data-theme="dark"] .shot .zoom:hover, html[data-theme="dark"] .shot .zoom:active { background: var(--guide-color-brand); color: var(--guide-color-forest) }
+html[data-theme="dark"] .toc a span, html[data-theme="dark"] .mobile-toc a span { color: inherit !important }
+html[data-theme="dark"] .toc a, html[data-theme="dark"] .mobile-toc a { color: var(--guide-color-muted-on-dark) }
+html[data-theme="dark"] .toc a.active, html[data-theme="dark"] .mobile-toc a.active { color: var(--guide-color-brand-on-dark) }
+html[data-theme="dark"] .jump { color: var(--guide-color-brand-on-dark) }
+html[data-theme="dark"] .sources a, html[data-theme="dark"] .seo-related a,
+html[data-theme="dark"] nav[aria-label="Хлебные крошки"] a { color: var(--guide-color-mint-on-dark) }
+html[data-theme="dark"] .cost-table thead th { color: var(--guide-color-paper) }
+html[data-theme="dark"] .cost-table tbody th { color: var(--guide-color-forest) }
+html[data-theme="dark"] .cost-table .cost-table-total th { background: var(--sage-note); color: var(--heading, var(--guide-color-mint-paper)) }
+html[data-theme="dark"] .plan-free { color: var(--guide-color-success-on-dark) }
+html[data-theme="dark"] .quick-link, html[data-theme="dark"] .quick-link:hover { background: var(--guide-color-forest-hover); color: var(--guide-color-white) }
+html[data-theme="dark"] .help-banner { background: var(--guide-color-forest) }
+.help-demo .who { opacity: 1 }
+.help-banner .copy-button:hover { color: var(--guide-color-paper) }
+.help-banner :is(a,button):focus-visible { outline-color: var(--guide-color-paper) }
+.say .copy, .say .copy:hover, .say .copy:active, .tag { background: var(--guide-color-brand); color: var(--guide-color-forest) }
+.copy.done { color: var(--guide-color-forest); background: var(--guide-color-success-on-dark) }
+html[data-theme="dark"] .toc a::before { opacity: 1 }
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline: 3px solid var(--quality-focus); outline-offset: 3px;
+}
+/* Фокус также показывает кнопку увеличения, которая скрыта до наведения */
+.shot .zoom:focus-visible { opacity: 1 }
+
+/* Контраст отдельных состояний: прозрачная copy-кнопка сохраняет исходный светлый текст */
+.prompt .copy.press-button:hover { color: var(--guide-color-white) }
+.prompt .copy.press-button:active { color: var(--guide-color-black) }
+.num, .lepestok .num { color: var(--guide-color-forest) }
+.jump:hover { color: var(--guide-color-brand-ink) }
+.shot .zoom:active { background: var(--guide-color-brand); color: var(--guide-color-forest) }
+/* Постоянно тёмные блоки сохраняют светлый фокус и в светлой теме */
+:is(.cover,.cta,.code-card,.prompt-box,.prompt-block,.prompt-card,.prompt,.say,.help-banner,.viewer,.image-viewer) :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline-color: var(--guide-color-paper);
+}
+
+/* Эти help-компоненты содержат оранжевые copy-кнопки, в отличие от зелёной общей кнопки */
+.help-banner .prompt-box .copy-button:hover, #pamyatka .help-banner .copy-button:hover { color: var(--guide-color-forest) }
+#pamyatka .help-banner :focus-visible { outline-color: var(--quality-focus) }
+.service-snippets .shot .zoom:focus-visible { outline-color: var(--guide-color-forest) }
+/* В этих четырёх шаблонах промпта фон использует светлый emerald-токен тёмной темы */
+html[data-theme="dark"] .copy-button[data-copy-target="instructions-template"]:focus-visible,
+html[data-theme="dark"] .copy-button[data-copy-target="chatgpt-memory-prompt"]:focus-visible,
+html[data-theme="dark"] .copy-button[data-copy-target="search-chats-prompt"]:focus-visible,
+html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:focus-visible { outline-color: var(--guide-color-forest) }
+
+/* Подписи маркеров и крупный акцент заголовка, отмеченные axe для ручной проверки */
+.marker, .shot-outline::before { color: var(--guide-color-forest) }
+h1.intro-title .accent { color: var(--guide-color-forest) }
+/* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
+.sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
+</style>
+<!-- quality:end -->
   <script src="article.js" defer></script>
 <!-- privacy:head:start -->
 <!-- critical:privacy-style:start -->
@@ -429,12 +514,14 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
     <div class="masthead-inner">
       <a class="brand" href="https://pronovoe.com/">Инструкции по нейросетям</a>
       <span class="masthead-current">Google Antigravity</span>
-      <button class="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false">◐</button>
+      <div class="header-controls">
+        <button class="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false">◐</button>
+      </div>
     </div>
     <span class="reading-progress" aria-hidden="true"></span>
   </header>
   <div class="page-shell">
-    <nav class="toc" aria-label="Содержание статьи">
+    <nav class="toc" aria-label="Содержание статьи" tabindex="0">
       <p>В статье</p>
       <a href="#project">Открой проект в приложении Antigravity</a>
       <a href="#model">Выбери Gemini 4 Neon и проверь папку</a>
@@ -452,7 +539,7 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
             <img src="assets/oblozhka.webp" srcset="assets/oblozhka-480.webp 480w, assets/oblozhka-960.webp 960w, assets/oblozhka.webp 1600w" sizes="(max-width: 860px) calc(100vw - 36px), 720px" width="1600" height="840" alt="Ноутбук с папкой проекта и окном чата на тёмном рабочем столе" fetchpriority="high">
             <figcaption>Своя папка, Gemini 4 Neon и перенос настроек.</figcaption>
           </figure>
-          <h1>Как открыть свой проект в Google Antigravity и начать с Gemini 4 Neon</h1>
+          <h1 class="article-standard-h1">Как открыть свой проект в Google Antigravity и начать с Gemini 4 Neon</h1>
 <p class="uroven-metka green" style="display:inline-block;margin:16px 0 0;padding:5px 12px;border-radius:999px;background:var(--guide-color-success-paper);color:var(--guide-color-success-ink);font:700 13px/1.3 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Arial,sans-serif">Начальный уровень</p>
           <p class="lead">Работал с другим ИИ-агентом и хочешь продолжить тот же проект в Google Antigravity с моделями Gemini? Ниже в статье показано, как добавить свою папку в Antigravity, выбрать нужную модель Gemini и посмотреть остаток лимита. Если переходишь с Claude Code или Codex, отдельный раздел поможет перенести свои правила, скиллы и настройки.</p>
 
@@ -460,6 +547,7 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
 <nav aria-label="Хлебные крошки" style="margin:12px 0;font:14px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif"><a href="/">Инструкции по нейросетям</a> <span aria-hidden="true"> / </span><span aria-current="page">Как открыть свой проект в Google Antigravity и начать с Gemini 4 Neon</span></nav>
 <!-- seo:breadcrumbs:end -->
 </header>
+        <div class="share-row share-top"><span class="eyebrow">Поделиться</span><a class="share-btn" href="https://t.me/share/url?url=https%3A%2F%2Fpronovoe.com%2Fclaude-ai%2Fantigravity-gemini%2F&amp;text=%D0%9A%D0%B0%D0%BA%20%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C%20%D1%81%D0%B2%D0%BE%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%B2%20Google%20Antigravity%20%D0%B8%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D1%81%20Gemini%204%20Neon" target="_blank" rel="noopener noreferrer">Telegram</a><a class="share-btn" href="https://wa.me/?text=%D0%9A%D0%B0%D0%BA%20%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C%20%D1%81%D0%B2%D0%BE%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%B2%20Google%20Antigravity%20%D0%B8%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D1%81%20Gemini%204%20Neon%20https%3A%2F%2Fpronovoe.com%2Fclaude-ai%2Fantigravity-gemini%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="share-btn" href="https://vk.com/share.php?url=https%3A%2F%2Fpronovoe.com%2Fclaude-ai%2Fantigravity-gemini%2F&amp;title=%D0%9A%D0%B0%D0%BA%20%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C%20%D1%81%D0%B2%D0%BE%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%B2%20Google%20Antigravity%20%D0%B8%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D1%81%20Gemini%204%20Neon" target="_blank" rel="noopener noreferrer">VK</a></div>
         <details class="mobile-toc">
           <summary>Содержание статьи</summary>
           <nav aria-label="Содержание на телефоне">
@@ -580,17 +668,18 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
             <a class="related-card" href="https://pronovoe.com/claude-ai/chatgpt-work-codex/"><span class="title">Как установить ChatGPT и начать работать в Codex</span><span class="why">Как открыть свой первый проект в отдельном приложении.</span></a>
           </div>
         </section>
+        <div class="share-row"><span class="eyebrow">Поделиться</span><a class="share-btn" href="https://t.me/share/url?url=https%3A%2F%2Fpronovoe.com%2Fclaude-ai%2Fantigravity-gemini%2F&amp;text=%D0%9A%D0%B0%D0%BA%20%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C%20%D1%81%D0%B2%D0%BE%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%B2%20Google%20Antigravity%20%D0%B8%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D1%81%20Gemini%204%20Neon" target="_blank" rel="noopener noreferrer">Telegram</a><a class="share-btn" href="https://wa.me/?text=%D0%9A%D0%B0%D0%BA%20%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C%20%D1%81%D0%B2%D0%BE%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%B2%20Google%20Antigravity%20%D0%B8%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D1%81%20Gemini%204%20Neon%20https%3A%2F%2Fpronovoe.com%2Fclaude-ai%2Fantigravity-gemini%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="share-btn" href="https://vk.com/share.php?url=https%3A%2F%2Fpronovoe.com%2Fclaude-ai%2Fantigravity-gemini%2F&amp;title=%D0%9A%D0%B0%D0%BA%20%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C%20%D1%81%D0%B2%D0%BE%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%B2%20Google%20Antigravity%20%D0%B8%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D1%81%20Gemini%204%20Neon" target="_blank" rel="noopener noreferrer">VK</a></div>
       </article>
     </main>
-    <aside class="top-related" aria-label="Связанная статья">
-      <p>По теме</p>
-      <a href="https://pronovoe.com/claude-ai/claude-i-codex-v-vscode/">Claude Code и Codex в одном VS Code <span aria-hidden="true">→</span></a>
+    <aside class="related-plaque" aria-label="Связанная статья">
+      <p class="plaque-label">По теме</p>
+      <p><a href="https://pronovoe.com/claude-ai/claude-i-codex-v-vscode/">Claude Code и Codex в одном VS Code <span aria-hidden="true">→</span></a></p>
     </aside>
   </div>
-  <dialog class="image-dialog" aria-label="Скриншот в увеличении">
+  <dialog class="image-dialog viewer" aria-label="Скриншот в увеличении">
     <div class="image-controls">
-      <button class="image-size" type="button" aria-pressed="false">Исходный размер</button>
-      <button class="close-image" type="button" aria-label="Закрыть скриншот">Закрыть ×</button>
+      <button class="image-size viewer-size" type="button" aria-pressed="false">Исходный размер</button>
+      <button class="close-image viewer-close" type="button" aria-label="Закрыть скриншот">Закрыть ×</button>
     </div>
     <img alt="">
   </dialog>

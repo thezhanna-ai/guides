@@ -138,6 +138,13 @@ class PublicationTest(unittest.TestCase):
                         self.assertTrue(button.text_content().strip())
                     elif "zoom" in classes:
                         self.assertEqual(len(button.parent.all(tag="img")), 1)
+                    elif "viewer-size" in classes:
+                        viewer = button.parent
+                        while viewer and "viewer" not in viewer.attrs.get("class", "").split():
+                            viewer = viewer.parent
+                        self.assertIsNotNone(viewer)
+                        self.assertEqual(button.attrs.get("aria-pressed"), "false")
+                        self.assertTrue(button.text_content().strip())
                     elif "checklist-copy" in classes:
                         expected = 7 if page.parent.name == "prompt-master-uluchshitel-promptov" else 3
                         self.assertEqual(len(button.parent.parent.all(tag="li")), expected)
