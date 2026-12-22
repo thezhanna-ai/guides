@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="20 коротких команд через слэш для ChatGPT, которые заменяют длинный промпт: проверка идей, разбор сложных тем, редактура текстов и планы действий.">
+  <title>20 коротких команд для ChatGPT вместо длинного промпта</title>
+  <!-- critical:fonts:start -->
+<!-- palette:start -->
+<style id="guide-palette">
+/* Exact primitive palette for the existing guides, not a replacement theme.
+ * Existing --paper/--ink/--forest/--muted/--accent declarations remain the semantic
+ * layer and keep their original values and theme overrides. Components use these
+ * primitives for fixed colors, gradient stops and exact opacity variants.
+ * alpha-N means the original decimal alpha (42=.42, 025=.025); alpha-0 retains
+ * its RGB for gradient interpolation. 136-of-255 preserves the original #fff8.
+ * Add a named primitive here before introducing a new fixed component color.
+ * Advertising erid styles and CTA markup are an immutable documented exception.
+ */
+:root {
+  --guide-color-black: #000000;
+  --guide-color-black-alpha-18: rgba(0,0,0,.18);
+  --guide-color-black-alpha-22: rgba(0,0,0,.22);
+  --guide-color-black-alpha-26: rgba(0,0,0,.26);
+  --guide-color-black-alpha-28: rgba(0,0,0,0.28);
+  --guide-color-black-alpha-3: rgba(0, 0, 0, .3);
+  --guide-color-black-alpha-32: rgba(0,0,0,0.32);
+  --guide-color-black-alpha-85: rgba(0,0,0,.85);
+  --guide-color-transparent: transparent;
+  --guide-color-brand: #FF7A4D;
+  --guide-color-brand-hover: #F28A68;
+  --guide-color-brand-ink: #8F371F;
+  --guide-color-brand-on-dark: #FF9A78;
+  --guide-color-brand-pale: #FFB08F;
+  --guide-color-brand-peach: #FFC5A8;
+  --guide-color-brand-pressed: #FFD1BF;
+  --guide-color-brand-pressed-alpha-34: rgba(255, 209, 191, .34);
+  --guide-color-brand-pressed-alpha-55: rgba(255,209,191,.55);
+  --guide-color-brand-soft: #FFAB8A;
+  --guide-color-brand-tint: #FFC6AD;
+  --guide-color-brand-wash: #FFE6D7;
+  --guide-color-carousel-green: #376759;
+  --guide-color-carousel-green-active: #518978;
+  --guide-color-carousel-green-mid: #3c6c60;
+  --guide-color-caution-ink: #9C4A1E;
+  --guide-color-caution-paper: #FBE3D2;
+  --guide-color-coral: #E86F4A;
+  --guide-color-coral-alpha-15: rgba(232,111,74,.15);
+  --guide-color-coral-alpha-16: rgba(232, 111, 74, .16);
+  --guide-color-coral-alpha-24: rgba(232,111,74,.24);
+  --guide-color-coral-alpha-28: rgba(232, 111, 74, .28);
+  --guide-color-coral-alpha-3: rgba(232,111,74,.3);
+  --guide-color-coral-deep: #B4471F;
+  --guide-color-coral-ink: #B4522F;
+  --guide-color-emerald: #31795D;
+  --guide-color-emerald-deep: #31715f;
+  --guide-color-emerald-light: #4b8b76;
+  --guide-color-error-alpha-16: rgba(200,69,44,.16);
+  --guide-color-forest: #102F30;
+  --guide-color-forest-alpha-06: rgba(16, 47, 48, .06);
+  --guide-color-forest-alpha-07: rgba(16, 47, 48, .07);
+  --guide-color-forest-alpha-08: rgba(16, 47, 48, .08);
+  --guide-color-forest-alpha-1: rgba(16, 47, 48, .1);
+  --guide-color-forest-alpha-12: rgba(16, 47, 48, .12);
+  --guide-color-forest-alpha-13: rgba(16, 47, 48, .13);
+  --guide-color-forest-alpha-16: rgba(16, 47, 48, .16);
+  --guide-color-forest-alpha-2: rgba(16, 47, 48, .2);
+  --guide-color-forest-alpha-24: rgba(16, 47, 48, .24);
+  --guide-color-forest-alpha-42: rgba(16, 47, 48, .42);
+  --guide-color-forest-deep: #0A2424;
+  --guide-color-forest-hover: #1F4A43;
+  --guide-color-forest-night: #0B2223;
+  --guide-color-forest-panel: #172522;
+  --guide-color-forest-raised: #2B5B52;
+  --guide-color-forest-shadow: #092220;
+  --guide-color-forest-surface: #162221;
+  --guide-color-forest-surface-alpha-97: rgba(22,34,33,.97);
+  --guide-color-gold-pale: #F5D3A9;
+  --guide-color-gold-sand: #E9BC89;
+  --guide-color-hero-forest: #0B2122;
+  --guide-color-hero-forest-alpha-0: rgba(11,33,34,0);
+  --guide-color-hero-forest-alpha-25: rgba(11,33,34,.25);
+  --guide-color-hero-forest-alpha-35: rgba(11,33,34,.35);
+  --guide-color-hero-forest-alpha-55: rgba(11,33,34,.55);
+  --guide-color-hero-forest-alpha-6: rgba(11,33,34,.6);
+  --guide-color-hero-forest-alpha-86: rgba(11,33,34,.86);
+  --guide-color-hero-forest-alpha-92: rgba(11,33,34,.92);
+  --guide-color-hero-orange: #F68C3E;
+  --guide-color-hero-orange-glow-alpha-28: rgba(237, 119, 51, .28);
+  --guide-color-hero-orange-glow-alpha-38: rgba(237, 119, 51, .38);
+  --guide-color-hero-orange-light: #FBAD52;
+  --guide-color-hero-orange-shadow-alpha-55: rgba(120, 40, 5, .55);
+  --guide-color-hero-paper: #F3EFE6;
+  --guide-color-hero-paper-alpha-1: rgba(243,239,230,.1);
+  --guide-color-hero-paper-alpha-18: rgba(243,239,230,.18);
+  --guide-color-hero-paper-alpha-6: rgba(243,239,230,.6);
+  --guide-color-hero-paper-alpha-62: rgba(243,239,230,.62);
+  --guide-color-hero-paper-alpha-72: rgba(243,239,230,.72);
+  --guide-color-hero-paper-alpha-84: rgba(243,239,230,.84);
+  --guide-color-hero-paper-highlight: #F7F3EA;
+  --guide-color-hero-paper-layer: #EDE7DA;
+  --guide-color-info-ink: #2C6FA6;
+  --guide-color-info-paper: #E4EDF5;
+  --guide-color-ink: #1E2926;
+  --guide-color-mint-border: #DCEAE4;
+  --guide-color-mint-highlight: #eef2ed;
+  --guide-color-mint-layer: #E8EFEC;
+  --guide-color-mint-mid: #92b8a9;
+  --guide-color-mint-muted: #a7c3b9;
+  --guide-color-mint-on-dark: #A8D0BE;
+  --guide-color-mint-paper: #EDF1EE;
+  --guide-color-mint-soft: #e2ebe7;
+  --guide-color-muted: #62706A;
+  --guide-color-muted-on-dark: #B8C3BE;
+  --guide-color-muted-soft: #C9D6D2;
+  --guide-color-muted-strong: #596760;
+  --guide-color-paper: #F8F7F2;
+  --guide-color-paper-alpha-88: rgba(248, 247, 242, .88);
+  --guide-color-paper-alpha-9: rgba(248, 247, 242, .9);
+  --guide-color-paper-alpha-92: rgba(248, 247, 242, .92);
+  --guide-color-paper-alpha-97: rgba(248,247,242,.97);
+  --guide-color-paper-border: #D5C9B7;
+  --guide-color-paper-layer: #F0E8D8;
+  --guide-color-sage: #5F7F68;
+  --guide-color-sage-alpha-16: rgba(95, 127, 104, .16);
+  --guide-color-sage-deep: #3F5C48;
+  --guide-color-sage-muted: #7b9991;
+  --guide-color-slate-border: #BBC7CA;
+  --guide-color-slate-highlight: #EEF1F1;
+  --guide-color-slate-paper: #E2E8E9;
+  --guide-color-success-alpha-09: rgba(61,122,69,.09);
+  --guide-color-success-alpha-2: rgba(61,122,69,.20);
+  --guide-color-success-ink: #2F7448;
+  --guide-color-success-light: #B5DBB7;
+  --guide-color-success-muted: #40775b;
+  --guide-color-success-on-dark: #B8D5C0;
+  --guide-color-success-paper: #E4F1E8;
+  --guide-color-sun: #D9711F;
+  --guide-color-sun-alpha-0: rgba(217,113,31,0);
+  --guide-color-sun-alpha-06: rgba(217,113,31,.06);
+  --guide-color-sun-alpha-07: rgba(217,113,31,.07);
+  --guide-color-sun-alpha-08: rgba(217,113,31,0.08);
+  --guide-color-sun-alpha-1: rgba(217,113,31,0.1);
+  --guide-color-sun-alpha-14: rgba(217,113,31,.14);
+  --guide-color-sun-alpha-15: rgba(217,113,31,0.15);
+  --guide-color-sun-alpha-16: rgba(217,113,31,.16);
+  --guide-color-sun-alpha-28: rgba(217,113,31,.28);
+  --guide-color-sun-alpha-3: rgba(217,113,31,0.3);
+  --guide-color-sun-alpha-35: rgba(217,113,31,.35);
+  --guide-color-sun-alpha-5: rgba(217,113,31,0.5);
+  --guide-color-sun-alpha-55: rgba(217,113,31,.55);
+  --guide-color-sun-burnt: #C2620F;
+  --guide-color-sun-deep: #B85A16;
+  --guide-color-sun-flare: #F09A45;
+  --guide-color-sun-glow-alpha-16: rgba(217,169,78,0.16);
+  --guide-color-sun-glow-alpha-18: rgba(217,169,78,0.18);
+  --guide-color-sun-glow-alpha-2: rgba(217,169,78,0.2);
+  --guide-color-sun-glow-alpha-22: rgba(217,169,78,0.22);
+  --guide-color-sun-glow-alpha-3: rgba(217,169,78,0.3);
+  --guide-color-sun-glow-alpha-35: rgba(217,169,78,0.35);
+  --guide-color-sun-glow-alpha-4: rgba(217,169,78,0.4);
+  --guide-color-sun-glow-alpha-5: rgba(217,169,78,0.5);
+  --guide-color-sun-light: #E9873A;
+  --guide-color-sun-shadow: #A8540C;
+  --guide-color-teal-deep: #37655C;
+  --guide-color-teal-light: #A9D2C8;
+  --guide-color-teal-light-muted: #4B7E72;
+  --guide-color-teal-mid: #476B64;
+  --guide-color-teal-muted: #48605C;
+  --guide-color-teal-shadow: #34504C;
+  --guide-color-terminal-green: #5FB86A;
+  --guide-color-terminal-orange: #FFB86B;
+  --guide-color-terminal-red: #E5645A;
+  --guide-color-terminal-surface: #171a1d;
+  --guide-color-terminal-yellow: #E5B84B;
+  --guide-color-warm-black: #1C140E;
+  --guide-color-warm-border: #E4D9C8;
+  --guide-color-warm-border-light: #E9DDC6;
+  --guide-color-warm-error: #3A211C;
+  --guide-color-warm-ink-alpha-02: rgba(43,38,34,0.02);
+  --guide-color-warm-ink-alpha-025: rgba(43,38,34,0.025);
+  --guide-color-warm-ink-alpha-06: rgba(43,38,34,0.06);
+  --guide-color-warm-ink-alpha-22: rgba(43,38,34,0.22);
+  --guide-color-warm-ink-alpha-28: rgba(43,38,34,0.28);
+  --guide-color-warm-ink-soft: #3E362C;
+  --guide-color-warm-muted: #3A342A;
+  --guide-color-warm-muted-border: #BCB0A0;
+  --guide-color-warm-muted-light: #C9BCA8;
+  --guide-color-warm-muted-raised: #4A4235;
+  --guide-color-warm-panel: #322C25;
+  --guide-color-warm-paper: #EFE4CC;
+  --guide-color-warm-paper-highlight: #FFF6EA;
+  --guide-color-warm-paper-layer: #F0E6D8;
+  --guide-color-warm-paper-soft: #F5EDE0;
+  --guide-color-warm-success: #263A28;
+  --guide-color-warm-surface: #1C1815;
+  --guide-color-warning-ink: #8A6410;
+  --guide-color-warning-paper: #FDF0CE;
+  --guide-color-white: #FFFFFF;
+  --guide-color-white-alpha-04: rgba(255,255,255,0.04);
+  --guide-color-white-alpha-07: rgba(255,255,255,0.07);
+  --guide-color-white-alpha-09: rgba(255,255,255,.09);
+  --guide-color-white-alpha-136-of-255: #fff8;
+  --guide-color-white-alpha-2: rgba(255,255,255,.2);
+  --guide-color-white-alpha-35: rgba(255,255,255,.35);
+  --guide-color-white-alpha-4: rgba(255,255,255,.4);
+  --guide-color-white-alpha-5: rgba(255,255,255,0.5);
+  --guide-color-white-alpha-55: rgba(255,255,255,0.55);
+  --guide-color-white-alpha-7: rgba(255,255,255,.7);
+  --guide-color-white-alpha-95: rgba(255, 255, 255, .95);
+}
+</style>
+<!-- palette:end -->
+<style id="guide-fonts">
+/* Local font assets: the page makes no font requests to external services. */
+
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/assets/fonts/spectral-300.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/spectral-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Unbounded';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/unbounded-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/assets/fonts/jetbrains-mono-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/jetbrains-mono-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fonts/spectral-600-cyrillic.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fonts/spectral-600-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fonts/spectral-600-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<!-- critical:fonts:end -->
+  <link rel="stylesheet" href="article.css">
+  <link rel="stylesheet" href="../../assets/article-sharing.css">
+<style id="guide-quality">
+/* Контраст компонентов и клавиатурный фокус, без изменения бумажной палитры */
+:root { --accent: #FF7A4D; --quality-muted: #596760; --quality-focus: #102F30 }
+html[data-theme="dark"] { --quality-muted: #B8C3BE; --quality-focus: #F8F7F2 }
+.kind-instr, .soon { color: var(--guide-color-muted-strong) }
+.howto-num { color: var(--guide-color-forest) }
+.cta-button, .cta-button:hover, .cta-button:active { color: var(--guide-color-black) }
+.search-go { color: var(--guide-color-forest) }
+.search-go:hover { color: var(--guide-color-forest) }
+.guide-link.kod-hit::after { color: var(--guide-color-brand-ink) }
+.next-read p.next-sub, .next-read .why, .related-plaque .why, .cost-table-total td span { color: var(--quality-muted) }
+.check li.ok { color: var(--quality-muted) }
+html .privacy-footer a, html .privacy-footer button { color: var(--quality-muted) }
+.shot .zoom:hover, .shot .zoom:active { color: var(--guide-color-forest) }
+html[data-theme="dark"] .masthead { background: var(--paper) }
+html[data-theme="dark"] .shot .zoom { background: var(--guide-color-forest); color: var(--guide-color-paper) }
+html[data-theme="dark"] .shot .zoom:hover, html[data-theme="dark"] .shot .zoom:active { background: var(--guide-color-brand); color: var(--guide-color-forest) }
+html[data-theme="dark"] .toc a span, html[data-theme="dark"] .mobile-toc a span { color: inherit !important }
+html[data-theme="dark"] .toc a, html[data-theme="dark"] .mobile-toc a { color: var(--guide-color-muted-on-dark) }
+html[data-theme="dark"] .toc a.active, html[data-theme="dark"] .mobile-toc a.active { color: var(--guide-color-brand-on-dark) }
+html[data-theme="dark"] .jump { color: var(--guide-color-brand-on-dark) }
+html[data-theme="dark"] .sources a, html[data-theme="dark"] .seo-related a,
+html[data-theme="dark"] nav[aria-label="Хлебные крошки"] a { color: var(--guide-color-mint-on-dark) }
+html[data-theme="dark"] .cost-table thead th { color: var(--guide-color-paper) }
+html[data-theme="dark"] .cost-table tbody th { color: var(--guide-color-forest) }
+html[data-theme="dark"] .cost-table .cost-table-total th { background: var(--sage-note); color: var(--heading, var(--guide-color-mint-paper)) }
+html[data-theme="dark"] .plan-free { color: var(--guide-color-success-on-dark) }
+html[data-theme="dark"] .quick-link, html[data-theme="dark"] .quick-link:hover { background: var(--guide-color-forest-hover); color: var(--guide-color-white) }
+html[data-theme="dark"] .help-banner { background: var(--guide-color-forest) }
+.help-demo .who { opacity: 1 }
+.help-banner .copy-button:hover { color: var(--guide-color-paper) }
+.help-banner :is(a,button):focus-visible { outline-color: var(--guide-color-paper) }
+.say .copy, .say .copy:hover, .say .copy:active, .tag { background: var(--guide-color-brand); color: var(--guide-color-forest) }
+.copy.done { color: var(--guide-color-forest); background: var(--guide-color-success-on-dark) }
+html[data-theme="dark"] .toc a::before { opacity: 1 }
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline: 3px solid var(--quality-focus); outline-offset: 3px;
+}
+/* Фокус также показывает кнопку увеличения, которая скрыта до наведения */
+.shot .zoom:focus-visible { opacity: 1 }
+
+/* Контраст отдельных состояний: прозрачная copy-кнопка сохраняет исходный светлый текст */
+.prompt .copy.press-button:hover { color: var(--guide-color-white) }
+.prompt .copy.press-button:active { color: var(--guide-color-black) }
+.num, .lepestok .num { color: var(--guide-color-forest) }
+.jump:hover { color: var(--guide-color-brand-ink) }
+.shot .zoom:active { background: var(--guide-color-brand); color: var(--guide-color-forest) }
+/* Постоянно тёмные блоки сохраняют светлый фокус и в светлой теме */
+:is(.cover,.cta,.code-card,.prompt-box,.prompt-block,.prompt-card,.prompt,.say,.help-banner,.viewer,.image-viewer) :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline-color: var(--guide-color-paper);
+}
+
+/* Эти help-компоненты содержат оранжевые copy-кнопки, в отличие от зелёной общей кнопки */
+.help-banner .prompt-box .copy-button:hover, #pamyatka .help-banner .copy-button:hover { color: var(--guide-color-forest) }
+#pamyatka .help-banner :focus-visible { outline-color: var(--quality-focus) }
+.service-snippets .shot .zoom:focus-visible { outline-color: var(--guide-color-forest) }
+/* В этих четырёх шаблонах промпта фон использует светлый emerald-токен тёмной темы */
+html[data-theme="dark"] .copy-button[data-copy-target="instructions-template"]:focus-visible,
+html[data-theme="dark"] .copy-button[data-copy-target="chatgpt-memory-prompt"]:focus-visible,
+html[data-theme="dark"] .copy-button[data-copy-target="search-chats-prompt"]:focus-visible,
+html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:focus-visible { outline-color: var(--guide-color-forest) }
+
+/* Подписи маркеров и крупный акцент заголовка, отмеченные axe для ручной проверки */
+.marker, .shot-outline::before { color: var(--guide-color-forest) }
+h1.intro-title .accent { color: var(--guide-color-forest) }
+/* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
+.sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
+</style>
+  <script src="article.js" defer></script>
+<!-- privacy:head:start -->
+<!-- critical:privacy-style:start -->
+<style id="guide-privacy-style">
+/* Shared UI font token uses the site's existing system font stack. */
+:root { --guide-font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif }
+/* Высота плашки измеряется: последний текст и подвал можно прокрутить выше неё */
+body { padding-bottom: var(--cookie-height, 0px) }
+html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
+.cookie-banner[hidden] { display: none }
+.cookie-banner {
+  position: fixed; inset: auto 0 0; z-index: 40;
+  max-height: 45dvh; overflow-y: auto;
+  background: var(--paper, var(--guide-color-paper)); color: var(--ink, var(--guide-color-ink));
+  border-top: 1px solid var(--line, var(--guide-color-paper-border));
+  padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -4px 18px var(--guide-color-forest-alpha-08);
+  font: 400 14px/1.45 var(--guide-font-ui);
+}
+.cookie-inner { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; gap: 20px }
+.cookie-banner p { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere }
+.cookie-banner a { color: var(--emerald-mid, var(--guide-color-forest-hover)); text-decoration: underline; text-underline-offset: 3px }
+.cookie-actions { display: flex; flex-wrap: wrap; gap: 10px; flex-shrink: 0 }
+.cookie-actions button {
+  flex: 1 1 0; width: 124px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--line, var(--guide-color-paper-border));
+  border-radius: 10px; background: var(--paper-2, var(--guide-color-paper-layer)); color: var(--ink, var(--guide-color-ink));
+  font: 600 14px/1.2 var(--guide-font-ui); cursor: pointer;
+}
+#cookie-accept { background: var(--guide-color-brand); color: var(--guide-color-forest); border-color: var(--guide-color-brand) }
+#cookie-decline { background: var(--guide-color-slate-paper); color: var(--guide-color-forest); border-color: var(--guide-color-slate-paper) }
+.cookie-actions button:hover { border-color: var(--accent-dark, var(--guide-color-brand-ink)) }
+.cookie-banner button:focus-visible, .privacy-footer button:focus-visible, .cookie-banner a:focus-visible {
+  outline: 3px solid var(--accent-dark, var(--guide-color-brand-ink)); outline-offset: 3px;
+}
+.privacy-footer { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 12px; align-items: baseline }
+.privacy-footer a, .privacy-footer button {
+  color: var(--muted, var(--guide-color-muted)); font: 500 13px/1.5 var(--guide-font-ui);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.privacy-footer button { padding: 0; border: 0; background: var(--guide-color-transparent); cursor: pointer }
+@media (max-width: 600px) {
+  .cookie-banner { padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px)); font-size: 13px }
+  .cookie-inner { flex-direction: column; align-items: stretch; gap: 10px }
+  .cookie-actions button { flex: 1 }
+}
+@media print { .cookie-banner, [data-cookie-settings] { display: none } body { padding-bottom: 0 } }
+.privacy-site-footer { max-width: 1160px; margin: 30px auto 0; padding: 18px 20px 32px; border-top: 1px solid var(--line, var(--guide-color-paper-border)) }
+</style>
+<!-- critical:privacy-style:end -->
+<script defer src="/assets/privacy.js"></script>
+<!-- privacy:head:end -->
+<!-- seo:canonical:start -->
+<link rel="canonical" href="https://pronovoe.com/claude-ai/20-korotkih-komand-chatgpt/">
+<!-- seo:canonical:end -->
+<!-- seo:schema:start -->
+<script type="application/ld+json" id="seo-schema">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://pronovoe.com/claude-ai/20-korotkih-komand-chatgpt/#article",
+      "headline": "20 коротких команд для ChatGPT: одно слово через слэш вместо длинного промпта",
+      "mainEntityOfPage": "https://pronovoe.com/claude-ai/20-korotkih-komand-chatgpt/",
+      "inLanguage": "ru",
+      "author": {
+        "@type": "Person",
+        "name": "Жанна Слепова",
+        "url": "https://pronovoe.com/#about"
+      },
+      "dateModified": "2026-12-22"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://pronovoe.com/claude-ai/20-korotkih-komand-chatgpt/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Инструкции по нейросетям",
+          "item": "https://pronovoe.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "20 коротких команд для ChatGPT: одно слово через слэш вместо длинного промпта",
+          "item": "https://pronovoe.com/claude-ai/20-korotkih-komand-chatgpt/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://pronovoe.com/claude-ai/20-korotkih-komand-chatgpt/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Это официальные системные команды ChatGPT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет, в обычном чате ChatGPT нет скрытого меню под эти слова. Это короткие команды-ярлыки: модель знает их смысл и сразу переключается в нужный формат ответа, даже если не писать длинную инструкцию."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужно писать всё сообщение по-английски?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Пишешь саму команду через слэш, а свою задачу, вопрос или текст добавляешь сразу после пробела по-русски. Ответ придёт на русском."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что делать, если ответ получился слишком общим?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Добавь в ту же строку пару фактов о своей ситуации: для кого делаешь задачу, какой бюджет или срок. Чем точнее исходные данные, тем предметнее разбор."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно объединять две команды в одном сообщении?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Например, напиши /tldr /bullets и вставь длинную статью: модель сразу сделает короткую выжимку в виде аккуратного списка."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Работают ли эти команды в других нейросетях?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, те же короткие слова через слэш хорошо понимают Claude и Gemini. Можно пользоваться одной шпаргалкой в любом привычном чате."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- seo:schema:end -->
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="https://pronovoe.com/">Инструкции по нейросетям</a>
+      <span class="masthead-current">Команды ChatGPT</span>
+      <div class="header-controls">
+        <button class="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false">◐</button>
+      </div>
+    </div>
+    <span class="reading-progress" aria-hidden="true"></span>
+  </header>
+  <div class="page-shell">
+    <nav class="toc" aria-label="Содержание статьи" tabindex="0">
+      <p>В статье</p>
+      <a href="#how">Как работают команды через /</a>
+      <a href="#ideas">Проверить идею и принять решение</a>
+      <a href="#explain">Понять сложное и выжать суть</a>
+      <a href="#texts">Улучшить текст, сайт или резюме</a>
+      <a href="#actions">Перейти к действиям</a>
+      <a href="#summary">Все 20 команд в одной таблице</a>
+      <a href="#faq">Частые вопросы</a>
+      <a href="#next">Дальше по теме</a>
+    </nav>
+    <main>
+      <article>
+        <header class="article-intro">
+          <figure class="cover cover-v2">
+            <img src="assets/oblozhka.webp" srcset="assets/oblozhka-480.webp 480w, assets/oblozhka-960.webp 960w, assets/oblozhka.webp 1600w" sizes="(max-width: 860px) calc(100vw - 36px), 720px" width="1600" height="840" alt="Ноутбук на тёплом рабочем столе с открытым полем ввода и символом слэша" fetchpriority="high">
+            <figcaption>20 команд через слэш с примерами и общей таблицей.</figcaption>
+          </figure>
+          <h1 class="article-standard-h1">20 коротких команд для ChatGPT: одно слово через слэш вместо длинного промпта</h1>
+<p class="uroven-metka green" style="display:inline-block;margin:16px 0 0;padding:5px 12px;border-radius:999px;background:var(--guide-color-success-paper);color:var(--guide-color-success-ink);font:700 13px/1.3 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Arial,sans-serif">Начальный уровень</p>
+          <p class="lead">Каждый раз писать длинный запрос с ролью, правилами и форматом ответа долго и неудобно. Ниже собраны 20 коротких команд через знак <code>/</code> для обычного чата ChatGPT: вставляешь слово в начало сообщения, добавляешь свою задачу по-русски и сразу получаешь нужный разбор, таблицу, чеклист или честную правку текста.</p>
+        
+<!-- seo:breadcrumbs:start -->
+<nav aria-label="Хлебные крошки" style="margin:12px 0;font:14px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif"><a href="/">Инструкции по нейросетям</a> <span aria-hidden="true"> / </span><span aria-current="page">20 коротких команд для ChatGPT: одно слово через слэш вместо длинного промпта</span></nav>
+<!-- seo:breadcrumbs:end -->
+</header>
+        <div class="share-row share-top"><span class="eyebrow">Поделиться</span><a class="share-btn" href="https://t.me/share/url?url=https%3A%2F%2Fpronovoe.com%2Fclaude-ai%2F20-korotkih-komand-chatgpt%2F&amp;text=20%20%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%B8%D1%85%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%20%D0%B4%D0%BB%D1%8F%20ChatGPT%20%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%20%D0%B4%D0%BB%D0%B8%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BF%D1%80%D0%BE%D0%BC%D0%BF%D1%82%D0%B0" target="_blank" rel="noopener noreferrer">Telegram</a><a class="share-btn" href="https://wa.me/?text=20%20%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%B8%D1%85%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%20%D0%B4%D0%BB%D1%8F%20ChatGPT%20%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%20%D0%B4%D0%BB%D0%B8%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BF%D1%80%D0%BE%D0%BC%D0%BF%D1%82%D0%B0%20https%3A%2F%2Fpronovoe.com%2Fclaude-ai%2F20-korotkih-komand-chatgpt%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="share-btn" href="https://vk.com/share.php?url=https%3A%2F%2Fpronovoe.com%2Fclaude-ai%2F20-korotkih-komand-chatgpt%2F&amp;title=20%20%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%B8%D1%85%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%20%D0%B4%D0%BB%D1%8F%20ChatGPT%20%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%20%D0%B4%D0%BB%D0%B8%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BF%D1%80%D0%BE%D0%BC%D0%BF%D1%82%D0%B0" target="_blank" rel="noopener noreferrer">VK</a></div>
+        <details class="mobile-toc">
+          <summary>Содержание статьи</summary>
+          <nav aria-label="Содержание на телефоне">
+            <a href="#how">Как работают команды через /</a>
+            <a href="#ideas">Проверить идею и принять решение</a>
+            <a href="#explain">Понять сложное и выжать суть</a>
+            <a href="#texts">Улучшить текст, сайт или резюме</a>
+            <a href="#actions">Перейти к действиям</a>
+            <a href="#summary">Все 20 команд в одной таблице</a>
+            <a href="#faq">Частые вопросы</a>
+            <a href="#next">Дальше по теме</a>
+          </nav>
+        </details>
+
+        <section id="how">
+          <h2>Как работают команды через /</h2>
+          <p>Открой обычный чат ChatGPT в браузере или приложении на телефоне. В поле сообщения напиши короткую команду со знаком <code>/</code>, поставь пробел и сразу добавь свой вопрос, идею или текст по-русски.</p>
+          <p>Это не скрытые системные кнопки, а короткие словесные ярлыки, которые модель понимает с первого слова. Они работают и в бесплатном, и в платном ChatGPT без дополнительных настроек. В примерах ниже цветом выделено то, что стоит заменить своей задачей.</p>
+        </section>
+
+        <section id="ideas">
+          <h2>Проверить идею и принять решение</h2>
+          <p>Эти пять команд полезны до запуска проекта, крупной покупки или важного разговора. Они убирают привычную вежливость нейросети и помогают увидеть риски заранее.</p>
+
+          <div class="cmd-item">
+            <h3>1. /devilsadvocate · Адвокат дьявола</h3>
+            <p>Присылаешь свою идею, а ChatGPT занимает противоположную позицию, спорит и показывает слабые места, которые легко пропустить в азарте.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат ChatGPT</span><button class="copy-button" type="button" data-copy="cmd-1">Скопировать</button></div>
+              <pre id="cmd-1" class="transfer-prompt">/devilsadvocate <span class="prompt-value">Хочу запустить небольшой онлайн-интенсив за 2 900 ₽ с продажами через короткие ролики. Найди главные слабые места.</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3>2. /socratic · Сократик</h3>
+            <p>Вместо шаблонного совета модель задаёт по очереди наводящие вопросы, чтобы самостоятельно разобраться в задаче и прийти к точному решению.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат ChatGPT</span><button class="copy-button" type="button" data-copy="cmd-2">Скопировать</button></div>
+              <pre id="cmd-2" class="transfer-prompt">/socratic <span class="prompt-value">Не могу выбрать, с какого первого продукта начать новый канал: мини-гайд или консультация.</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3>3. /premortem · Разбор провала до старта</h3>
+            <p>Просишь модель представить, что проект уже провалился через три месяца, и перечислить самые вероятные причины. Это помогает подстраховаться до первых трат.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат ChatGPT</span><button class="copy-button" type="button" data-copy="cmd-3">Скопировать</button></div>
+              <pre id="cmd-3" class="transfer-prompt">/premortem <span class="prompt-value">Через месяц открываю студию маникюра в спальном районе с двумя мастерами. Что может пойти не так?</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3>4. /steelman · Самый сильный аргумент против</h3>
+            <p>В отличие от обычного спора, ChatGPT формулирует наиболее вескую и честную версию противоположного мнения. Удобно перед переговорами или сменой стратегии.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат ChatGPT</span><button class="copy-button" type="button" data-copy="cmd-4">Скопировать</button></div>
+              <pre id="cmd-4" class="transfer-prompt">/steelman <span class="prompt-value">Я считаю, что малому бизнесу лучше вести только Telegram и не тратить силы на сайт.</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3>5. /firstprinciples · Разобрать до базовых фактов</h3>
+            <p>Отбрасывает привычные шаблоны «так все делают» и раскладывает задачу на базовые элементы: что действительно нужно, а от чего можно отказаться.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат ChatGPT</span><button class="copy-button" type="button" data-copy="cmd-5">Скопировать</button></div>
+              <pre id="cmd-5" class="transfer-prompt">/firstprinciples <span class="prompt-value">Как сделать понятную домашнюю систему учёта расходов без сложных таблиц и платных сервисов?</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <section id="explain">
+          <h2>Понять сложное и выжать суть</h2>
+          <p>Команды для ситуаций, когда перед тобой запутанный договор, длинная статья, рабочая переписка или тема с кучей незнакомых терминов.</p>
+
+          <div class="cmd-item">
+            <h3>6. /eli5 · Объясни как пятилетнему</h3>
+            <p>Убирает сложные термины и канцеляризмы. Подходит для новых технологий, финансовых условий, медицинских справок и юридических пунктов.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат ChatGPT</span><button class="copy-button" type="button" data-copy="cmd-6">Скопировать</button></div>
+              <pre id="cmd-6" class="transfer-prompt">/eli5 <span class="prompt-value">Объясни, что означает этот пункт договора аренды и чем я рискую: [вставь абзац]</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3>7. /tldr · Главная суть за секунду</h3>
+            <p>Сжимает длинную статью, документ или переписку в несколько коротких выводов. Экономит время, когда нужно быстро понять главное.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат ChatGPT</span><button class="copy-button" type="button" data-copy="cmd-7">Скопировать</button></div>
+              <pre id="cmd-7" class="transfer-prompt">/tldr <span class="prompt-value">[вставь длинную статью, письмо или рабочую переписку]</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3>8. /analogy · Объяснить на простой аналогии</h3>
+            <p>Показывает, как устроено сложное понятие, через знакомый бытовой пример. Полезно и для себя, и когда нужно объяснить тему клиенту или ребёнку.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат ChatGPT</span><button class="copy-button" type="button" data-copy="cmd-8">Скопировать</button></div>
+              <pre id="cmd-8" class="transfer-prompt">/analogy <span class="prompt-value">Объясни, как работает API и зачем оно нужно обычному бизнесу.</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3>9. /table · Сравнить варианты в таблице</h3>
+            <p>Превращает длинное описание в наглядную таблицу по строкам и столбцам. Удобно сравнивать тарифы, инструменты, технику или варианты поездки.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат ChatGPT</span><button class="copy-button" type="button" data-copy="cmd-9">Скопировать</button></div>
+              <pre id="cmd-9" class="transfer-prompt">/table <span class="prompt-value">Сравни три способа вести базу клиентов для фрилансера: Notion, Google Таблицы и простую CRM по цене, скорости и удобству с телефона.</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3>10. /bullets · Разложить на короткий список</h3>
+            <p>Переводит сплошной тяжёлый абзац в чистый список пунктов без воды. Хорошо работает после голосовых заметок или черновых записей.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат ChatGPT</span><button class="copy-button" type="button" data-copy="cmd-10">Скопировать</button></div>
+              <pre id="cmd-10" class="transfer-prompt">/bullets <span class="prompt-value">Разложи мои заметки после созвона с клиентом на договорённости, сроки и открытые вопросы: [вставь текст]</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <section id="texts">
+          <h2>Улучшить текст, сайт или резюме</h2>
+          <p>Пять команд для редактуры: найти слабые места, убрать лишнее, подобрать живой заход и сменить подачу без потери твоей мысли.</p>
+
+          <div class="cmd-item">
+            <h3>11. /roast · Прожарка</h3>
+            <p>Даёт честный, прямой разбор без вежливых комплиментов: указывает, где текст скучный, где непонятный и что конкретно переделать.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат ChatGPT</span><button class="copy-button" type="button" data-copy="cmd-11">Скопировать</button></div>
+              <pre id="cmd-11" class="transfer-prompt">/roast <span class="prompt-value">Оцени текст первого экрана моего сайта и скажи прямо, почему посетитель может закрыть страницу: [вставь текст]</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3>12. /rewrite · Переписать проще и живее</h3>
+            <p>Убирает канцелярские обороты и тяжёлые конструкции, сохраняя смысл. Подходит для писем клиентам, описаний услуг и постов.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат ChatGPT</span><button class="copy-button" type="button" data-copy="cmd-12">Скопировать</button></div>
+              <pre id="cmd-12" class="transfer-prompt">/rewrite <span class="prompt-value">Перепиши это письмо клиенту спокойным разговорным языком без штампов: [вставь письмо]</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3>13. /shorten · Сократить вдвое без потери смысла</h3>
+            <p>Оставляет факты и главную мысль, вырезает повторы и длинные подводки. Выручает в сценариях коротких роликов и описаниях под постами.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат ChatGPT</span><button class="copy-button" type="button" data-copy="cmd-13">Скопировать</button></div>
+              <pre id="cmd-13" class="transfer-prompt">/shorten <span class="prompt-value">Сократи этот текст примерно вдвое, оставь только конкретику и примеры: [вставь текст]</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3>14. /hooks · Сильные заходы</h3>
+            <p>Предлагает несколько разных первых фраз для поста, письма или короткого видео, чтобы было из чего выбрать без мучительного старта с чистого листа.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат ChatGPT</span><button class="copy-button" type="button" data-copy="cmd-14">Скопировать</button></div>
+              <pre id="cmd-14" class="transfer-prompt">/hooks <span class="prompt-value">Придумай 7 коротких первых фраз для ролика о том, как быстро разобрать почту с помощью ИИ. Без кликбейта.</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3>15. /tone · Поменять подачу</h3>
+            <p>Сохраняет содержание, но меняет интонацию: мягче, спокойнее, увереннее или короче. Выручает в сложных переписках, когда эмоции мешают написать ровно.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат ChatGPT</span><button class="copy-button" type="button" data-copy="cmd-15">Скопировать</button></div>
+              <pre id="cmd-15" class="transfer-prompt">/tone <span class="prompt-value">Сделай этот ответ вежливым, но твёрдым по срокам и оплате: [вставь черновик]</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <section id="actions">
+          <h2>Перейти к действиям</h2>
+          <p>Когда идея понятна, а начинать с чего-то надо прямо сейчас. Эти команды превращают размышления в конкретный список шагов.</p>
+
+          <div class="cmd-item">
+            <h3>16. /checklist · Пошаговый чеклист</h3>
+            <p>Собирает последовательный список действий, который легко распечатать или отмечать по пунктам перед важной задачей или поездкой.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат ChatGPT</span><button class="copy-button" type="button" data-copy="cmd-16">Скопировать</button></div>
+              <pre id="cmd-16" class="transfer-prompt">/checklist <span class="prompt-value">Что нужно проверить перед публикацией нового лендинга на телефоне и компьютере?</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3>17. /nextstep · Один самый простой первый шаг</h3>
+            <p>Снимает ступор перед большой задачей: вместо списка из двадцати дел ChatGPT называет одно короткое действие на 10 минут.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат ChatGPT</span><button class="copy-button" type="button" data-copy="cmd-17">Скопировать</button></div>
+              <pre id="cmd-17" class="transfer-prompt">/nextstep <span class="prompt-value">Хочу навести порядок в рабочих файлах за последний год, но не знаю, с чего начать.</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3>18. /prioritize · Выбрать главное по 80/20</h3>
+            <p>Выделяет из длинного списка дел 20% задач, которые дадут основной результат, и показывает, что можно спокойно перенести или убрать.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат ChatGPT</span><button class="copy-button" type="button" data-copy="cmd-18">Скопировать</button></div>
+              <pre id="cmd-18" class="transfer-prompt">/prioritize <span class="prompt-value">Вот мой список из 12 задач на эту неделю. Выбери 3 главные и объясни почему: [список]</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3>19. /blindspots · Слепые зоны</h3>
+            <p>Проверяет готовый план, смету или список требований на скрытые пробелы: забытые этапы, расходы, сроки или зависимости.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат ChatGPT</span><button class="copy-button" type="button" data-copy="cmd-19">Скопировать</button></div>
+              <pre id="cmd-19" class="transfer-prompt">/blindspots <span class="prompt-value">Проверь план переезда в другой город и назови, какие важные мелочи остались за кадром: [план]</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3>20. /template · Готовый шаблон на каждый раз</h3>
+            <p>Превращает разовый удачный ответ в многоразовую заготовку с пустыми полями в квадратных скобках. Делаешь один раз, потом просто подставляешь новые данные.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат ChatGPT</span><button class="copy-button" type="button" data-copy="cmd-20">Скопировать</button></div>
+              <pre id="cmd-20" class="transfer-prompt">/template <span class="prompt-value">Сделай короткий шаблон коммерческого предложения для клиента после первого созвона.</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <section id="summary">
+          <h2>Все 20 команд в одной таблице</h2>
+          <p>Все 20 команд в одном месте: можно быстро выбрать нужную под задачу.</p>
+          <div class="cmd-table-wrap">
+            <table class="cmd-table">
+              <thead>
+                <tr>
+                  <th>Команда</th>
+                  <th>Зачем нужна</th>
+                  <th>Когда использовать</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>/devilsadvocate</code></td><td>Адвокат дьявола</td><td>Проверить идею и найти слабые места</td></tr>
+                <tr><td><code>/socratic</code></td><td>Сократик</td><td>Разобраться в выборе через наводящие вопросы</td></tr>
+                <tr><td><code>/premortem</code></td><td>Разбор провала</td><td>Понять, что может сломаться до старта</td></tr>
+                <tr><td><code>/steelman</code></td><td>Сильный контраргумент</td><td>Подготовиться к спору или переговорам</td></tr>
+                <tr><td><code>/firstprinciples</code></td><td>До базовых фактов</td><td>Отбросить шаблоны и найти простое решение</td></tr>
+                <tr><td><code>/eli5</code></td><td>Как пятилетнему</td><td>Разобрать сложную тему или договор</td></tr>
+                <tr><td><code>/tldr</code></td><td>Главная суть</td><td>Быстро выжать смысл из длинного текста</td></tr>
+                <tr><td><code>/analogy</code></td><td>Через аналогию</td><td>Объяснить сложное на бытовом примере</td></tr>
+                <tr><td><code>/table</code></td><td>В таблице</td><td>Наглядно сравнить несколько вариантов</td></tr>
+                <tr><td><code>/bullets</code></td><td>Коротким списком</td><td>Разобрать сумбурные заметки по пунктам</td></tr>
+                <tr><td><code>/roast</code></td><td>Прожарка</td><td>Получить честную критику текста или сайта</td></tr>
+                <tr><td><code>/rewrite</code></td><td>Переписать проще</td><td>Убрать канцеляризмы и тяжёлые фразы</td></tr>
+                <tr><td><code>/shorten</code></td><td>Сократить вдвое</td><td>Убрать воду без потери смысла</td></tr>
+                <tr><td><code>/hooks</code></td><td>Сильные заходы</td><td>Подобрать первые фразы для поста или ролика</td></tr>
+                <tr><td><code>/tone</code></td><td>Сменить подачу</td><td>Сделать письмо мягче, спокойнее или твёрже</td></tr>
+                <tr><td><code>/checklist</code></td><td>Чеклист</td><td>Собрать пошаговый список проверки</td></tr>
+                <tr><td><code>/nextstep</code></td><td>Первый шаг</td><td>Сдвинуться с места за 10 минут</td></tr>
+                <tr><td><code>/prioritize</code></td><td>Главное по 80/20</td><td>Выбрать 3 ключевые задачи из длинного списка</td></tr>
+                <tr><td><code>/blindspots</code></td><td>Слепые зоны</td><td>Найти упущенные детали в плане или смете</td></tr>
+                <tr><td><code>/template</code></td><td>Готовый шаблон</td><td>Сделать заготовку для регулярной задачи</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="faq">
+          <h2>Частые вопросы</h2>
+          <details class="faq-item"><summary>Это официальные системные команды ChatGPT?</summary><p>Нет, в обычном чате ChatGPT нет скрытого меню под эти слова. Это короткие команды-ярлыки: модель знает их смысл и сразу переключается в нужный формат ответа, даже если не писать длинную инструкцию.</p></details>
+          <details class="faq-item"><summary>Нужно писать всё сообщение по-английски?</summary><p>Нет. Пишешь саму команду через слэш, а свою задачу, вопрос или текст добавляешь сразу после пробела по-русски. Ответ придёт на русском.</p></details>
+          <details class="faq-item"><summary>Что делать, если ответ получился слишком общим?</summary><p>Добавь в ту же строку пару фактов о своей ситуации: для кого делаешь задачу, какой бюджет или срок. Чем точнее исходные данные, тем предметнее разбор.</p></details>
+          <details class="faq-item"><summary>Можно объединять две команды в одном сообщении?</summary><p>Да. Например, напиши <code>/tldr /bullets</code> и вставь длинную статью: модель сразу сделает короткую выжимку в виде аккуратного списка.</p></details>
+          <details class="faq-item"><summary>Работают ли эти команды в других нейросетях?</summary><p>Да, те же короткие слова через слэш хорошо понимают Claude и Gemini. Можно пользоваться одной шпаргалкой в любом привычном чате.</p></details>
+        </section>
+
+        <section id="next" class="next-read">
+          <h2>Дальше по теме</h2>
+          <p class="next-sub">Что логично прочитать следующим.</p>
+          <div class="related-cards">
+            <a class="related-card" href="https://pronovoe.com/claude-ai/5-komand-dlya-claude/"><span class="title">5 команд для Claude</span><span class="why">Готовые запросы с полными примерами ответов для сложных задач.</span></a>
+            <a class="related-card" href="https://pronovoe.com/claude-ai/25-komand-claude-code/"><span class="title">25 команд Claude Code</span><span class="why">Официальные слэш-команды для работы с проектом и перепиской.</span></a>
+            <a class="related-card" href="https://pronovoe.com/claude-ai/15-zadach-claude-code-codex/"><span class="title">15 задач для Claude Code и Codex</span><span class="why">Практические сценарии, которые удобно отдавать ИИ-агенту целиком.</span></a>
+          </div>
+        </section>
+        <div class="share-row"><span class="eyebrow">Поделиться</span><a class="share-btn" href="https://t.me/share/url?url=https%3A%2F%2Fpronovoe.com%2Fclaude-ai%2F20-korotkih-komand-chatgpt%2F&amp;text=20%20%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%B8%D1%85%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%20%D0%B4%D0%BB%D1%8F%20ChatGPT%20%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%20%D0%B4%D0%BB%D0%B8%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BF%D1%80%D0%BE%D0%BC%D0%BF%D1%82%D0%B0" target="_blank" rel="noopener noreferrer">Telegram</a><a class="share-btn" href="https://wa.me/?text=20%20%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%B8%D1%85%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%20%D0%B4%D0%BB%D1%8F%20ChatGPT%20%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%20%D0%B4%D0%BB%D0%B8%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BF%D1%80%D0%BE%D0%BC%D0%BF%D1%82%D0%B0%20https%3A%2F%2Fpronovoe.com%2Fclaude-ai%2F20-korotkih-komand-chatgpt%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="share-btn" href="https://vk.com/share.php?url=https%3A%2F%2Fpronovoe.com%2Fclaude-ai%2F20-korotkih-komand-chatgpt%2F&amp;title=20%20%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%B8%D1%85%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%20%D0%B4%D0%BB%D1%8F%20ChatGPT%20%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%20%D0%B4%D0%BB%D0%B8%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BF%D1%80%D0%BE%D0%BC%D0%BF%D1%82%D0%B0" target="_blank" rel="noopener noreferrer">VK</a></div>
+      </article>
+    </main>
+    <aside class="related-plaque" aria-label="Связанная статья">
+      <p class="plaque-label">По теме</p>
+      <p><a href="https://pronovoe.com/claude-ai/5-komand-dlya-claude/">5 команд для Claude <span aria-hidden="true">→</span></a></p>
+    </aside>
+  </div>
+<footer class="privacy-site-footer">
+<!-- privacy:footer:start -->
+<div class="privacy-footer"><a href="/politika/">Политика данных</a><button type="button" data-cookie-settings>Настройки аналитики</button></div>
+<!-- privacy:footer:end -->
+</footer>
+<!-- privacy:banner:start -->
+<aside class="cookie-banner" id="cookie-banner" aria-label="Выбор аналитики" hidden>
+  <div class="cookie-inner">
+    <p id="cookie-description">Мы используем cookie и Яндекс Метрику, чтобы понимать, какие статьи и темы вам интересны, и делать новые полезнее. Нажимая «Принять», вы соглашаетесь на их обработку. <a href="/politika/">Подробнее</a></p>
+    <div class="cookie-actions">
+      <button type="button" id="cookie-accept" aria-describedby="cookie-description">Принять</button>
+      <button type="button" id="cookie-decline" aria-describedby="cookie-description">Отказаться</button>
+    </div>
+  </div>
+</aside>
+<!-- privacy:banner:end -->
+<!-- pageviews:start -->
+<script>
+(function () {
+  function loadPageviews() {
+    if (document.getElementById('pageviews-script')) return;
+    var script = document.createElement('script');
+    script.id = 'pageviews-script';
+    script.async = true;
+    script.referrerPolicy = 'no-referrer';
+    script.src = '/assets/pageviews.js';
+    document.head.appendChild(script);
+  }
+  if (document.readyState === 'complete') window.setTimeout(loadPageviews, 0);
+  else window.addEventListener('load', loadPageviews, { once: true });
+}());
+</script>
+<!-- pageviews:end -->
+</body>
+</html>
