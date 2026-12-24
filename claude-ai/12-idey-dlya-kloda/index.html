@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="12 готовых промптов для обычного чата Клода на модели Opus 5.6: от проверки договора и 3D-комнаты до финансового дашборда и плана на год.">
+  <title>12 идей для Клода: готовые промпты для обычного чата</title>
+  <!-- critical:fonts:start -->
+<!-- palette:start -->
+<style id="guide-palette">
+/* Exact primitive palette for the existing guides, not a replacement theme.
+ * Existing --paper/--ink/--forest/--muted/--accent declarations remain the semantic
+ * layer and keep their original values and theme overrides. Components use these
+ * primitives for fixed colors, gradient stops and exact opacity variants.
+ * alpha-N means the original decimal alpha (42=.42, 025=.025); alpha-0 retains
+ * its RGB for gradient interpolation. 136-of-255 preserves the original #fff8.
+ * Add a named primitive here before introducing a new fixed component color.
+ * Advertising erid styles and CTA markup are an immutable documented exception.
+ */
+:root {
+  --guide-color-black: #000000;
+  --guide-color-black-alpha-18: rgba(0,0,0,.18);
+  --guide-color-black-alpha-22: rgba(0,0,0,.22);
+  --guide-color-black-alpha-26: rgba(0,0,0,.26);
+  --guide-color-black-alpha-28: rgba(0,0,0,0.28);
+  --guide-color-black-alpha-3: rgba(0, 0, 0, .3);
+  --guide-color-black-alpha-32: rgba(0,0,0,0.32);
+  --guide-color-black-alpha-85: rgba(0,0,0,.85);
+  --guide-color-transparent: transparent;
+  --guide-color-brand: #FF7A4D;
+  --guide-color-brand-hover: #F28A68;
+  --guide-color-brand-ink: #8F371F;
+  --guide-color-brand-on-dark: #FF9A78;
+  --guide-color-brand-pale: #FFB08F;
+  --guide-color-brand-peach: #FFC5A8;
+  --guide-color-brand-pressed: #FFD1BF;
+  --guide-color-brand-pressed-alpha-34: rgba(255, 209, 191, .34);
+  --guide-color-brand-pressed-alpha-55: rgba(255,209,191,.55);
+  --guide-color-brand-soft: #FFAB8A;
+  --guide-color-brand-tint: #FFC6AD;
+  --guide-color-brand-wash: #FFE6D7;
+  --guide-color-carousel-green: #376759;
+  --guide-color-carousel-green-active: #518978;
+  --guide-color-carousel-green-mid: #3c6c60;
+  --guide-color-caution-ink: #9C4A1E;
+  --guide-color-caution-paper: #FBE3D2;
+  --guide-color-coral: #E86F4A;
+  --guide-color-coral-alpha-15: rgba(232,111,74,.15);
+  --guide-color-coral-alpha-16: rgba(232, 111, 74, .16);
+  --guide-color-coral-alpha-24: rgba(232,111,74,.24);
+  --guide-color-coral-alpha-28: rgba(232, 111, 74, .28);
+  --guide-color-coral-alpha-3: rgba(232,111,74,.3);
+  --guide-color-coral-deep: #B4471F;
+  --guide-color-coral-ink: #B4522F;
+  --guide-color-emerald: #31795D;
+  --guide-color-emerald-deep: #31715f;
+  --guide-color-emerald-light: #4b8b76;
+  --guide-color-error-alpha-16: rgba(200,69,44,.16);
+  --guide-color-forest: #102F30;
+  --guide-color-forest-alpha-06: rgba(16, 47, 48, .06);
+  --guide-color-forest-alpha-07: rgba(16, 47, 48, .07);
+  --guide-color-forest-alpha-08: rgba(16, 47, 48, .08);
+  --guide-color-forest-alpha-1: rgba(16, 47, 48, .1);
+  --guide-color-forest-alpha-12: rgba(16, 47, 48, .12);
+  --guide-color-forest-alpha-13: rgba(16, 47, 48, .13);
+  --guide-color-forest-alpha-16: rgba(16, 47, 48, .16);
+  --guide-color-forest-alpha-2: rgba(16, 47, 48, .2);
+  --guide-color-forest-alpha-24: rgba(16, 47, 48, .24);
+  --guide-color-forest-alpha-42: rgba(16, 47, 48, .42);
+  --guide-color-forest-deep: #0A2424;
+  --guide-color-forest-hover: #1F4A43;
+  --guide-color-forest-night: #0B2223;
+  --guide-color-forest-panel: #172522;
+  --guide-color-forest-raised: #2B5B52;
+  --guide-color-forest-shadow: #092220;
+  --guide-color-forest-surface: #162221;
+  --guide-color-forest-surface-alpha-97: rgba(22,34,33,.97);
+  --guide-color-gold-pale: #F5D3A9;
+  --guide-color-gold-sand: #E9BC89;
+  --guide-color-hero-forest: #0B2122;
+  --guide-color-hero-forest-alpha-0: rgba(11,33,34,0);
+  --guide-color-hero-forest-alpha-25: rgba(11,33,34,.25);
+  --guide-color-hero-forest-alpha-35: rgba(11,33,34,.35);
+  --guide-color-hero-forest-alpha-55: rgba(11,33,34,.55);
+  --guide-color-hero-forest-alpha-6: rgba(11,33,34,.6);
+  --guide-color-hero-forest-alpha-86: rgba(11,33,34,.86);
+  --guide-color-hero-forest-alpha-92: rgba(11,33,34,.92);
+  --guide-color-hero-orange: #F68C3E;
+  --guide-color-hero-orange-glow-alpha-28: rgba(237, 119, 51, .28);
+  --guide-color-hero-orange-glow-alpha-38: rgba(237, 119, 51, .38);
+  --guide-color-hero-orange-light: #FBAD52;
+  --guide-color-hero-orange-shadow-alpha-55: rgba(120, 40, 5, .55);
+  --guide-color-hero-paper: #F3EFE6;
+  --guide-color-hero-paper-alpha-1: rgba(243,239,230,.1);
+  --guide-color-hero-paper-alpha-18: rgba(243,239,230,.18);
+  --guide-color-hero-paper-alpha-6: rgba(243,239,230,.6);
+  --guide-color-hero-paper-alpha-62: rgba(243,239,230,.62);
+  --guide-color-hero-paper-alpha-72: rgba(243,239,230,.72);
+  --guide-color-hero-paper-alpha-84: rgba(243,239,230,.84);
+  --guide-color-hero-paper-highlight: #F7F3EA;
+  --guide-color-hero-paper-layer: #EDE7DA;
+  --guide-color-info-ink: #2C6FA6;
+  --guide-color-info-paper: #E4EDF5;
+  --guide-color-ink: #1E2926;
+  --guide-color-mint-border: #DCEAE4;
+  --guide-color-mint-highlight: #eef2ed;
+  --guide-color-mint-layer: #E8EFEC;
+  --guide-color-mint-mid: #92b8a9;
+  --guide-color-mint-muted: #a7c3b9;
+  --guide-color-mint-on-dark: #A8D0BE;
+  --guide-color-mint-paper: #EDF1EE;
+  --guide-color-mint-soft: #e2ebe7;
+  --guide-color-muted: #62706A;
+  --guide-color-muted-on-dark: #B8C3BE;
+  --guide-color-muted-soft: #C9D6D2;
+  --guide-color-muted-strong: #596760;
+  --guide-color-paper: #F8F7F2;
+  --guide-color-paper-alpha-88: rgba(248, 247, 242, .88);
+  --guide-color-paper-alpha-9: rgba(248, 247, 242, .9);
+  --guide-color-paper-alpha-92: rgba(248, 247, 242, .92);
+  --guide-color-paper-alpha-97: rgba(248,247,242,.97);
+  --guide-color-paper-border: #D5C9B7;
+  --guide-color-paper-layer: #F0E8D8;
+  --guide-color-sage: #5F7F68;
+  --guide-color-sage-alpha-16: rgba(95, 127, 104, .16);
+  --guide-color-sage-deep: #3F5C48;
+  --guide-color-sage-muted: #7b9991;
+  --guide-color-slate-border: #BBC7CA;
+  --guide-color-slate-highlight: #EEF1F1;
+  --guide-color-slate-paper: #E2E8E9;
+  --guide-color-success-alpha-09: rgba(61,122,69,.09);
+  --guide-color-success-alpha-2: rgba(61,122,69,.20);
+  --guide-color-success-ink: #2F7448;
+  --guide-color-success-light: #B5DBB7;
+  --guide-color-success-muted: #40775b;
+  --guide-color-success-on-dark: #B8D5C0;
+  --guide-color-success-paper: #E4F1E8;
+  --guide-color-sun: #D9711F;
+  --guide-color-sun-alpha-0: rgba(217,113,31,0);
+  --guide-color-sun-alpha-06: rgba(217,113,31,.06);
+  --guide-color-sun-alpha-07: rgba(217,113,31,.07);
+  --guide-color-sun-alpha-08: rgba(217,113,31,0.08);
+  --guide-color-sun-alpha-1: rgba(217,113,31,0.1);
+  --guide-color-sun-alpha-14: rgba(217,113,31,.14);
+  --guide-color-sun-alpha-15: rgba(217,113,31,0.15);
+  --guide-color-sun-alpha-16: rgba(217,113,31,.16);
+  --guide-color-sun-alpha-28: rgba(217,113,31,.28);
+  --guide-color-sun-alpha-3: rgba(217,113,31,0.3);
+  --guide-color-sun-alpha-35: rgba(217,113,31,.35);
+  --guide-color-sun-alpha-5: rgba(217,113,31,0.5);
+  --guide-color-sun-alpha-55: rgba(217,113,31,.55);
+  --guide-color-sun-burnt: #C2620F;
+  --guide-color-sun-deep: #B85A16;
+  --guide-color-sun-flare: #F09A45;
+  --guide-color-sun-glow-alpha-16: rgba(217,169,78,0.16);
+  --guide-color-sun-glow-alpha-18: rgba(217,169,78,0.18);
+  --guide-color-sun-glow-alpha-2: rgba(217,169,78,0.2);
+  --guide-color-sun-glow-alpha-22: rgba(217,169,78,0.22);
+  --guide-color-sun-glow-alpha-3: rgba(217,169,78,0.3);
+  --guide-color-sun-glow-alpha-35: rgba(217,169,78,0.35);
+  --guide-color-sun-glow-alpha-4: rgba(217,169,78,0.4);
+  --guide-color-sun-glow-alpha-5: rgba(217,169,78,0.5);
+  --guide-color-sun-light: #E9873A;
+  --guide-color-sun-shadow: #A8540C;
+  --guide-color-teal-deep: #37655C;
+  --guide-color-teal-light: #A9D2C8;
+  --guide-color-teal-light-muted: #4B7E72;
+  --guide-color-teal-mid: #476B64;
+  --guide-color-teal-muted: #48605C;
+  --guide-color-teal-shadow: #34504C;
+  --guide-color-terminal-green: #5FB86A;
+  --guide-color-terminal-orange: #FFB86B;
+  --guide-color-terminal-red: #E5645A;
+  --guide-color-terminal-surface: #171a1d;
+  --guide-color-terminal-yellow: #E5B84B;
+  --guide-color-warm-black: #1C140E;
+  --guide-color-warm-border: #E4D9C8;
+  --guide-color-warm-border-light: #E9DDC6;
+  --guide-color-warm-error: #3A211C;
+  --guide-color-warm-ink-alpha-02: rgba(43,38,34,0.02);
+  --guide-color-warm-ink-alpha-025: rgba(43,38,34,0.025);
+  --guide-color-warm-ink-alpha-06: rgba(43,38,34,0.06);
+  --guide-color-warm-ink-alpha-22: rgba(43,38,34,0.22);
+  --guide-color-warm-ink-alpha-28: rgba(43,38,34,0.28);
+  --guide-color-warm-ink-soft: #3E362C;
+  --guide-color-warm-muted: #3A342A;
+  --guide-color-warm-muted-border: #BCB0A0;
+  --guide-color-warm-muted-light: #C9BCA8;
+  --guide-color-warm-muted-raised: #4A4235;
+  --guide-color-warm-panel: #322C25;
+  --guide-color-warm-paper: #EFE4CC;
+  --guide-color-warm-paper-highlight: #FFF6EA;
+  --guide-color-warm-paper-layer: #F0E6D8;
+  --guide-color-warm-paper-soft: #F5EDE0;
+  --guide-color-warm-success: #263A28;
+  --guide-color-warm-surface: #1C1815;
+  --guide-color-warning-ink: #8A6410;
+  --guide-color-warning-paper: #FDF0CE;
+  --guide-color-white: #FFFFFF;
+  --guide-color-white-alpha-04: rgba(255,255,255,0.04);
+  --guide-color-white-alpha-07: rgba(255,255,255,0.07);
+  --guide-color-white-alpha-09: rgba(255,255,255,.09);
+  --guide-color-white-alpha-136-of-255: #fff8;
+  --guide-color-white-alpha-2: rgba(255,255,255,.2);
+  --guide-color-white-alpha-35: rgba(255,255,255,.35);
+  --guide-color-white-alpha-4: rgba(255,255,255,.4);
+  --guide-color-white-alpha-5: rgba(255,255,255,0.5);
+  --guide-color-white-alpha-55: rgba(255,255,255,0.55);
+  --guide-color-white-alpha-7: rgba(255,255,255,.7);
+  --guide-color-white-alpha-95: rgba(255, 255, 255, .95);
+}
+</style>
+<!-- palette:end -->
+<style id="guide-fonts">
+/* Local font assets: the page makes no font requests to external services. */
+
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/assets/fonts/spectral-300.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/spectral-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Unbounded';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/unbounded-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/assets/fonts/jetbrains-mono-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/jetbrains-mono-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fonts/spectral-600-cyrillic.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fonts/spectral-600-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fonts/spectral-600-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<!-- critical:fonts:end -->
+  <link rel="stylesheet" href="article.css">
+  <link rel="stylesheet" href="../../assets/article-sharing.css">
+<style id="guide-quality">
+/* Контраст компонентов и клавиатурный фокус, без изменения бумажной палитры */
+:root { --accent: #FF7A4D; --quality-muted: #596760; --quality-focus: #102F30 }
+html[data-theme="dark"] { --quality-muted: #B8C3BE; --quality-focus: #F8F7F2 }
+.kind-instr, .soon { color: var(--guide-color-muted-strong) }
+.howto-num { color: var(--guide-color-forest) }
+.cta-button, .cta-button:hover, .cta-button:active { color: var(--guide-color-black) }
+.search-go { color: var(--guide-color-forest) }
+.search-go:hover { color: var(--guide-color-forest) }
+.guide-link.kod-hit::after { color: var(--guide-color-brand-ink) }
+.next-read p.next-sub, .next-read .why, .related-plaque .why, .cost-table-total td span { color: var(--quality-muted) }
+.check li.ok { color: var(--quality-muted) }
+html .privacy-footer a, html .privacy-footer button { color: var(--quality-muted) }
+.shot .zoom:hover, .shot .zoom:active { color: var(--guide-color-forest) }
+html[data-theme="dark"] .masthead { background: var(--paper) }
+html[data-theme="dark"] .shot .zoom { background: var(--guide-color-forest); color: var(--guide-color-paper) }
+html[data-theme="dark"] .shot .zoom:hover, html[data-theme="dark"] .shot .zoom:active { background: var(--guide-color-brand); color: var(--guide-color-forest) }
+html[data-theme="dark"] .toc a span, html[data-theme="dark"] .mobile-toc a span { color: inherit !important }
+html[data-theme="dark"] .toc a, html[data-theme="dark"] .mobile-toc a { color: var(--guide-color-muted-on-dark) }
+html[data-theme="dark"] .toc a.active, html[data-theme="dark"] .mobile-toc a.active { color: var(--guide-color-brand-on-dark) }
+html[data-theme="dark"] .jump { color: var(--guide-color-brand-on-dark) }
+html[data-theme="dark"] .sources a, html[data-theme="dark"] .seo-related a,
+html[data-theme="dark"] nav[aria-label="Хлебные крошки"] a { color: var(--guide-color-mint-on-dark) }
+html[data-theme="dark"] .cost-table thead th { color: var(--guide-color-paper) }
+html[data-theme="dark"] .cost-table tbody th { color: var(--guide-color-forest) }
+html[data-theme="dark"] .cost-table .cost-table-total th { background: var(--sage-note); color: var(--heading, var(--guide-color-mint-paper)) }
+html[data-theme="dark"] .plan-free { color: var(--guide-color-success-on-dark) }
+html[data-theme="dark"] .quick-link, html[data-theme="dark"] .quick-link:hover { background: var(--guide-color-forest-hover); color: var(--guide-color-white) }
+html[data-theme="dark"] .help-banner { background: var(--guide-color-forest) }
+.help-demo .who { opacity: 1 }
+.help-banner .copy-button:hover { color: var(--guide-color-paper) }
+.help-banner :is(a,button):focus-visible { outline-color: var(--guide-color-paper) }
+.say .copy, .say .copy:hover, .say .copy:active, .tag { background: var(--guide-color-brand); color: var(--guide-color-forest) }
+.copy.done { color: var(--guide-color-forest); background: var(--guide-color-success-on-dark) }
+html[data-theme="dark"] .toc a::before { opacity: 1 }
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline: 3px solid var(--quality-focus); outline-offset: 3px;
+}
+/* Фокус также показывает кнопку увеличения, которая скрыта до наведения */
+.shot .zoom:focus-visible { opacity: 1 }
+
+/* Контраст отдельных состояний: прозрачная copy-кнопка сохраняет исходный светлый текст */
+.prompt .copy.press-button:hover { color: var(--guide-color-white) }
+.prompt .copy.press-button:active { color: var(--guide-color-black) }
+.num, .lepestok .num { color: var(--guide-color-forest) }
+.jump:hover { color: var(--guide-color-brand-ink) }
+.shot .zoom:active { background: var(--guide-color-brand); color: var(--guide-color-forest) }
+/* Постоянно тёмные блоки сохраняют светлый фокус и в светлой теме */
+:is(.cover,.cta,.code-card,.prompt-box,.prompt-block,.prompt-card,.prompt,.say,.help-banner,.viewer,.image-viewer) :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline-color: var(--guide-color-paper);
+}
+
+/* Эти help-компоненты содержат оранжевые copy-кнопки, в отличие от зелёной общей кнопки */
+.help-banner .prompt-box .copy-button:hover, #pamyatka .help-banner .copy-button:hover { color: var(--guide-color-forest) }
+#pamyatka .help-banner :focus-visible { outline-color: var(--quality-focus) }
+.service-snippets .shot .zoom:focus-visible { outline-color: var(--guide-color-forest) }
+/* В этих четырёх шаблонах промпта фон использует светлый emerald-токен тёмной темы */
+html[data-theme="dark"] .copy-button[data-copy-target="instructions-template"]:focus-visible,
+html[data-theme="dark"] .copy-button[data-copy-target="chatgpt-memory-prompt"]:focus-visible,
+html[data-theme="dark"] .copy-button[data-copy-target="search-chats-prompt"]:focus-visible,
+html[data-theme="dark"] .copy-button[data-copy-target="project-instructions"]:focus-visible { outline-color: var(--guide-color-forest) }
+
+/* Подписи маркеров и крупный акцент заголовка, отмеченные axe для ручной проверки */
+.marker, .shot-outline::before { color: var(--guide-color-forest) }
+h1.intro-title .accent { color: var(--guide-color-forest) }
+/* Исходный декоративный градиент солнца сохраняется при исправлении цвета кнопок */
+.sun-core, .sun-rays, .visual-sun-bg span, .intro .eyebrow::before { --accent: #D9711F }
+
+/* The contents list is its own scroll area, never a proxy for the article. */
+.toc {
+  box-sizing: border-box;
+  max-height: calc(100vh - 104px - var(--cookie-height, 0px)) !important;
+  max-height: calc(100dvh - 104px - var(--cookie-height, 0px)) !important;
+  min-height: 0;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.toc::-webkit-scrollbar { width: 12px }
+.toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
+.toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
+</style>
+  <script src="article.js" defer></script>
+<!-- privacy:head:start -->
+<!-- critical:privacy-style:start -->
+<style id="guide-privacy-style">
+/* Shared UI font token uses the site's existing system font stack. */
+:root { --guide-font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif }
+/* Высота плашки измеряется: последний текст и подвал можно прокрутить выше неё */
+body { padding-bottom: var(--cookie-height, 0px) }
+html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
+.cookie-banner[hidden] { display: none }
+.cookie-banner {
+  position: fixed; inset: auto 0 0; z-index: 40;
+  max-height: 45dvh; overflow-y: auto;
+  background: var(--paper, var(--guide-color-paper)); color: var(--ink, var(--guide-color-ink));
+  border-top: 1px solid var(--line, var(--guide-color-paper-border));
+  padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -4px 18px var(--guide-color-forest-alpha-08);
+  font: 400 14px/1.45 var(--guide-font-ui);
+}
+.cookie-inner { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; gap: 20px }
+.cookie-banner p { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere }
+.cookie-banner a { color: var(--emerald-mid, var(--guide-color-forest-hover)); text-decoration: underline; text-underline-offset: 3px }
+.cookie-actions { display: flex; flex-wrap: wrap; gap: 10px; flex-shrink: 0 }
+.cookie-actions button {
+  flex: 1 1 0; width: 124px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--line, var(--guide-color-paper-border));
+  border-radius: 10px; background: var(--paper-2, var(--guide-color-paper-layer)); color: var(--ink, var(--guide-color-ink));
+  font: 600 14px/1.2 var(--guide-font-ui); cursor: pointer;
+}
+#cookie-accept { background: var(--guide-color-brand); color: var(--guide-color-forest); border-color: var(--guide-color-brand) }
+#cookie-decline { background: var(--guide-color-slate-paper); color: var(--guide-color-forest); border-color: var(--guide-color-slate-paper) }
+.cookie-actions button:hover { border-color: var(--accent-dark, var(--guide-color-brand-ink)) }
+.cookie-banner button:focus-visible, .privacy-footer button:focus-visible, .cookie-banner a:focus-visible {
+  outline: 3px solid var(--accent-dark, var(--guide-color-brand-ink)); outline-offset: 3px;
+}
+.privacy-footer { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 12px; align-items: baseline }
+.privacy-footer a, .privacy-footer button {
+  color: var(--muted, var(--guide-color-muted)); font: 500 13px/1.5 var(--guide-font-ui);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.privacy-footer button { padding: 0; border: 0; background: var(--guide-color-transparent); cursor: pointer }
+@media (max-width: 600px) {
+  .cookie-banner { padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px)); font-size: 13px }
+  .cookie-inner { flex-direction: column; align-items: stretch; gap: 10px }
+  .cookie-actions button { flex: 1 }
+}
+@media print { .cookie-banner, [data-cookie-settings] { display: none } body { padding-bottom: 0 } }
+.privacy-site-footer { max-width: 1160px; margin: 30px auto 0; padding: 18px 20px 32px; border-top: 1px solid var(--line, var(--guide-color-paper-border)) }
+</style>
+<!-- critical:privacy-style:end -->
+<script defer src="/assets/privacy.js"></script>
+<!-- privacy:head:end -->
+<!-- seo:canonical:start -->
+<link rel="canonical" href="https://pronovoe.com/claude-ai/12-idey-dlya-kloda/">
+<!-- seo:canonical:end -->
+<!-- seo:schema:start -->
+<script type="application/ld+json" id="seo-schema">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://pronovoe.com/claude-ai/12-idey-dlya-kloda/#article",
+      "headline": "12 идей для Клода: готовые промпты для обычного чата",
+      "mainEntityOfPage": "https://pronovoe.com/claude-ai/12-idey-dlya-kloda/",
+      "inLanguage": "ru",
+      "author": {
+        "@type": "Person",
+        "name": "Жанна Слепова",
+        "url": "https://pronovoe.com/#about"
+      },
+      "dateModified": "2026-12-24",
+      "description": "12 готовых промптов для обычного чата Клода на модели Opus 5.6: от проверки договора и 3D-комнаты до финансового дашборда и плана на год."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://pronovoe.com/claude-ai/12-idey-dlya-kloda/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Инструкции по нейросетям",
+          "item": "https://pronovoe.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "12 идей для Клода: готовые промпты для обычного чата",
+          "item": "https://pronovoe.com/claude-ai/12-idey-dlya-kloda/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://pronovoe.com/claude-ai/12-idey-dlya-kloda/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Нужно ли ставить скиллы или Claude Code для этих промптов?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Все 12 промптов написаны под обычный чат Клода в браузере или приложении. Ни дополнительные модули, ни консольный режим Claude Code не требуются."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Работают ли эти промпты на бесплатном тарифе Клода?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, все 12 промптов работают и на бесплатном тарифе в обычном чате claude.ai. Отличается только доступный лимит сообщений и выбор старшей модели Opus 5.6, которая открыта на платных планах."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что делать, если Клод не открыл интерактивное окно для 3D-комнаты или дашборда?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Открой настройки профиля Клода в разделе Settings - Capabilities (Настройки - Возможности) и один раз проверь, что включён переключатель Artifacts. После этого отправь промпт ещё раз или допиши в ответ: «Оформи это в окне Artifacts»."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Безопасно ли загружать банковскую выписку или договор?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Перед загрузкой лучше замазать ФИО, номер карты, адрес и паспортные данные: для анализа рисков и поиска подписок Клоду нужны только суммы, названия сервисов и текст условий."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Подойдут ли эти промпты для модели Sonnet или другой нейросети?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Все 12 промптов работают на любой модели Клода, включая Sonnet, а текстовые и табличные задачи легко переносятся в ChatGPT или Gemini. Только интерактивные окна 3D-комнаты, дашборда и мини-курса удобнее всего открываются в Artifacts внутри Клода."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- seo:schema:end -->
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="https://pronovoe.com/">Инструкции по нейросетям</a>
+      <span class="masthead-current">12 идей для Клода</span>
+      <div class="header-controls">
+        <button class="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false">◐</button>
+      </div>
+    </div>
+    <span class="reading-progress" aria-hidden="true"></span>
+  </header>
+  <div class="page-shell">
+    <nav class="toc" aria-label="Содержание статьи">
+      <p>В статье</p>
+      <a href="#how">Как пользоваться промптами</a>
+      <a href="#quick">Быстрые дела за 15 минут</a>
+      <a class="toc-sub" href="#p1">1. Проверка договора</a>
+      <a class="toc-sub" href="#p2">2. Забытые подписки</a>
+      <a class="toc-sub" href="#p3">3. Чеки в таблицу</a>
+      <a class="toc-sub" href="#p4">4. Правка резюме</a>
+      <a href="#visual">Дизайн, 3D и наглядные материалы</a>
+      <a class="toc-sub" href="#p5">5. 3D-планировка комнаты</a>
+      <a class="toc-sub" href="#p6">6. Афиша для события</a>
+      <a class="toc-sub" href="#p7">7. Финансовый дашборд 2027</a>
+      <a href="#work">Порядок в работе и обучение</a>
+      <a class="toc-sub" href="#p8">8. Разбор почты</a>
+      <a class="toc-sub" href="#p9">9. Недельная рутина</a>
+      <a class="toc-sub" href="#p10">10. Интерактивный мини-курс</a>
+      <a href="#plan2027">Планы на 2027 год и главная задача</a>
+      <a class="toc-sub" href="#p11">11. Отложенная задача</a>
+      <a class="toc-sub" href="#p12">12. План на 2027 год</a>
+      <a href="#summary">Все 12 задач в одной таблице</a>
+      <a href="#faq">Частые вопросы</a>
+      <a href="#next">Дальше по теме</a>
+    </nav>
+    <main>
+      <article>
+        <header class="article-intro">
+          <figure class="cover cover-v2">
+            <img src="assets/oblozhka.webp" srcset="assets/oblozhka-480.webp 480w, assets/oblozhka-960.webp 960w, assets/oblozhka.webp 1600w" sizes="(max-width: 860px) calc(100vw - 36px), 720px" width="1600" height="840" alt="12 практических идей для обычного чата Клода на модели Opus 5.6" fetchpriority="high">
+            <figcaption>Все 12 промптов работают в обычном чате Клода без установки дополнений и командной строки.</figcaption>
+          </figure>
+          <h1 class="article-standard-h1">12 идей для Клода: готовые промпты для обычного чата</h1>
+<p class="uroven-metka green" style="display:inline-block;margin:16px 0 0;padding:5px 12px;border-radius:999px;background:var(--guide-color-success-paper);color:var(--guide-color-success-ink);font:700 13px/1.3 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Arial,sans-serif">Начальный уровень</p>
+          <p class="lead">В обычном чате Клода можно не только переписываться, но и проверять договоры, собирать 3D-макеты, дашборды и мини-курсы. Ниже собраны 12 готовых промптов на модели Opus 5.6: выбираешь задачу, подставляешь свои данные и получаешь рабочий результат без установки скиллов (дополнительных модулей) и кода.</p>
+        </header>
+        <details class="mobile-toc">
+          <summary>Содержание статьи</summary>
+          <nav aria-label="Содержание на телефоне">
+            <a href="#how">Как пользоваться промптами</a>
+            <a href="#quick">Быстрые дела за 15 минут</a>
+            <a class="toc-sub" href="#p1">1. Проверка договора</a>
+            <a class="toc-sub" href="#p2">2. Забытые подписки</a>
+            <a class="toc-sub" href="#p3">3. Чеки в таблицу</a>
+            <a class="toc-sub" href="#p4">4. Правка резюме</a>
+            <a href="#visual">Дизайн, 3D и наглядные материалы</a>
+            <a class="toc-sub" href="#p5">5. 3D-планировка комнаты</a>
+            <a class="toc-sub" href="#p6">6. Афиша для события</a>
+            <a class="toc-sub" href="#p7">7. Финансовый дашборд 2027</a>
+            <a href="#work">Порядок в работе и обучение</a>
+            <a class="toc-sub" href="#p8">8. Разбор почты</a>
+            <a class="toc-sub" href="#p9">9. Недельная рутина</a>
+            <a class="toc-sub" href="#p10">10. Интерактивный мини-курс</a>
+            <a href="#plan2027">Планы на 2027 год и главная задача</a>
+            <a class="toc-sub" href="#p11">11. Отложенная задача</a>
+            <a class="toc-sub" href="#p12">12. План на 2027 год</a>
+            <a href="#summary">Все 12 задач в одной таблице</a>
+            <a href="#faq">Частые вопросы</a>
+            <a href="#next">Дальше по теме</a>
+          </nav>
+        </details>
+
+        <section id="how">
+          <h2>Как пользоваться промптами</h2>
+          <p>Открой обычный чат Клода на сайте <code>claude.ai</code> или в приложении на телефоне и компьютере, затем выбери модель <strong>Opus 5.6</strong> в выпадающем списке внизу поля ввода. Никаких скиллов (дополнительных пакетов инструкций), плагинов или терминала ставить не нужно: для 3D-макетов, афиш и дашбордов Клод сам откроет окно предпросмотра <strong>Artifacts</strong> (интерактивная панель справа от чата, где результат можно кликать и сохранить кнопкой загрузки в верхнем углу окна).</p>
+          <p>Одиннадцать из двенадцати задач работают в обычном чате сразу через загрузку файла или вставку текста. Только для разбора почты (задача №8) можно один раз подключить интеграцию Gmail в настройках Клода (<a href="https://pronovoe.com/claude-ai/podklyuchit-gmail-drive-calendar/">подробная инструкция по подключению</a>), но промпт сработает и без неё, если скопировать список писем текстом. Ниже приведены готовые шаблоны запросов, а строка «Ожидаемый результат» показывает формат ответа, который просит промпт.</p>
+          <div class="warn-card">
+            <p><strong>Важно перед стартом:</strong> персиковым цветом в карточках выделено то, что заменяешь своими данными. Для интерактивных страниц (3D-комната, афиша, дашборд и мини-курс) в настройках Клода должен быть включён режим Artifacts.</p>
+          </div>
+        </section>
+
+        <section id="quick">
+          <h2>Быстрые дела за 15 минут</h2>
+          <p>Четыре задачи, с которых проще всего начать: загружаешь готовый документ, фото чека или текст резюме и сразу получаешь понятный разбор без ручной рутины.</p>
+
+          <div class="cmd-item">
+            <h3 id="p1">1. Проверка договора на ошибки и скрытые риски</h3>
+            <p>Загружаешь PDF или фото договора, сметы либо счёта. Клод находит невыгодные пункты, скрытые штрафы и нестыковки в цифрах, а рядом предлагает формулировку для правки.</p>
+            <p class="result-line"><strong>Ожидаемый результат:</strong> вместо 12 страниц мелкого юридического текста - короткая таблица «пункт - в чём риск - как переписать».</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат Клода</span><button class="copy-button" type="button" data-copy="cmd-1">Скопировать</button></div>
+              <pre id="cmd-1" class="transfer-prompt">Проверь прикреплённый <span class="prompt-value">договор аренды квартиры / договор с подрядчиком</span> глазами моей стороны (<span class="prompt-value">арендатор / заказчик</span>). Найди скрытые штрафы, автопродление, размытые сроки, одностороннее изменение цены и арифметические ошибки. Выведи результат таблицей: пункт документа, в чём риск простыми словами и точная формулировка, на которую стоит его заменить.</pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3 id="p2">2. Поиск забытых платных подписок</h3>
+            <p>Скачиваешь банковскую выписку в PDF или CSV (табличный файл для Excel и Google Таблиц) за последние 2-3 месяца, предварительно замазав номер карты и ФИО, и прикрепляешь к сообщению. Клод вытаскивает все регулярные списания и считает годовую сумму.</p>
+            <p class="result-line"><strong>Ожидаемый результат:</strong> вместо сплошной простыни операций - список повторяющихся подписок с суммой за год и пометкой, что отключить первым.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат Клода</span><button class="copy-button" type="button" data-copy="cmd-2">Скопировать</button></div>
+              <pre id="cmd-2" class="transfer-prompt">Изучи прикреплённую выписку за <span class="prompt-value">последние 3 месяца</span>. Найди все регулярные и похожие на подписки списания. Для каждого сервиса укажи название, сумму за месяц, сумму за год и дату последнего списания. Отдельно посчитай общую сумму в год и отметь, какие сервисы дублируют друг друга по смыслу.</pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3 id="p3">3. Чеки и расходы в таблицу</h3>
+            <p>Прикрепляешь пачку фото бумажных чеков или скриншотов из банковского приложения. Клод считывает суммы, даты и категории и отдаёт готовую таблицу, которую легко перенести в Excel или Google Таблицы.</p>
+            <p class="result-line"><strong>Ожидаемый результат:</strong> вместо разрозненных фото в галерее - таблица трат по категориям с итогом и готовым блоком CSV.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат Клода</span><button class="copy-button" type="button" data-copy="cmd-3">Скопировать</button></div>
+              <pre id="cmd-3" class="transfer-prompt">Распознай все прикреплённые чеки и скриншоты покупок за <span class="prompt-value">декабрь</span>. Собери таблицу со столбцами: дата, магазин, позиция, категория (<span class="prompt-value">подарки, еда, дом, транспорт, прочее</span>), сумма в рублях. Внизу посчитай итог по каждой категории, общую сумму и дай короткий формат CSV, чтобы сразу вставить это в Google Таблицы.</pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3 id="p4">4. Жёсткая правка резюме или описания услуг</h3>
+            <p>Клод проходит текст «красной ручкой»: вычёркивает общие фразы вроде «ответственный и коммуникабельный» и переписывает каждый пункт через понятный результат в цифрах или действиях.</p>
+            <p class="result-line"><strong>Ожидаемый результат:</strong> вместо расплывчатого «занимаюсь продвижением» - конкретная формулировка про формат работы и результат для клиента.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат Клода</span><button class="copy-button" type="button" data-copy="cmd-4">Скопировать</button></div>
+              <pre id="cmd-4" class="transfer-prompt">Проведи жёсткую редактуру моего <span class="prompt-value">резюме / описания услуг для шапки профиля и сайта</span> под цель: <span class="prompt-value">получить заказы на дизайн карточек / перейти на позицию продакт-менеджера</span>. Выдели слабые и шаблонные фразы, объясни в одной строке, почему они не работают, и сразу дай переписанный вариант с акцентом на результат. Вот мой текущий текст: <span class="prompt-value">Занимаюсь оформлением соцсетей и сайтов 3 года, делаю красиво и в срок.</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <section id="visual">
+          <h2>Дизайн, 3D и наглядные материалы</h2>
+          <p>Здесь сильнее всего раскрывается модель Opus 5.6 и встроенное окно предпросмотра Artifacts: Клод собирает интерактивную страницу прямо внутри чата, а готовый макет можно скачать кнопкой загрузки или снять скриншотом.</p>
+
+          <div class="cmd-item">
+            <h3 id="p5">5. 3D-планировка комнаты и смета покупок</h3>
+            <p>Описываешь размеры комнаты, стиль и бюджет (можно прикрепить фото комнаты). Клод собирает интерактивный 3D-макет прямо в чате и прикладывает список мебели с примерными размерами и ценами.</p>
+            <p class="result-line"><strong>Ожидаемый результат:</strong> вместо догадок «влезет ли диван» - вращаемая 3D-схема комнаты и смета покупок в одном окне.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат Клода</span><button class="copy-button" type="button" data-copy="cmd-5">Скопировать</button></div>
+              <pre id="cmd-5" class="transfer-prompt">Собери в Artifacts интерактивную 3D-планировку моей комнаты размером <span class="prompt-value">4,2 на 3,4 метра, окно на короткой стене, дверь напротив</span>. Стиль: <span class="prompt-value">тёплый минимализм, светлые стены и дерево</span>. Бюджет на мебель: <span class="prompt-value">до 150 000 ₽</span>. Добавь кнопки вращения и переключения расстановки, а ниже выведи смету покупок с точными габаритами каждого предмета.</pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3 id="p6">6. Афиша или приглашение для события</h3>
+            <p>Подходит для мастер-класса, домашней вечеринки, семейного праздника или анонса эфира. Клод собирает постер в Artifacts с ровной сеткой и контрастным текстом, а цвет или шрифт легко поправить обычной фразой в ответ.</p>
+            <p class="result-line"><strong>Ожидаемый результат:</strong> вместо часа в конструкторе шаблонов - готовый макет афиши 9:16 или 4:5 за один запрос.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат Клода</span><button class="copy-button" type="button" data-copy="cmd-6">Скопировать</button></div>
+              <pre id="cmd-6" class="transfer-prompt">Сделай в Artifacts постер формата <span class="prompt-value">9:16 для сторис / 4:5 для поста</span> для события: <span class="prompt-value">Зимний маркет друзей, 27 декабря, 16:00-21:00, студия на Покровке</span>. Палитра: <span class="prompt-value">глубокий тёмно-синий, тёплый янтарный и молочный</span>. Текст должен легко читаться с телефона, без мелких декоративных шрифтов и лишнего визуального шума.</pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3 id="p7">7. Личный финансовый дашборд на 2027 год</h3>
+            <p>Вводишь примерные доходы, обязательные расходы и цели накоплений. Клод собирает наглядную страницу «2027 на одном экране» с ползунками, чтобы сразу видеть, как меняется остаток при росте дохода или сокращении трат.</p>
+            <p class="result-line"><strong>Ожидаемый результат:</strong> вместо разбросанных заметок в телефоне - интерактивный дашборд с графиком по месяцам и прогнозом подушки безопасности.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат Клода</span><button class="copy-button" type="button" data-copy="cmd-7">Скопировать</button></div>
+              <pre id="cmd-7" class="transfer-prompt">Собери в Artifacts интерактивный финансовый дашборд «2027 на одной странице» в рублях. Мои вводные: средний доход <span class="prompt-value">180 000 ₽ в месяц</span>, обязательные расходы <span class="prompt-value">110 000 ₽</span>, цель накоплений за год <span class="prompt-value">600 000 ₽ на поездку и подушку</span>. Добавь три карточки итогов сверху, столбчатый график доходов и расходов по месяцам и ползунки, чтобы менять доход и сразу видеть новый итог.</pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <section id="work">
+          <h2>Порядок в работе и обучение</h2>
+          <p>Три задачи, которые экономят время каждую неделю: разгрести накопившиеся письма, убрать повторяющиеся клики и быстро освоить новую тему с практикой.</p>
+
+          <div class="cmd-item">
+            <h3 id="p8">8. Разбор завала в почте</h3>
+            <p>Если подключена интеграция Gmail (делается один раз в настройках профиля Клода), он сам просматривает входящие. Если подключения нет, скопируй темы и отправителей последних 30-50 писем прямо в чат: Клод разложит их по срочности и напишет черновики коротких ответов.</p>
+            <p class="result-line"><strong>Ожидаемый результат:</strong> вместо хаоса из десятков непрочитанных писем - три стопки: «ответить сегодня», «отписаться», «перенести на следующую неделю».</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат Клода</span><button class="copy-button" type="button" data-copy="cmd-8">Скопировать</button></div>
+              <pre id="cmd-8" class="transfer-prompt">Разбери мои входящие письма <span class="prompt-value">за последние 7 дней (через подключённый Gmail или из списка ниже)</span> на 3 группы: 1) срочно ответить сегодня, 2) рассылки, от которых стоит отписаться, 3) перенести на следующую неделю. Для писем из первой группы сразу напиши короткие вежливые черновики ответов в 2-3 предложения. Список писем: <span class="prompt-value">1) Бухгалтерия - закрывающие документы до пятницы; 2) Магазин - сезонная распродажа; 3) Партнёр - созвон по запуску на следующей неделе.</span></pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3 id="p9">9. Автоматизация одной недельной рутины</h3>
+            <p>Описываешь задачу, которую повторяешь каждую неделю руками: отчёт клиенту, сбор новостей, подготовку таблицы или ответов на частые вопросы. Клод предлагает самый простой способ сократить её в три раза без программирования.</p>
+            <p class="result-line"><strong>Ожидаемый результат:</strong> вместо двух часов однообразных кликов каждую пятницу - готовый шаблон или мини-инструмент на 15 минут.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат Клода</span><button class="copy-button" type="button" data-copy="cmd-9">Скопировать</button></div>
+              <pre id="cmd-9" class="transfer-prompt">Каждую неделю я трачу <span class="prompt-value">2 часа</span> на рутину: <span class="prompt-value">собираю цифры из трёх таблиц и пишу короткий отчёт клиенту в Telegram</span>. Я не программист. Предложи 2 самых простых способа сократить эту работу до 15 минут: сначала через обычный чат Клода и готовый шаблон, затем через простое бесплатное приложение в Artifacts. Сразу собери первый рабочий вариант.</pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3 id="p10">10. Интерактивный мини-курс по любой теме</h3>
+            <p>Способ быстро разобраться в новой теме без скучных лекций. Клод строит в Artifacts курс из 7 коротких уроков с примерами и проверкой понимания после каждого шага.</p>
+            <p class="result-line"><strong>Ожидаемый результат:</strong> вместо десятка сохранённых закладок, которые никто не открывает - живой тренажёр с короткими тестами и разбором ошибок.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат Клода</span><button class="copy-button" type="button" data-copy="cmd-10">Скопировать</button></div>
+              <pre id="cmd-10" class="transfer-prompt">Собери в Artifacts интерактивный мини-курс по теме «<span class="prompt-value">Основы домашней выпечки на закваске / Базовый финансовый учёт для малого бизнеса</span>» для новичка. Разбей курс на <span class="prompt-value">7 коротких уроков по 5 минут</span>. В каждом уроке: простое объяснение без сложных терминов, один живой пример и мини-тест из 2 вопросов с мгновенной проверкой и объяснением правильного ответа.</pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <section id="plan2027">
+          <h2>Планы на 2027 год и главная задача</h2>
+          <p>Две глубокие задачи, которые удобно разобрать в спокойном темпе: закрыть дело, которое тянется месяцами, и собрать реалистичный план на год без выгорания.</p>
+
+          <div class="cmd-item">
+            <h3 id="p11">11. Закрыть главную отложенную задачу</h3>
+            <p>Называешь одну большую задачу, которую давно откладываешь (переезд, запуск сайта, разбор архива, смена тарифов). Клод снимает страх чистого листа: делит дело на три коротких шага и сразу делает черновик первого шага.</p>
+            <p class="result-line"><strong>Ожидаемый результат:</strong> вместо тяжёлой строчки «сделать наконец сайт» в списке дел - готовый первый экран и план на два вечера.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат Клода</span><button class="copy-button" type="button" data-copy="cmd-11">Скопировать</button></div>
+              <pre id="cmd-11" class="transfer-prompt">Я давно откладываю большую задачу: <span class="prompt-value">обновить продуктовую линейку и переписать страницу услуг</span>. Свободного времени на неё - <span class="prompt-value">два вечера по часу</span>. Разбей её на 3 понятных шага без лишней теории, назови самый простой первый шаг на 15 минут и сразу подготовь черновик для этого первого шага. Если не хватает вводных, сначала задай мне ровно 3 коротких вопроса.</pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="cmd-item">
+            <h3 id="p12">12. План на 2027 год через короткое интервью</h3>
+            <p>Вместо того чтобы придумывать абстрактные цели с потолка, Клод задаёт по одному точному вопросу про итоги 2026 года, твои силы, деньги и ограничения, а в конце собирает план по кварталам.</p>
+            <p class="result-line"><strong>Ожидаемый результат:</strong> вместо списка из 20 несбыточных желаний - 3 главные цели на год, понятные шаги на январь и список того, от чего отказаться.</p>
+            <div class="code-card">
+              <div class="prompt-head"><span>Вставь в чат Клода</span><button class="copy-button" type="button" data-copy="cmd-12">Скопировать</button></div>
+              <pre id="cmd-12" class="transfer-prompt">Помоги мне собрать реалистичный план на 2027 год в формате короткого интервью. Задавай по одному вопросу за раз (всего 8 вопросов): про главные победы и усталость 2026 года, мои <span class="prompt-value">рабочие и личные приоритеты</span>, финансовую цель и ограничения по времени. После последнего ответа собери план на одной странице: 3 главные цели, план на первый квартал и список дел, которые лучше не брать в новый год.</pre>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <section id="summary">
+          <h2>Все 12 задач в одной таблице</h2>
+          <p>Краткая шпаргалка по всем двенадцати идеям: видно, что подать на вход и какой результат получится в обычном чате.</p>
+          <div class="cmd-table-wrap">
+            <table class="cmd-table">
+              <thead>
+                <tr>
+                  <th>№</th>
+                  <th>Задача</th>
+                  <th>Что на входе</th>
+                  <th>Результат</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>Проверка договора</td><td>PDF или фото документа</td><td>Таблица рисков и готовые правки</td></tr>
+                <tr><td>2</td><td>Забытые подписки</td><td>Выписка за 2-3 месяца</td><td>Список подписок и годовая сумма</td></tr>
+                <tr><td>3</td><td>Чеки в таблицу</td><td>Фото чеков или скрины</td><td>Таблица трат по категориям + CSV</td></tr>
+                <tr><td>4</td><td>Правка резюме</td><td>Текст резюме или услуг</td><td>Разбор слабых мест и сильная версия</td></tr>
+                <tr><td>5</td><td>3D-комната и смета</td><td>Размеры, стиль, бюджет</td><td>Интерактивный 3D-макет + смета</td></tr>
+                <tr><td>6</td><td>Афиша для события</td><td>Название, дата, цвета</td><td>Готовый постер 9:16 или 4:5</td></tr>
+                <tr><td>7</td><td>Дашборд на 2027</td><td>Доход, расходы, цель</td><td>Интерактивная страница с графиками</td></tr>
+                <tr><td>8</td><td>Разбор почты</td><td>Gmail или список писем</td><td>3 стопки писем + черновики ответов</td></tr>
+                <tr><td>9</td><td>Недельная рутина</td><td>Описание регулярного дела</td><td>Шаблон или мини-инструмент на 15 мин</td></tr>
+                <tr><td>10</td><td>Мини-курс по теме</td><td>Тема и уровень</td><td>7 уроков с примерами и тестами</td></tr>
+                <tr><td>11</td><td>Отложенная задача</td><td>Суть дела и время</td><td>План из 3 шагов + черновик первого</td></tr>
+                <tr><td>12</td><td>План на 2027 год</td><td>Ответы на 8 вопросов</td><td>3 цели, план на квартал и стоп-лист</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="faq">
+          <h2>Частые вопросы</h2>
+          <details class="faq-item"><summary>Нужно ли ставить скиллы или Claude Code для этих промптов?</summary><p>Нет. Все 12 промптов написаны под обычный чат Клода в браузере или приложении. Ни дополнительные модули, ни консольный режим Claude Code не требуются.</p></details>
+          <details class="faq-item"><summary>Работают ли эти промпты на бесплатном тарифе Клода?</summary><p>Да, все 12 промптов работают и на бесплатном тарифе в обычном чате claude.ai. Отличается только доступный лимит сообщений и выбор старшей модели Opus 5.6, которая открыта на платных планах.</p></details>
+          <details class="faq-item"><summary>Что делать, если Клод не открыл интерактивное окно для 3D-комнаты или дашборда?</summary><p>Открой настройки профиля Клода в разделе Settings - Capabilities (Настройки - Возможности) и один раз проверь, что включён переключатель Artifacts. После этого отправь промпт ещё раз или допиши в ответ: «Оформи это в окне Artifacts».</p></details>
+          <details class="faq-item"><summary>Безопасно ли загружать банковскую выписку или договор?</summary><p>Перед загрузкой лучше замазать ФИО, номер карты, адрес и паспортные данные: для анализа рисков и поиска подписок Клоду нужны только суммы, названия сервисов и текст условий.</p></details>
+          <details class="faq-item"><summary>Подойдут ли эти промпты для модели Sonnet или другой нейросети?</summary><p>Да. Все 12 промптов работают на любой модели Клода, включая Sonnet, а текстовые и табличные задачи легко переносятся в ChatGPT или Gemini. Только интерактивные окна 3D-комнаты, дашборда и мини-курса удобнее всего открываются в Artifacts внутри Клода.</p></details>
+        </section>
+
+        <section id="next" class="next-read">
+          <h2>Дальше по теме</h2>
+          <p class="next-sub">Что логично прочитать следующим.</p>
+          <div class="related-cards">
+            <a class="related-card" href="https://pronovoe.com/claude-ai/artefakty-v-claude/"><span class="title">Артефакты в Claude</span><span class="why">Как устроено интерактивное окно предпросмотра и как сохранять готовые макеты.</span></a>
+            <a class="related-card" href="https://pronovoe.com/claude-ai/podklyuchit-gmail-drive-calendar/"><span class="title">Подключить Gmail, Drive и Calendar</span><span class="why">Пошаговая настройка интеграции с почтой для разбора входящих писем.</span></a>
+            <a class="related-card" href="https://pronovoe.com/claude-ai/15-zadach-claude-code-codex/"><span class="title">15 задач для Claude Code и Codex</span><span class="why">Практические сценарии, которые удобно отдавать ИИ-агенту целиком.</span></a>
+          </div>
+        </section>
+        <div class="share-row"><span class="eyebrow">Поделиться</span><a class="share-btn" href="https://t.me/share/url?url=https%3A%2F%2Fpronovoe.com%2Fclaude-ai%2F12-idey-dlya-kloda%2F&amp;text=12%20%D0%B8%D0%B4%D0%B5%D0%B9%20%D0%B4%D0%BB%D1%8F%20%D0%9A%D0%BB%D0%BE%D0%B4%D0%B0%3A%20%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%BF%D1%80%D0%BE%D0%BC%D0%BF%D1%82%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D0%B1%D1%8B%D1%87%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%87%D0%B0%D1%82%D0%B0" target="_blank" rel="noopener noreferrer">Telegram</a><a class="share-btn" href="https://wa.me/?text=12%20%D0%B8%D0%B4%D0%B5%D0%B9%20%D0%B4%D0%BB%D1%8F%20%D0%9A%D0%BB%D0%BE%D0%B4%D0%B0%3A%20%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%BF%D1%80%D0%BE%D0%BC%D0%BF%D1%82%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D0%B1%D1%8B%D1%87%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%87%D0%B0%D1%82%D0%B0%20https%3A%2F%2Fpronovoe.com%2Fclaude-ai%2F12-idey-dlya-kloda%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="share-btn" href="https://vk.com/share.php?url=https%3A%2F%2Fpronovoe.com%2Fclaude-ai%2F12-idey-dlya-kloda%2F&amp;title=12%20%D0%B8%D0%B4%D0%B5%D0%B9%20%D0%B4%D0%BB%D1%8F%20%D0%9A%D0%BB%D0%BE%D0%B4%D0%B0%3A%20%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%BF%D1%80%D0%BE%D0%BC%D0%BF%D1%82%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D0%B1%D1%8B%D1%87%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%87%D0%B0%D1%82%D0%B0" target="_blank" rel="noopener noreferrer">VK</a></div>
+      </article>
+    </main>
+    <aside class="related-plaque" aria-label="Связанная статья">
+      <p class="plaque-label">По теме</p>
+      <p><a href="https://pronovoe.com/claude-ai/artefakty-v-claude/">Артефакты в Claude <span aria-hidden="true">→</span></a></p>
+    </aside>
+  </div>
+  <footer class="privacy-site-footer">
+<!-- privacy:footer:start -->
+<div class="privacy-footer"><a href="/politika/">Политика данных</a><button type="button" data-cookie-settings>Настройки аналитики</button></div>
+<!-- privacy:footer:end -->
+</footer>
+<!-- privacy:banner:start -->
+<aside class="cookie-banner" id="cookie-banner" aria-label="Выбор аналитики" hidden>
+  <div class="cookie-inner">
+    <p id="cookie-description">Мы используем cookie и Яндекс Метрику, чтобы понимать, какие статьи и темы вам интересны, и делать новые полезнее. Нажимая «Принять», вы соглашаетесь на их обработку. <a href="/politika/">Подробнее</a></p>
+    <div class="cookie-actions">
+      <button type="button" id="cookie-accept" aria-describedby="cookie-description">Принять</button>
+      <button type="button" id="cookie-decline" aria-describedby="cookie-description">Отказаться</button>
+    </div>
+  </div>
+</aside>
+<!-- privacy:banner:end -->
+<!-- pageviews:start -->
+<script>
+(function () {
+  function loadPageviews() {
+    if (document.getElementById('pageviews-script')) return;
+    var script = document.createElement('script');
+    script.id = 'pageviews-script';
+    script.async = true;
+    script.referrerPolicy = 'no-referrer';
+    script.src = '/assets/pageviews.js';
+    document.head.appendChild(script);
+  }
+  if (document.readyState === 'complete') window.setTimeout(loadPageviews, 0);
+  else window.addEventListener('load', loadPageviews, { once: true });
+}());
+</script>
+<!-- pageviews:end -->
+</body>
+</html>
