@@ -120,7 +120,7 @@ if (readingProgress) {
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
     const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
     readingProgress.style.setProperty('--read-progress', progress);
-    const active = sections.findLast(section => section.getBoundingClientRect().top <= 110);
+    const active = sections.findLast(section => section.getBoundingClientRect().top <= 110) ?? sections[0];
     for (const link of links) {
       if (active && link.hash === `#${active.id}`) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');

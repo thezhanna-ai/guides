@@ -284,6 +284,7 @@
 <!-- critical:fonts:end -->
   <link rel="stylesheet" href="article.css">
   <link rel="stylesheet" href="../../assets/article-sharing.css">
+<!-- quality:start -->
 <style id="guide-quality">
 /* Контраст компонентов и клавиатурный фокус, без изменения бумажной палитры */
 :root { --accent: #FF7A4D; --quality-muted: #596760; --quality-focus: #102F30 }
@@ -366,6 +367,7 @@ h1.intro-title .accent { color: var(--guide-color-forest) }
 .toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
 .toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
+<!-- quality:end -->
   <script src="article.js" defer></script>
 <!-- privacy:head:start -->
 <!-- critical:privacy-style:start -->
@@ -510,17 +512,24 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
 <body>
   <header class="masthead">
     <div class="masthead-inner">
-      <a class="brand" href="https://pronovoe.com/">Инструкции по нейросетям</a>
-      <span class="masthead-current">Команды ChatGPT</span>
-      <div class="header-controls">
-        <button class="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false">◐</button>
+      <div class="brand-group">
+        <a class="brand" href="https://pronovoe.com/">Инструкции по нейросетям</a>
+      </div>
+      <div class="header-actions">
+        <div class="handout-title">Команды ChatGPT</div>
+        <div class="header-controls">
+          <button class="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false" title="Переключить тему">
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+          </button>
+        </div>
       </div>
     </div>
     <span class="reading-progress" aria-hidden="true"></span>
   </header>
   <div class="page-shell">
     <nav class="toc" aria-label="Содержание статьи" tabindex="0">
-      <p>В статье</p>
+      <p class="toc-label">Содержание</p>
       <a href="#how">Как работают команды через /</a>
       <a href="#ideas">Проверить идею и принять решение</a>
       <a href="#explain">Понять сложное и выжать суть</a>
@@ -533,6 +542,7 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
     <main>
       <article>
         <header class="article-intro">
+          <p class="eyebrow">Быстрые команды для повседневных задач</p>
           <figure class="cover cover-v2">
             <img src="assets/oblozhka.webp" srcset="assets/oblozhka-480.webp 480w, assets/oblozhka-960.webp 960w, assets/oblozhka.webp 1600w" sizes="(max-width: 860px) calc(100vw - 36px), 720px" width="1600" height="840" alt="Ноутбук на тёплом рабочем столе с открытым полем ввода и символом слэша" fetchpriority="high">
             <figcaption>20 команд через слэш с примерами и общей таблицей.</figcaption>
@@ -847,7 +857,8 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
     </main>
     <aside class="related-plaque" aria-label="Связанная статья">
       <p class="plaque-label">По теме</p>
-      <p><a href="https://pronovoe.com/claude-ai/5-komand-dlya-claude/">5 команд для Claude <span aria-hidden="true">→</span></a></p>
+      <h2>Если работаешь ещё и в Claude</h2>
+      <p><a href="https://pronovoe.com/claude-ai/5-komand-dlya-claude/">5 команд для Claude</a></p>
     </aside>
   </div>
 <footer class="privacy-site-footer">

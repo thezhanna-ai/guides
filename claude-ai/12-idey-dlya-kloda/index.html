@@ -284,6 +284,7 @@
 <!-- critical:fonts:end -->
   <link rel="stylesheet" href="article.css">
   <link rel="stylesheet" href="../../assets/article-sharing.css">
+<!-- quality:start -->
 <style id="guide-quality">
 /* Контраст компонентов и клавиатурный фокус, без изменения бумажной палитры */
 :root { --accent: #FF7A4D; --quality-muted: #596760; --quality-focus: #102F30 }
@@ -366,6 +367,7 @@ h1.intro-title .accent { color: var(--guide-color-forest) }
 .toc::-webkit-scrollbar-track { background: var(--line); border-radius: 6px }
 .toc::-webkit-scrollbar-thumb { background: var(--muted); border: 2px solid var(--line); border-radius: 6px }
 </style>
+<!-- quality:end -->
   <script src="article.js" defer></script>
 <!-- privacy:head:start -->
 <!-- critical:privacy-style:start -->
@@ -436,8 +438,7 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
         "name": "Жанна Слепова",
         "url": "https://pronovoe.com/#about"
       },
-      "dateModified": "2026-12-24",
-      "description": "12 готовых промптов для обычного чата Клода на модели Opus 5.6: от проверки договора и 3D-комнаты до финансового дашборда и плана на год."
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "BreadcrumbList",
@@ -511,17 +512,24 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
 <body>
   <header class="masthead">
     <div class="masthead-inner">
-      <a class="brand" href="https://pronovoe.com/">Инструкции по нейросетям</a>
-      <span class="masthead-current">12 идей для Клода</span>
-      <div class="header-controls">
-        <button class="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false">◐</button>
+      <div class="brand-group">
+        <a class="brand" href="https://pronovoe.com/">Инструкции по нейросетям</a>
+      </div>
+      <div class="header-actions">
+        <div class="handout-title">12 идей для Клода</div>
+        <div class="header-controls">
+          <button class="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false" title="Переключить тему">
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+          </button>
+        </div>
       </div>
     </div>
     <span class="reading-progress" aria-hidden="true"></span>
   </header>
   <div class="page-shell">
-    <nav class="toc" aria-label="Содержание статьи">
-      <p>В статье</p>
+    <nav class="toc" aria-label="Содержание статьи" tabindex="0">
+      <p class="toc-label">Содержание</p>
       <a href="#how">Как пользоваться промптами</a>
       <a href="#quick">Быстрые дела за 15 минут</a>
       <a class="toc-sub" href="#p1">1. Проверка договора</a>
@@ -546,14 +554,19 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
     <main>
       <article>
         <header class="article-intro">
+          <p class="eyebrow">Готовые сценарии для обычного чата</p>
           <figure class="cover cover-v2">
             <img src="assets/oblozhka.webp" srcset="assets/oblozhka-480.webp 480w, assets/oblozhka-960.webp 960w, assets/oblozhka.webp 1600w" sizes="(max-width: 860px) calc(100vw - 36px), 720px" width="1600" height="840" alt="12 практических идей для обычного чата Клода на модели Opus 5.6" fetchpriority="high">
-            <figcaption>Все 12 промптов работают в обычном чате Клода без установки дополнений и командной строки.</figcaption>
+            <figcaption>12 готовых промптов для обычного чата Клода с примерами и таблицей.</figcaption>
           </figure>
           <h1 class="article-standard-h1">12 идей для Клода: готовые промпты для обычного чата</h1>
 <p class="uroven-metka green" style="display:inline-block;margin:16px 0 0;padding:5px 12px;border-radius:999px;background:var(--guide-color-success-paper);color:var(--guide-color-success-ink);font:700 13px/1.3 -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Arial,sans-serif">Начальный уровень</p>
           <p class="lead">В обычном чате Клода можно не только переписываться, но и проверять договоры, собирать 3D-макеты, дашборды и мини-курсы. Ниже собраны 12 готовых промптов на модели Opus 5.6: выбираешь задачу, подставляешь свои данные и получаешь рабочий результат без установки скиллов (дополнительных модулей) и кода.</p>
-        </header>
+        
+<!-- seo:breadcrumbs:start -->
+<nav aria-label="Хлебные крошки" style="margin:12px 0;font:14px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif"><a href="/">Инструкции по нейросетям</a> <span aria-hidden="true"> / </span><span aria-current="page">12 идей для Клода: готовые промпты для обычного чата</span></nav>
+<!-- seo:breadcrumbs:end -->
+</header>
         <details class="mobile-toc">
           <summary>Содержание статьи</summary>
           <nav aria-label="Содержание на телефоне">
@@ -795,7 +808,8 @@ html { scroll-padding-bottom: calc(var(--cookie-height, 0px) + 16px) }
     </main>
     <aside class="related-plaque" aria-label="Связанная статья">
       <p class="plaque-label">По теме</p>
-      <p><a href="https://pronovoe.com/claude-ai/artefakty-v-claude/">Артефакты в Claude <span aria-hidden="true">→</span></a></p>
+      <h2>Как работают интерактивные окна</h2>
+      <p><a href="https://pronovoe.com/claude-ai/artefakty-v-claude/">Артефакты в Claude</a></p>
     </aside>
   </div>
   <footer class="privacy-site-footer">
