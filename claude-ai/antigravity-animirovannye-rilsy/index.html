@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Как настроить Google Antigravity на сборку анимированных рилсов за 4 шага: структура папок, три готовых промпта, правило стиля и честные ограничения.">
+  <meta name="theme-color" content="#F8F7F2">
+  <link rel="canonical" href="https://pronovoe.com/claude-ai/antigravity-animirovannye-rilsy/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Как собирать анимированные рилсы в Google Antigravity за 4 шага">
+  <meta property="og:description" content="Рабочая схема от пустой папки до финального ролика в Готовые/рилс.mp4, три готовых промпта и правило стиля.">
+  <meta property="og:url" content="https://pronovoe.com/claude-ai/antigravity-animirovannye-rilsy/">
+  <title>Как собирать анимированные рилсы в Google Antigravity за 4 шага — pronovoe.com</title>
+  <style id="guide-fonts">
+    @font-face { font-family: 'Spectral'; font-style: normal; font-weight: 300; font-display: swap; src: url('/assets/fonts/spectral-300.woff2') format('woff2'); }
+    @font-face { font-family: 'Spectral'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/spectral-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Spectral'; font-style: normal; font-weight: 600; font-display: swap; src: url('/assets/fonts/spectral-600-cyrillic.woff2') format('woff2'); }
+    @font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 700; font-display: swap; src: url('/assets/fonts/unbounded-700.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/jetbrains-mono-500.woff2') format('woff2'); }
+    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url('/assets/fonts/jetbrains-mono-700.woff2') format('woff2'); }
+  </style>
+  <style>
+    :root {
+      --paper:#F8F7F2; --white:#FFFFFF; --ink:#1E2926; --emerald:#102F30; --mid:#1F4A43;
+      --muted:#62706A; --line:#D5C9B7; --info:#E2E8E9; --info-line:#BBC7CA;
+      --accent:#E86F4A; --accent-dark:#8F371F;
+      --forest:#102F30; --forest-hover:#1F4A43; --forest-shadow:#092220;
+      --mint-highlight:#eef2ed; --mint-mid:#92b8a9; --sage-muted:#48605C;
+      --carousel-green:#376759; --carousel-green-mid:#3c6c60; --carousel-green-active:#518978;
+    }
+    :root[data-theme="dark"] {
+      --paper:#162221; --white:#20302E; --ink:#EDF1EE; --emerald:#DCEAE4; --mid:#A8D0BE;
+      --muted:#B7C2BD; --line:#3C504C; --info:#243735; --info-line:#48605C; --accent-dark:#FF9A78;
+    }
+    * { box-sizing:border-box }
+    html { scroll-behavior:smooth }
+    body { margin:0; background:var(--paper); color:var(--ink); font:18px/1.62 Spectral, Georgia, serif }
+    a { color:var(--mid); text-decoration-color:var(--accent); text-decoration-thickness:2px; text-underline-offset:4px; font-weight:600 }
+    button { cursor:pointer }
+    a:focus-visible, button:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+    .progress { position:fixed; top:0; left:0; z-index:30; width:0; height:3px; background:var(--accent) }
+    .masthead { position:sticky; top:0; z-index:20; background:var(--paper); border-bottom:1px solid var(--line); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif }
+    .masthead-inner { max-width:1200px; min-height:65px; margin:auto; padding:0 20px; display:flex; justify-content:space-between; align-items:center; gap:20px }
+    .brand { color:var(--emerald); font-size:17px; font-weight:800; text-decoration:none }
+    .header-actions { display:flex; align-items:center; gap:12px }
+    .handout-title { color:var(--accent-dark); font-size:12px; font-weight:800; white-space:nowrap }
+    .theme-toggle { width:40px; height:40px; border:1px solid var(--info-line); border-radius:9px; color:var(--emerald); background:var(--info); font-size:17px; box-shadow:0 3px 0 var(--info-line) }
+    .page-shell { max-width:1244px; margin:auto; padding:42px 20px 90px; display:grid; grid-template-columns:220px minmax(0,720px); align-items:start; gap:36px }
+    .toc { position:sticky; top:84px; width:220px; border-right:1px solid var(--line); padding-right:16px; font:600 13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif }
+    .toc p { margin:0 0 14px; color:var(--accent-dark); font:700 11px/1.2 'JetBrains Mono', ui-monospace, monospace; letter-spacing:.13em }
+    .toc a { display:block; padding:7px 0; color:var(--muted); text-decoration:none }
+    .toc a:hover, .toc a.active { color:var(--accent-dark) }
+    .toc a.active { border-left:2px solid var(--accent); padding-left:10px }
+    .mobile-toc { display:none }
+    .eyebrow { margin:0 0 14px; color:var(--accent-dark); font:700 12px/1.25 'JetBrains Mono', ui-monospace, monospace; letter-spacing:.14em; text-transform:uppercase }
+    h1.article-title-v2 { margin:0; color:var(--emerald); font-family:Spectral, Georgia, serif; font-size:44px; font-weight:300; line-height:1.08; letter-spacing:-.3px; text-wrap:balance }
+    h2 { margin:0 0 18px; color:var(--emerald); font-family:Unbounded,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-weight:700; font-size:25px; line-height:1.22; text-wrap:balance }
+    h3 { margin:22px 0 8px; color:var(--emerald); font:750 19px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif }
+    p { margin:0 0 18px }
+    .lead { margin:20px 0 0 }
+    .meta { margin-top:20px; color:var(--muted); font:600 12px/1.4 'JetBrains Mono', ui-monospace, monospace }
+    .content-section { margin-top:52px; scroll-margin-top:85px }
+    .steps-list { margin:14px 0 18px; padding-left:24px }
+    .steps-list li { margin:8px 0 }
+    .path { padding:2px 6px; border-radius:4px; background:var(--info); font:600 .86em/1.4 'JetBrains Mono', ui-monospace, monospace }
+    .info-card, .warn-card { margin:22px 0; padding:16px 20px; border:1px solid var(--info-line); border-radius:11px; background:var(--info) }
+    .warn-card { border-left:6px solid var(--accent) }
+    .info-card p:last-child, .warn-card p:last-child, .warn-card ul:last-child { margin-bottom:0 }
+    .prompt { background:var(--forest); color:var(--mint-highlight); border-radius:12px; padding:18px; margin:20px 0 }
+    .prompt-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap }
+    .prompt-label { font:700 12px/1.3 'JetBrains Mono', ui-monospace, monospace; letter-spacing:.08em; text-transform:uppercase; color:#A8D0BE }
+    .prompt pre { white-space:pre-wrap; overflow-wrap:anywhere; font:500 14px/1.62 'JetBrains Mono', ui-monospace, monospace; margin:14px 0 0; color:#eef2ed }
+    .press-button { display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:0 14px; border-radius:9px; background:var(--forest-hover); color:#FFFFFF; border:1px solid var(--sage-muted); font:700 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; box-shadow:0 3px 0 var(--forest-shadow); transition:transform .12s, background .12s }
+    .press-button:hover { background:var(--carousel-green); transform:translateY(1px); box-shadow:0 2px 0 var(--forest-shadow) }
+    .press-button:active { background:var(--carousel-green-active); transform:translateY(3px) scale(.98) }
+    .press-button.copied { background:var(--carousel-green-mid); outline:3px solid var(--mint-mid) }
+    .result { border-left:3px solid #31795D; padding-left:14px; margin:16px 0 0 }
+    .foot { margin-top:56px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font:500 13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif }
+    @media (max-width:860px) {
+      body { font-size:17px }
+      .page-shell { display:block; padding:26px 18px 70px }
+      .toc { display:none }
+      .mobile-toc { display:block; margin:22px 0 28px; padding:13px 15px; border:1px solid var(--line); border-radius:10px; font:650 14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif }
+      .mobile-toc summary { color:var(--emerald); cursor:pointer }
+      .mobile-toc a { display:block; padding:7px 0 }
+      .handout-title { display:none }
+      h1.article-title-v2 { font-size:clamp(30px, 7.5vw, 42px); line-height:1.12 }
+      h2 { font-size:22px }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="/">pronovoe.com</a>
+      <div class="header-actions">
+        <span class="handout-title">Google Antigravity · 4 шага</span>
+        <button class="theme-toggle" type="button" aria-label="Переключить тему">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <nav class="toc" aria-label="Содержание">
+      <p>СОДЕРЖАНИЕ</p>
+      <a href="#chto-poluchitsya" class="active">Что это за связка</a>
+      <a href="#bez-illyuziy">Что выйдет с первого раза</a>
+      <a href="#step-1">Шаг 1. Папка «Студия рилсов»</a>
+      <a href="#step-2">Шаг 2. Установка 4 инструментов</a>
+      <a href="#step-3">Шаг 3. Файл стиля и Правила</a>
+      <a href="#step-4">Шаг 4. Озвучка, правки и финал</a>
+    </nav>
+
+    <main>
+      <header>
+        <p class="eyebrow">Google Antigravity · Инструкция и промпты</p>
+        <h1 class="article-title-v2">Как собирать анимированные рилсы в Google Antigravity за 4 шага</h1>
+        <p class="lead">
+          Google Antigravity умеет сам ставить открытые инструменты для видео, разбирать понравившиеся ролики в понятный файл стиля и собирать новые вертикальные видео по вашей голосовой дорожке — без платных монтажных программ и без ручной возни на таймлайне.
+        </p>
+        <p class="lead">
+          Ниже — рабочая схема от пустой папки до финального ролика в <span class="path">Готовые/рилс.mp4</span> и три промпта, которые можно сразу скопировать и вставить в чат Antigravity.
+        </p>
+        <p class="meta">Обновлено: декабрь 2026 · Время настройки: 10–15 минут</p>
+      </header>
+
+      <details class="mobile-toc">
+        <summary>Содержание инструкции</summary>
+        <a href="#chto-poluchitsya">Что это за связка</a>
+        <a href="#bez-illyuziy">Что выйдет с первого раза</a>
+        <a href="#step-1">Шаг 1. Папка «Студия рилсов»</a>
+        <a href="#step-2">Шаг 2. Установка 4 инструментов</a>
+        <a href="#step-3">Шаг 3. Файл стиля и Правила</a>
+        <a href="#step-4">Шаг 4. Озвучка, правки и финал</a>
+      </details>
+
+      <section class="content-section" id="chto-poluchitsya">
+        <h2>Что это за связка и какой результат будет на выходе</h2>
+        <p>
+          Сам Google Antigravity — это бесплатная среда с ИИ-агентом. Чтобы агент умел собирать вертикальные видео 9:16 с плавной графикой, звуком и точными субтитрами, к нему подключаются четыре открытых инструмента:
+        </p>
+        <ul class="steps-list">
+          <li><strong>HyperFrames</strong> — рисует анимированные сцены, карточки, переходы и титры.</li>
+          <li><strong>FFmpeg</strong> — режет видео, сводит звук и собирает итоговый MP4.</li>
+          <li><strong>Whisper</strong> — расшифровывает вашу озвучку с точными таймкодами слов для субтитров.</li>
+          <li><strong>Edge TTS</strong> — при необходимости озвучивает текст, если не хочется записывать голос.</li>
+        </ul>
+        <div class="info-card">
+          <p><strong>Пример поручения:</strong> «Собери вертикальный ролик на основе файла <span class="path">Исходники/озвучка.m4a</span> по моему правилу стиля, добавь субтитры и сохрани результат в папку <span class="path">Готовые</span>».</p>
+          <p style="margin-top:10px"><strong>Видимый результат:</strong> в папке <span class="path">Готовые</span> появляется файл <span class="path">рилс.mp4</span> (1080×1920, 30 fps) со звуком, анимациями и синхронными субтитрами.</p>
+        </div>
+      </section>
+
+      <section class="content-section" id="bez-illyuziy">
+        <h2>Что получится с первого раза, а что придётся докрутить</h2>
+        <p>
+          Важно понимать реалистичную картину до старта, чтобы не бросить на первом черновике. На «голой» системе идеальный ролик с одной кнопки не появляется — но рабочая база собирается быстро:
+        </p>
+        <div class="warn-card">
+          <ul class="steps-list" style="margin:0">
+            <li><strong>Установка на чистом компьютере:</strong> если у вас ещё не стоят Node.js или Python, агент сначала предложит поставить их. Это нормально и занимает 5–10 минут, просто подтверждайте шаги.</li>
+            <li><strong>Первый прогон — это черновик:</strong> по 2–3 образцам агент поймает цвета, шрифты, композицию и общий ритм, но сложную 3D-графику или ручной моушен-дизайн один в один не скопирует — на выходе будет более простая и чистая кодовая графика.</li>
+            <li><strong>Субтитры нужно перечитать:</strong> Whisper почти всегда ошибается в 2–3 английских названиях (вроде <span class="path">HyperFrames</span> или <span class="path">Antigravity</span>) — их легко поправить одной фразой в чате.</li>
+            <li><strong>2–4 круга правок — это норма:</strong> чтобы ролик действительно нравился, обычно требуется несколько коротких уточнений словами (подвинуть смену сцены, увеличить шрифт, приглушить звук перехода).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="content-section" id="step-1">
+        <h2>Шаг 1. Создайте папку «Студия рилсов» и откройте её в Antigravity</h2>
+        <p>
+          Создайте на компьютере папку <strong>«Студия рилсов»</strong> (или папку с любым другим названием — дальше по тексту используем вариант «Студия рилсов»), а внутри неё три пустые подпапки:
+        </p>
+        <ul class="steps-list">
+          <li><strong>Исходники</strong> — сюда складывайте голосовые дорожки (<span class="path">.m4a</span> / <span class="path">.mp3</span>) или тексты для новых роликов.</li>
+          <li><strong>Примеры стиля</strong> — сюда положите 2–3 понравившихся вертикальных ролика, визуальный стиль которых хотите повторять.</li>
+          <li><strong>Готовые</strong> — сюда агент будет сохранять отрендеренные финальные MP4.</li>
+        </ul>
+        <p>
+          Откройте Google Antigravity и просто перетащите папку <strong>«Студия рилсов»</strong> внутрь окна программы (или откройте через <em>File → Open Folder</em>).
+        </p>
+      </section>
+
+      <section class="content-section" id="step-2">
+        <h2>Шаг 2. Установите 4 бесплатных инструмента одной просьбой</h2>
+        <p>
+          Не нужно разбираться в терминале вручную. Скопируйте промпт ниже, вставьте в чат Antigravity и просто нажимайте кнопку <strong>«Принять» (Accept)</strong> на каждой команде, которую предложит агент.
+        </p>
+        <div class="prompt">
+          <div class="prompt-head">
+            <span class="prompt-label">Промпт №1 — установка инструментов</span>
+            <button type="button" class="press-button copy" data-copy="prompt-install">Скопировать</button>
+          </div>
+          <pre id="prompt-install">Проверь, установлены ли у меня на компьютере HyperFrames, FFmpeg, Whisper (whisper-cli или openai-whisper) и Edge TTS.
+Если чего-то не хватает — установи всё нужное по очереди.
+После установки проверь версии каждого инструмента и напиши короткий отчёт, что всё готово к сборке вертикальных роликов 1080×1920.</pre>
+        </div>
+        <p class="result">
+          <strong>Как понять, что шаг выполнен:</strong> агент покажет номера версий всех четырёх инструментов без ошибок.
+        </p>
+      </section>
+
+      <section class="content-section" id="step-3">
+        <h2>Шаг 3. Разберите 2–3 примера в файл стиля и добавьте его в Правила</h2>
+        <p>
+          Положите 2–3 удачных ролика в папку <strong>«Примеры стиля»</strong>. Сами по себе ролики в папке не меняют поведение агента — нужно один раз попросить Antigravity разобрать их в текстовый файл <span class="path">стиль-рилсов.md</span>.
+        </p>
+        <div class="prompt">
+          <div class="prompt-head">
+            <span class="prompt-label">Промпт №2 — разбор примеров в файл стиля</span>
+            <button type="button" class="press-button copy" data-copy="prompt-style">Скопировать</button>
+          </div>
+          <pre id="prompt-style">Изучи видеофайлы в папке «Примеры стиля».
+1. Извлеки ключевые кадры через FFmpeg (1 кадр в секунду) и расшифруй речь через Whisper.
+2. Разбери их визуальный стиль: палитру фона и акцентов, композицию кадра 9:16, заголовки, карточки, типы переходов, ритм смены сцен, стиль субтитров и звуковые эффекты.
+3. Запиши чёткий, воспроизводимый гайд по этому стилю в файл «стиль-рилсов.md» в корне проекта, чтобы по нему можно было собирать новые ролики в HyperFrames без повторных объяснений.</pre>
+        </div>
+        <p class="result">
+          <strong>Как закрепить стиль для всех следующих роликов:</strong> откройте в Antigravity раздел <strong>Customizations → Rules</strong> (или положите файл в папку правил проекта <span class="path">.agents/rules/стиль-рилсов.md</span>) и включите режим <strong>Always On («Всегда»)</strong>. После этого каждый новый чат будет автоматически опираться на этот стиль.
+        </p>
+      </section>
+
+      <section class="content-section" id="step-4">
+        <h2>Шаг 4. Закиньте озвучку, соберите ролик и поправьте детали словами</h2>
+        <p>
+          Запишите голосовую дорожку для нового ролика (например, на диктофон телефона) и положите файл в папку <strong>«Исходники»</strong>. Затем вставьте последний промпт:
+        </p>
+        <div class="prompt">
+          <div class="prompt-head">
+            <span class="prompt-label">Промпт №3 — сборка ролика по озвучке</span>
+            <button type="button" class="press-button copy" data-copy="prompt-build">Скопировать</button>
+          </div>
+          <pre id="prompt-build">Возьми свежую аудиозапись из папки «Исходники».
+1. Выровняй громкость речи (примерно до -14 LUFS без клиппинга) и сними пословные таймкоды через Whisper.
+2. Собери проект в HyperFrames (1080×1920, 30 fps) строго по моему правилу из «стиль-рилсов.md»: синхронизируй смену сцен, анимации и субтитры с голосом, добавь аккуратные звуковые эффекты на переходы.
+3. Отрендери предпросмотр, покажи мне контрольные кадры и сохрани финальный файл в папку «Готовые/рилс.mp4».</pre>
+        </div>
+        <p>
+          В самом чате Antigravity нет отдельных визуальных кнопок для шрифтов или кнопки «Render» — все правки делаются обычными словами. Посмотрите собранный файл в папке <strong>«Готовые»</strong> и, если хочется что-то изменить, просто напишите в чат:
+        </p>
+        <ul class="steps-list">
+          <li><em>«Сделай заголовки крупнее на 15% и пересобери финал»</em></li>
+          <li><em>«Исправь в субтитрах на 25-й секунде написание Whisper и пересобери»</em></li>
+          <li><em>«Приглуши звуки переходов на 4 дБ, чтобы голос был заметнее»</em></li>
+        </ul>
+      </section>
+
+      <footer class="foot">
+        <p><a href="/">pronovoe.com</a> · <a href="/politika/">Политика данных</a></p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    var themeButton = document.querySelector(".theme-toggle");
+    var progress = document.querySelector(".progress");
+    var tocLinks = Array.from(document.querySelectorAll(".toc a[href^='#']"));
+    function updateReadingPosition() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 100) + "%";
+      var active = tocLinks[0];
+      tocLinks.forEach(function(link) {
+        var section = document.querySelector(link.getAttribute("href"));
+        if (section && section.getBoundingClientRect().top <= 120) active = link;
+      });
+      tocLinks.forEach(function(link) { link.classList.toggle("active", link === active); });
+    }
+    window.addEventListener("scroll", updateReadingPosition, { passive:true });
+    window.addEventListener("resize", updateReadingPosition);
+    updateReadingPosition();
+
+    themeButton.addEventListener("click", function() {
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      themeButton.textContent = next === "dark" ? "☀" : "◐";
+    });
+
+    document.querySelectorAll('[data-copy]').forEach(function(button) {
+      button.addEventListener('click', async function() {
+        var text = document.getElementById(button.dataset.copy).textContent;
+        try {
+          if (navigator.clipboard) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            var field = document.createElement('textarea');
+            field.value = text;
+            document.body.append(field);
+            field.select();
+            document.execCommand('copy');
+            field.remove();
+          }
+          clearTimeout(button._timer);
+          button.textContent = '✓ Скопировано';
+          button.classList.add('copied');
+          button._timer = setTimeout(function() {
+            button.textContent = 'Скопировать';
+            button.classList.remove('copied');
+          }, 1800);
+        } catch (e) {
+          button.textContent = 'Выдели текст ниже';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
